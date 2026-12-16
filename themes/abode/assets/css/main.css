@@ -42,7 +42,7 @@
   /* catppuccin latte lavender / mauve */
   --link: #7287fd;
   --link-visited: #8839ef;
-  --surface0: #ccd0da;
+  --surface1: #bcc0cc;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
@@ -54,7 +54,7 @@
   /* catppuccin macchiato lavender / mauve */
   --link: #b7bdf8;
   --link-visited: #c6a0f6;
-  --surface0: #363a4f;
+  --surface1: #494d64;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -62,7 +62,7 @@
     --bg: #1e2030;
     --link: #b7bdf8;
     --link-visited: #c6a0f6;
-    --surface0: #363a4f;
+    --surface1: #494d64;
   }
 }
 
@@ -280,7 +280,7 @@ a {
 }
 .heading-anchor {
   margin-left: 4px;
-  color: var(--surface0);
+  color: var(--surface1);
   font-style: normal;
   display: inline-flex;
   vertical-align: middle;
