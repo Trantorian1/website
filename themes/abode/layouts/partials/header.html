@@ -1,2 +1,2 @@
-{{ if ne .Section "articles" }}{{ partial "page-title.html" . }}{{ end }}
+{{ if not (or (eq .Section "articles") (in (slice "taxonomy" "term") .Kind)) }}{{ partial "page-title.html" . }}{{ end }}
 {{ partial "banner.html" . }}
