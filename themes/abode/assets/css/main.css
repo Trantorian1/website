@@ -273,11 +273,7 @@ a {
   align-items: center;
   gap: 12px;
 }
-.codeblock-lang {
-  /* reserve room for "Copied!" so the header does not jump on copy */
-  min-width: 7ch;
-  text-align: right;
-}
+
 .codeblock-copy {
   display: inline-flex;
   background: none;
@@ -360,16 +356,30 @@ a {
   word-spacing: 0.75em;
 }
 
-/* ---------- copied feedback (inline, in the code block header) ---------- */
-.codeblock .icon-check,
-.codeblock .copied-label {
-  display: none;
+/* ---------- copied feedback (inline, in the code block header) ----------
+   Both states are stacked in a 1x1 grid and toggled with visibility, so the
+   label/icon boxes always size to the larger of the two contents and never
+   jump when the state flips. */
+.codeblock-lang,
+.codeblock-copy {
+  display: inline-grid;
 }
-.codeblock.is-copied .icon-copy,
-.codeblock.is-copied .lang-label {
-  display: none;
+.codeblock-lang > span,
+.codeblock-copy > span {
+  grid-area: 1 / 1;
 }
-.codeblock.is-copied .icon-check,
-.codeblock.is-copied .copied-label {
-  display: inline-flex;
+.codeblock-lang {
+  justify-items: end;
+}
+.codeblock .copied-label,
+.codeblock .icon-check {
+  visibility: hidden;
+}
+.codeblock.is-copied .lang-label,
+.codeblock.is-copied .icon-copy {
+  visibility: hidden;
+}
+.codeblock.is-copied .copied-label,
+.codeblock.is-copied .icon-check {
+  visibility: visible;
 }
