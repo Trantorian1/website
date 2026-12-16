@@ -1,0 +1,18 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = "Trantorian's Abode"
+theme = 'abode'
+
+[taxonomies]
+  category = 'categories'
+
+[params]
+  github = 'https://github.com/Trantorian1'
+
+[markup.highlight]
+  lineNos = true
+  noClasses = false
+
+[markup.goldmark.renderer]
+  # single-author site: trust the markdown sources
+  unsafe = true

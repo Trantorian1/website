@@ -1,0 +1,11 @@
+{{ $lang := .Type | default "text" }}
+<figure class="codeblock">
+  <figcaption class="codeblock-header">
+    <span class="codeblock-filename">{{ .Attributes.filename }}</span>
+    <span class="codeblock-meta">
+      <span class="codeblock-lang">{{ upper $lang }}</span>
+      <button class="codeblock-copy" type="button" aria-label="Copy code to clipboard">{{ partial "icon.html" (dict "name" "copy") }}</button>
+    </span>
+  </figcaption>
+  <div class="codeblock-body">{{ highlight .Inner $lang }}</div>
+</figure>
