@@ -42,6 +42,7 @@
   /* catppuccin latte lavender / mauve */
   --link: #7287fd;
   --link-visited: #8839ef;
+  --surface0: #ccd0da;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
@@ -53,6 +54,7 @@
   /* catppuccin macchiato lavender / mauve */
   --link: #b7bdf8;
   --link-visited: #c6a0f6;
+  --surface0: #363a4f;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -60,6 +62,7 @@
     --bg: #1e2030;
     --link: #b7bdf8;
     --link-visited: #c6a0f6;
+    --surface0: #363a4f;
   }
 }
 
@@ -265,10 +268,25 @@ a {
   font-weight: 400;
   font-size: 2rem;
 }
+.article-body a.heading-anchor,
+.article-body a.heading-anchor:visited {
+  color: var(--surface0);
+}
 .heading-anchor {
   margin-left: 8px;
   text-decoration: none;
   font-style: normal;
+  display: inline-flex;
+  vertical-align: middle;
+  opacity: 0; /* revealed on heading hover / focus */
+}
+.heading-anchor svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.article-body :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+.article-body :is(h1, h2, h3, h4, h5, h6):focus-within .heading-anchor {
+  opacity: 1;
 }
 .article-body mark {
   background: #f9e2af;
