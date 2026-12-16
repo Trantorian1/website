@@ -118,6 +118,10 @@ a {
   line-height: 1.15;
   text-align: center;
 }
+.site-title a {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* ---------- banner ---------- */
 .banner {
