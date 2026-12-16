@@ -75,6 +75,9 @@ a {
 }
 
 /* ---------- page title ---------- */
+.page-title {
+  margin-bottom: 16px;
+}
 .page-title-bar {
   display: flex;
   justify-content: flex-end;
