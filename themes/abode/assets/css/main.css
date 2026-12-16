@@ -134,17 +134,7 @@ a {
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
 }
-/* article pages start directly with the banner: no top stroke there */
-.page > .banner:first-child {
-  border-top: none;
-}
-/* category pages entered from an article keep article-style chrome */
-html.page-taxonomy[data-from-article] .page-title {
-  display: none;
-}
-html.page-taxonomy[data-from-article] .banner {
-  border-top: none;
-}
+
 .banner-nav,
 .banner-controls {
   display: flex;

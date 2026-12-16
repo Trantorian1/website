@@ -10,18 +10,5 @@
     try { stored = localStorage.getItem("theme"); } catch (e) {}
     var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.dataset.theme = theme;
-    /* category pages keep article-style chrome for as long as the reader has
-       not visited page-posts or page-about again */
-    try {
-      var path = location.pathname;
-      if (path.indexOf("/articles/") === 0) {
-        sessionStorage.setItem("abode-from-article", "1");
-      } else if (path === "/" || path.indexOf("/about") === 0) {
-        sessionStorage.removeItem("abode-from-article");
-      }
-      if (sessionStorage.getItem("abode-from-article") === "1") {
-        document.documentElement.dataset.fromArticle = "1";
-      }
-    } catch (e) {}
   })();
 </script>
