@@ -1,14 +1,12 @@
 {{ $about := site.GetPage "/about" }}
+{{ $postsActive := or .IsHome (in (slice "taxonomy" "term") .Kind) }}
 <nav class="banner">
   <div class="banner-nav">
-    {{ partial "page-button.html" (dict "label" "Posts" "url" site.Home.RelPermalink "active" .IsHome) }}
+    {{ partial "page-button.html" (dict "label" "Posts" "url" site.Home.RelPermalink "active" $postsActive) }}
     {{ partial "page-button.html" (dict "label" "About" "url" (default "/about/" $about.RelPermalink) "active" (and $about (eq $.RelPermalink $about.RelPermalink))) }}
   </div>
   <div class="banner-controls">
-    {{ if .IsHome }}
     <a class="banner-action" href="{{ "categories/" | relLangURL }}">categories</a>
-    <button class="banner-action" type="button" id="sort-toggle" aria-controls="sort-overlay" aria-expanded="false">sort</button>
-    {{ end }}
     <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light and dark mode">
       <span class="icon-light">{{ partial "icon.html" (dict "name" "half-moon") }}</span>
       <span class="icon-dark">{{ partial "icon.html" (dict "name" "sun-light") }}</span>

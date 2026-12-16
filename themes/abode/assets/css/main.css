@@ -180,8 +180,17 @@ a {
   font-size: 2rem;
   line-height: 1.2;
 }
+.article-preview {
+  position: relative;
+}
 .article-preview-title a {
   text-decoration: none;
+}
+/* make the whole preview clickable */
+.article-preview-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 .article-meta {
   display: flex;
@@ -198,6 +207,8 @@ a {
   gap: 12px;
 }
 .category {
+  position: relative;
+  z-index: 1; /* stay clickable above the stretched preview link */
   text-decoration: none;
 }
 .article-preview-summary {
@@ -288,18 +299,15 @@ a {
 }
 
 /* ---------- about page ---------- */
-.about-grid {
-  display: grid;
-  grid-template-columns: 256px 1fr;
-  gap: 24px;
-  align-items: start;
+.about {
   margin-top: 48px;
 }
 .about-image {
+  float: left;
   width: 256px;
   height: 256px;
   object-fit: cover;
-  border-radius: 8px;
+  margin: 0 24px 24px 0;
 }
 .about-text {
   font-size: 1.25rem;
@@ -309,11 +317,6 @@ a {
 .about-text h2 {
   font-weight: 400;
   font-size: 2rem;
-}
-@media (max-width: 720px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---------- list & taxonomy pages ---------- */
@@ -352,55 +355,22 @@ a {
   word-spacing: 0.75em;
 }
 
-/* ---------- sort / filter overlay ---------- */
-.overlay {
+/* ---------- copied toast ---------- */
+.toast {
   position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.45);
-}
-.overlay[hidden] {
-  display: none;
-}
-.overlay-panel {
-  width: min(480px, 100%);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  background: var(--bg);
-  border: 1px solid var(--fg);
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 4px 12px;
+  background: var(--fg);
+  color: var(--bg);
   font-family: var(--font-ui);
   font-size: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
-.overlay-group {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.overlay-panel button {
-  font: inherit;
-  color: var(--fg);
-  background: none;
-  border: 1px solid var(--fg);
-  padding: 2px 8px;
-  cursor: pointer;
-}
-.overlay-panel input[type="date"] {
-  font: inherit;
-  color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--fg);
-  padding: 2px 8px;
-}
-:root[data-theme="light"] .overlay-panel input[type="date"] {
-  color-scheme: light;
-}
-:root[data-theme="dark"] .overlay-panel input[type="date"] {
-  color-scheme: dark;
+.toast.is-visible {
+  opacity: 1;
 }

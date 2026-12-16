@@ -1,8 +1,8 @@
 <article class="article-preview" data-date="{{ .Date.Format "2006-01-02" }}" data-title="{{ lower .Title }}">
-  <h2 class="article-preview-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <h2 class="article-preview-title"><a class="article-preview-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   <div class="article-meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
     {{ partial "categories.html" . }}
   </div>
-  <p class="article-preview-summary">{{ .Summary }}</p>
+  <p class="article-preview-summary">{{ .Summary | plainify }}</p>
 </article>
