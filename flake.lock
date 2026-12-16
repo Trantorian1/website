@@ -1,0 +1,129 @@
+{
+  "nodes": {
+    "microvm": {
+      "inputs": {
+        "nixpkgs": [
+          "opencode-sandbox",
+          "nixpkgs"
+        ],
+        "spectrum": "spectrum"
+      },
+      "locked": {
+        "lastModified": 1797352853,
+        "narHash": "sha256-z6iS3gawT+X1deq0xGuvsC/CPSCrfWxQ0pFCUDlQHuU=",
+        "owner": "microvm-nix",
+        "repo": "microvm.nix",
+        "rev": "c6b40aba8af7524390a4010e403786e6215ac9e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "microvm-nix",
+        "repo": "microvm.nix",
+        "type": "github"
+      }
+    },
+    "nixlib": {
+      "locked": {
+        "lastModified": 1796898587,
+        "narHash": "sha256-biCYtqy9ZTqe4VHxLHas/0gwVGrY0FqQapzYRGfyL70=",
+        "owner": "nix-util",
+        "repo": "nixlib",
+        "rev": "7e6d10c7e730cfca9aa9ece8965032959dfc05df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-util",
+        "repo": "nixlib",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "opencode": {
+      "inputs": {
+        "nixpkgs": [
+          "opencode-sandbox",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797425162,
+        "narHash": "sha256-/w6PPJ51sCyEbBgcU1KAF+/47GARl1NBy2NSnXNjEQk=",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "b35b14708c400ab1d819e0de9471fee94efa2f3a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "type": "github"
+      }
+    },
+    "opencode-sandbox": {
+      "inputs": {
+        "microvm": "microvm",
+        "nixlib": [
+          "nixlib"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "opencode": "opencode"
+      },
+      "locked": {
+        "lastModified": 1797425979,
+        "narHash": "sha256-nHeXcH321bNI5vJxCtG3ivcvHAvJeS98nsz3EN+cRns=",
+        "owner": "OpencodeSandbox",
+        "repo": "opencode-sandbox",
+        "rev": "a1c4aca1c6da28aede5a0482c3c88bf184164139",
+        "type": "github"
+      },
+      "original": {
+        "owner": "OpencodeSandbox",
+        "ref": "feat/opencodev2",
+        "repo": "opencode-sandbox",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixlib": "nixlib",
+        "nixpkgs": "nixpkgs",
+        "opencode-sandbox": "opencode-sandbox"
+      }
+    },
+    "spectrum": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786032750,
+        "narHash": "sha256-+Ba/kIn5BjvV7PN8bWOo7RoqgTY/Yv2M7qeMf3wS2Ag=",
+        "ref": "refs/heads/main",
+        "rev": "77d2389874bb092b8dbf05ecc5b1030372e80e98",
+        "revCount": 1417,
+        "type": "git",
+        "url": "https://spectrum-os.org/git/spectrum"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://spectrum-os.org/git/spectrum"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

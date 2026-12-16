@@ -1,0 +1,9 @@
+# Nix
+
+/result
+nix-store-overlay.img
+.sandbox
+
+# Secrets
+
+.env
