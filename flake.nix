@@ -36,10 +36,11 @@
 
           devenv = libpkgs.mkEnv {
             packages = with pkgs; [
-              self'.formatter
-
-              rumdl
               hugo
+              go
+
+              self'.formatter
+              rumdl
             ];
           };
         };
