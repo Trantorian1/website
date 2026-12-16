@@ -79,9 +79,13 @@ body {
   padding: 0 24px;
 }
 a {
+  color: inherit;
+}
+/* accent colors only inside article pages */
+.article-body a {
   color: var(--link);
 }
-a:visited {
+.article-body a:visited {
   color: var(--link-visited);
 }
 
