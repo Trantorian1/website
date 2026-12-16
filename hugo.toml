@@ -7,7 +7,7 @@ theme = 'abode'
   category = 'categories'
 
 [params]
-  github = 'https://github.com/Trantorian1/website'
+  github = 'https://github.com/Trantorian1'
 
 [markup.highlight]
   lineNos = true
