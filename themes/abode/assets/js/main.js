@@ -55,6 +55,19 @@
     });
   };
 
+  /* Chroma wraps each source line in a flex-display <span class="line"> that
+     carries a trailing newline, so innerText doubles every break. Rebuild the
+     text from the line spans instead, preserving genuine blank lines. */
+  var codeText = function (code) {
+    var lines = code.querySelectorAll(".line");
+    if (!lines.length) return code.textContent;
+    return Array.prototype.map
+      .call(lines, function (line) {
+        return line.textContent.replace(/\n$/, "");
+      })
+      .join("\n");
+  };
+
   document.querySelectorAll(".codeblock-copy").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var block = btn.closest(".codeblock");
@@ -64,7 +77,7 @@
       var code =
         block.querySelector("pre code[class*='language-']") || block.querySelector("pre");
       if (!code) return;
-      copyText(code.innerText).then(function () {
+      copyText(codeText(code)).then(function () {
         showToast("copied");
       });
     });
