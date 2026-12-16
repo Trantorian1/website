@@ -130,6 +130,10 @@ a {
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
 }
+/* article pages start directly with the banner: no top stroke there */
+.page > .banner:first-child {
+  border-top: none;
+}
 .banner-nav,
 .banner-controls {
   display: flex;
