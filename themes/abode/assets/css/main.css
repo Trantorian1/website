@@ -273,6 +273,11 @@ a {
   align-items: center;
   gap: 12px;
 }
+.codeblock-lang {
+  /* reserve room for "Copied!" so the header does not jump on copy */
+  min-width: 7ch;
+  text-align: right;
+}
 .codeblock-copy {
   display: inline-flex;
   background: none;
@@ -355,22 +360,16 @@ a {
   word-spacing: 0.75em;
 }
 
-/* ---------- copied toast ---------- */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  padding: 4px 12px;
-  background: var(--fg);
-  color: var(--bg);
-  font-family: var(--font-ui);
-  font-size: 1.25rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+/* ---------- copied feedback (inline, in the code block header) ---------- */
+.codeblock .icon-check,
+.codeblock .copied-label {
+  display: none;
 }
-.toast.is-visible {
-  opacity: 1;
+.codeblock.is-copied .icon-copy,
+.codeblock.is-copied .lang-label {
+  display: none;
+}
+.codeblock.is-copied .icon-check,
+.codeblock.is-copied .copied-label {
+  display: inline-flex;
 }

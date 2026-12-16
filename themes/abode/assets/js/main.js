@@ -14,21 +14,13 @@
     });
   }
 
-  /* ----- copy button feedback ----- */
-  var toast = null;
-  var toastTimer = null;
-  var showToast = function (message) {
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "toast";
-      toast.setAttribute("role", "status");
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.remove("is-visible");
+  /* ----- copy button feedback (swap icon + label for a moment) ----- */
+  var copiedTimer = null;
+  var flashCopied = function (block) {
+    block.classList.add("is-copied");
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(function () {
+      block.classList.remove("is-copied");
     }, 1500);
   };
 
@@ -78,7 +70,7 @@
         block.querySelector("pre code[class*='language-']") || block.querySelector("pre");
       if (!code) return;
       copyText(codeText(code)).then(function () {
-        showToast("copied");
+        flashCopied(block);
       });
     });
   });

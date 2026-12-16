@@ -3,8 +3,11 @@
   <figcaption class="codeblock-header">
     <span class="codeblock-filename">{{ .Attributes.filename }}</span>
     <span class="codeblock-meta">
-      <span class="codeblock-lang">{{ upper $lang }}</span>
-      <button class="codeblock-copy" type="button" aria-label="Copy code to clipboard">{{ partial "icon.html" (dict "name" "copy") }}</button>
+      <span class="codeblock-lang"><span class="lang-label">{{ upper $lang }}</span><span class="copied-label">Copied!</span></span>
+      <button class="codeblock-copy" type="button" aria-label="Copy code to clipboard">
+        <span class="icon-copy">{{ partial "icon.html" (dict "name" "copy") }}</span>
+        <span class="icon-check">{{ partial "icon.html" (dict "name" "check") }}</span>
+      </button>
     </span>
   </figcaption>
   <div class="codeblock-body">{{ highlight .Inner $lang }}</div>
