@@ -1,5 +1,5 @@
 {{ $about := site.GetPage "/about" }}
-{{ $postsActive := .IsHome }}
+{{ $postsActive := or .IsHome (in (slice "taxonomy" "term") .Kind) }}
 <nav class="banner">
   <div class="banner-nav">
     {{ partial "page-button.html" (dict "label" "Posts" "url" site.Home.RelPermalink "active" $postsActive) }}

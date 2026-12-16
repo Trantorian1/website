@@ -10,5 +10,13 @@
     try { stored = localStorage.getItem("theme"); } catch (e) {}
     var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.dataset.theme = theme;
+    /* category pages visited from an article drop the page title, to keep
+       the chrome of the page the reader came from */
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.origin === location.origin && ref.pathname.indexOf("/articles/") === 0) {
+        document.documentElement.dataset.fromArticle = "1";
+      }
+    } catch (e) {}
   })();
 </script>
