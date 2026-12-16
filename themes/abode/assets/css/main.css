@@ -39,6 +39,9 @@
 :root {
   --fg: #000;
   --bg: #fff;
+  /* catppuccin latte lavender / mauve */
+  --link: #7287fd;
+  --link-visited: #8839ef;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
@@ -47,11 +50,16 @@
 :root[data-theme="dark"] {
   --fg: #cad3f5;
   --bg: #1e2030;
+  /* catppuccin macchiato lavender / mauve */
+  --link: #b7bdf8;
+  --link-visited: #c6a0f6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --fg: #cad3f5;
     --bg: #1e2030;
+    --link: #b7bdf8;
+    --link-visited: #c6a0f6;
   }
 }
 
@@ -71,7 +79,10 @@ body {
   padding: 0 24px;
 }
 a {
-  color: inherit;
+  color: var(--link);
+}
+a:visited {
+  color: var(--link-visited);
 }
 
 /* ---------- page title ---------- */
