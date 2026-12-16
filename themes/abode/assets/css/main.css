@@ -268,13 +268,15 @@ a {
   font-weight: 400;
   font-size: 2rem;
 }
-.article-body a.heading-anchor,
-.article-body a.heading-anchor:visited {
-  color: var(--surface0);
+/* the whole heading is a permalink; keep the heading text in fg color */
+.article-body a.heading-link,
+.article-body a.heading-link:visited {
+  color: inherit;
+  text-decoration: none;
 }
 .heading-anchor {
   margin-left: 8px;
-  text-decoration: none;
+  color: var(--surface0);
   font-style: normal;
   display: inline-flex;
   vertical-align: middle;
@@ -283,6 +285,7 @@ a {
 .heading-anchor svg {
   width: 0.9em;
   height: 0.9em;
+  transform: rotate(-45deg);
 }
 .article-body :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
 .article-body :is(h1, h2, h3, h4, h5, h6):focus-within .heading-anchor {
