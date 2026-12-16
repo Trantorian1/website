@@ -142,6 +142,9 @@ a {
 html.page-taxonomy[data-from-article] .page-title {
   display: none;
 }
+html.page-taxonomy[data-from-article] .banner {
+  border-top: none;
+}
 .banner-nav,
 .banner-controls {
   display: flex;
