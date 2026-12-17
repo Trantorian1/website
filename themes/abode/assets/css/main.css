@@ -120,6 +120,7 @@ html::-webkit-scrollbar {
   bottom: 0;
   width: 20px;
   display: none;
+  z-index: 3; /* above the pinned banner on narrow viewports */
 }
 .scrollbar.is-visible {
   display: block;
@@ -224,11 +225,18 @@ html::-webkit-scrollbar {
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
   /* stays anchored while the page scrolls so navigation is always one
-     glance away; the opaque background hides content passing behind */
+     glance away; the opaque background hides content passing behind.
+     above the z-index 1 category chips, which must not paint over it */
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
   background: var(--bg);
+}
+/* once pinned, the top rule would sit flush against the screen edge;
+   hide it (transparent, so the border box never shifts) leaving only
+   the bottom line, per the design of a stuck banner */
+.banner.is-pinned {
+  border-top-color: transparent;
 }
 
 .banner-nav,

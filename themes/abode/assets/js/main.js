@@ -157,4 +157,21 @@
     window.addEventListener("resize", updateScrollbar);
     updateScrollbar();
   }
+
+  /* ----- banner pinned state -----
+     hides the sticky banner's top rule once it reaches the viewport top
+     (see .banner.is-pinned in main.css). rect.top <= 0 holds in both
+     states: while unstuck it is the distance to the flow position. */
+  var banner = document.querySelector(".banner");
+  if (banner) {
+    var updateBanner = function () {
+      banner.classList.toggle(
+        "is-pinned",
+        banner.getBoundingClientRect().top <= 0
+      );
+    };
+    window.addEventListener("scroll", updateBanner, { passive: true });
+    window.addEventListener("resize", updateBanner);
+    updateBanner();
+  }
 })();
