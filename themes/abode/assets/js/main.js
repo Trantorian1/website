@@ -263,6 +263,7 @@
       if (ev.key === "Escape") {
         searchInput.value = "";
         clearSearch();
+        searchInput.blur();
       }
     });
   }
