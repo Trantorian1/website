@@ -44,11 +44,60 @@
               rumdl
             ];
           };
+
+          site = pkgs.stdenv.mkDerivation {
+            pname = "website";
+            version = "0.1.0";
+
+            # keep build outputs, caches and secrets out of the source copy
+            src = pkgs.lib.cleanSourceWith {
+              src = self;
+              filter = path: type: let
+                base = baseNameOf path;
+              in
+                !(builtins.elem base [
+                  "public"
+                  "resources"
+                  ".hugo_build.lock"
+                  ".rumdl_cache"
+                  ".env"
+                ]);
+            };
+
+            nativeBuildInputs = [
+              pkgs.hugo
+              pkgs.pagefind
+            ];
+
+            buildPhase = ''
+              runHook preBuild
+              hugo --destination "$out"
+              pagefind --site "$out"
+              runHook postBuild
+            '';
+            installPhase = "runHook preInstall; runHook postInstall";
+          };
+
+          server = pkgs.writeShellApplication {
+            name = "server";
+            runtimeInputs = [pkgs.python3];
+            text = ''
+              exec python3 -m http.server --directory "${self'.packages.site}" "''${1:-8000}"
+            '';
+          };
         };
 
         devShells = {
           default = pkgs.mkShell {
             packages = [self'.packages.devenv];
+          };
+        };
+
+        # nix run .#server serves the built site (port argument optional)
+        apps = {
+          server = {
+            type = "app";
+            program = "${self'.packages.server}/bin/server";
           };
         };
       };
