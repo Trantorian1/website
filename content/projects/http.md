@@ -1,6 +1,7 @@
 ---
 title: "Http"
 date: 2026-12-01T09:00:00Z
+idx: 1
 description: "A statically allocated implementation of the HTTP/1.1 spec"
 website: "https://github.com/Trantorian1/http"
 categories: ["rust"]

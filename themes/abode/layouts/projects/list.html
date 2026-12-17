@@ -1,6 +1,7 @@
 {{ define "main" }}
 <section class="project-list">
-  {{ range sort .Pages ".Date" "desc" }}
+  {{/* manual order via the idx frontmatter key, ascending */}}
+  {{ range sort .Pages ".Params.idx" }}
   {{ partial "project.html" . }}
   {{ end }}
 </section>

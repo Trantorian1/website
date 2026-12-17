@@ -1,6 +1,7 @@
 ---
 title: "Arena_static"
 date: 2026-11-01T09:00:00Z
+idx: 2
 description: "A formally verified fixed-size arena allocator"
 website: "https://github.com/Trantorian1/arena-static"
 categories: ["rust", "kani"]
