@@ -70,7 +70,7 @@
   /* gruvbox dark fg: the code block keeps its own palette */
   --code-fg: #ebdbb2;
   /* gruvbox dark bright orange: the inline highlight */
-  --mark-bg: #fe8019;
+  --mark-bg: #fabd2f;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -81,7 +81,7 @@
     --surface1: #494d64;
     --code-bg: #282828;
     --code-fg: #ebdbb2;
-    --mark-bg: #fe8019;
+    --mark-bg: #fabd2f;
   }
 }
 
@@ -351,7 +351,7 @@ html::-webkit-scrollbar {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 24px 8px 32px;
+  padding: 12px 24px 12px 32px;
   border-bottom: 1px solid var(--fg);
 }
 .search-input {
@@ -603,7 +603,7 @@ mark {
   width: 256px;
   height: 256px;
   object-fit: cover;
-  margin: 0 24px 24px 0;
+  margin: 0 24px 18px 0;
 }
 .about-text h2 {
   font-weight: 400;

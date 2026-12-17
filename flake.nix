@@ -16,6 +16,7 @@
         self',
         opencode-sandbox',
         pkgs,
+        lib,
         libpkgs,
         ...
       }: {
@@ -81,9 +82,8 @@
 
           server = pkgs.writeShellApplication {
             name = "server";
-            runtimeInputs = [pkgs.python3];
             text = ''
-              exec python3 -m http.server --directory "${self'.packages.website}" "''${1:-8000}"
+              exec ${lib.getExe pkgs.python3} -m http.server --directory "${self'.packages.website}" "''${1:-8000}"
             '';
           };
         };
