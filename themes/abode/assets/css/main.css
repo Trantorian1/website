@@ -493,6 +493,10 @@ mark {
 /* ---------- about page ---------- */
 .about {
   margin-top: var(--space-section);
+  /* same horizontal inset as the lists and article pages; the floated
+     image then starts at the inset and the text wraps 590px wide, as in
+     the design */
+  padding: 0 24px 0 32px;
 }
 .about-image {
   float: left;
