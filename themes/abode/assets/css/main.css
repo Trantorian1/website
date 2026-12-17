@@ -380,6 +380,10 @@ html::-webkit-scrollbar {
 }
 
 /* ---------- article page ---------- */
+/* same horizontal inset as the list containers on the other pages */
+.article {
+  padding: 0 24px 0 32px;
+}
 .article-title {
   margin: var(--space-section) 0;
 }
