@@ -4,16 +4,17 @@ title = "Trantorian's Abode"
 theme = 'abode'
 
 [taxonomies]
-  category = 'categories'
+category = 'categories'
 
 [params]
-  github = 'https://github.com/Trantorian1'
-  mail = 'hello@example.org'
+github = 'https://github.com/Trantorian1'
+mail = 'hello@example.org'
 
 [markup.highlight]
-  lineNos = true
-  noClasses = false
+lineNos = true
+noClasses = false
 
 [markup.goldmark.renderer]
-  # single-author site: trust the markdown sources
-  unsafe = true
+# single-author site: trust the markdown sources
+unsafe = true
+

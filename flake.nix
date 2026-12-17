@@ -45,7 +45,7 @@
             ];
           };
 
-          site = pkgs.stdenv.mkDerivation {
+          website = pkgs.stdenv.mkDerivation {
             pname = "website";
             version = "0.1.0";
 
@@ -71,10 +71,11 @@
 
             buildPhase = ''
               runHook preBuild
-              hugo --destination "$out"
+              hugo -D --destination "$out"
               pagefind --site "$out"
               runHook postBuild
             '';
+
             installPhase = "runHook preInstall; runHook postInstall";
           };
 
@@ -82,7 +83,7 @@
             name = "server";
             runtimeInputs = [pkgs.python3];
             text = ''
-              exec python3 -m http.server --directory "${self'.packages.site}" "''${1:-8000}"
+              exec python3 -m http.server --directory "${self'.packages.website}" "''${1:-8000}"
             '';
           };
         };
