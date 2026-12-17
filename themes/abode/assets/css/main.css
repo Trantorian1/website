@@ -261,6 +261,19 @@ html::-webkit-scrollbar {
   text-decoration: none;
 }
 
+/* ---------- sticky site header ----------
+   the banner and the search bar share one sticky frame, so the search bar
+   stays pinned right below the banner whatever height the banner takes
+   when it wraps on narrow viewports. the opaque background hides content
+   passing behind; above the z-index 1 category chips, which must not paint
+   over it */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+
 /* ---------- banner ---------- */
 .banner {
   display: flex;
@@ -272,12 +285,7 @@ html::-webkit-scrollbar {
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
   /* stays anchored while the page scrolls so navigation is always one
-     glance away; the opaque background hides content passing behind.
-     above the z-index 1 category chips, which must not paint over it */
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--bg);
+     glance away: the sticky frame in .site-header does the pinning */
 }
 /* once pinned, the top rule would sit flush against the screen edge;
    hide it (transparent, so the border box never shifts) leaving only

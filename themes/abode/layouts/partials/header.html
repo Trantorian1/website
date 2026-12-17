@@ -1,3 +1,6 @@
 {{ partial "page-title.html" . }}
-{{ partial "banner.html" . }}
-{{ partial "search-bar.html" . }}
+{{/* banner and search bar share one sticky frame so they pin together */}}
+<div class="site-header">
+  {{ partial "banner.html" . }}
+  {{ partial "search-bar.html" . }}
+</div>
