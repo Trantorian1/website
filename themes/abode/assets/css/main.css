@@ -514,15 +514,6 @@ mark {
   font-size: 2.5rem;
   text-align: center;
 }
-/* small centred rule between the projects and posts groups on term
-   pages; the list's own gap spaces it from both neighbours */
-.list-separator {
-  align-self: center;
-  width: 48px;
-  margin: 0;
-  border: none;
-  border-top: 1px solid var(--fg);
-}
 .term-list {
   list-style: none;
   margin: var(--space-section) auto;
@@ -540,11 +531,21 @@ mark {
   opacity: 0.6;
 }
 
+/* ---------- separator ---------- */
+/* the "* * *" motif, shared by the page footer and the term-page group
+   boundary; centred by whichever context holds it (the footer's
+   text-align, or align-self inside a flex list) */
+.separator {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  word-spacing: 0.75em;
+  align-self: center;
+}
+
 /* ---------- footer ---------- */
 .footer {
   padding: var(--space-section) 0 24px;
   text-align: center;
-  word-spacing: 0.75em;
 }
 
 /* ---------- copied feedback (inline, in the code block header) ----------

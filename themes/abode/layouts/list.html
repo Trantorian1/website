@@ -7,9 +7,9 @@
   {{ range $projects }}
   {{ partial "project.html" . }}
   {{ end }}
-  {{/* ...a small rule marks the boundary when both groups are present, ... */}}
+  {{/* ...the "* * *" motif marks the boundary when both groups are ... */}}
   {{ if and $projects $posts }}
-  <hr class="list-separator" />
+  {{ partial "separator.html" . }}
   {{ end }}
   {{/* ...then the posts, newest first, as article previews */}}
   {{ range $posts }}
