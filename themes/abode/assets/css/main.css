@@ -90,14 +90,26 @@ body {
 a {
   color: inherit;
 }
-/* accent colors only inside long-form prose (articles and about) */
+/* accent colors only inside long-form prose (articles, about, previews
+   and project descriptions) so links read as links everywhere the design
+   shows prose; navigation chrome keeps the fg colour */
 .article-body a,
-.about-text a {
+.about-text a,
+.article-preview-summary a,
+.project-description a {
   color: var(--link);
 }
 .article-body a:visited,
-.about-text a:visited {
+.about-text a:visited,
+.article-preview-summary a:visited,
+.project-description a:visited {
   color: var(--link-visited);
+}
+/* heading permalinks are chrome, not prose */
+.article-preview-summary a.heading-link,
+.article-preview-summary a.heading-link:visited {
+  color: inherit;
+  text-decoration: none;
 }
 
 /* ---------- scrollbar ----------
@@ -338,6 +350,14 @@ html::-webkit-scrollbar {
   -webkit-line-clamp: 4;
   overflow: hidden;
 }
+/* the auto summary can contain block elements (paragraphs, headings);
+   flatten them into the clamped flow so the preview stays one justified
+   paragraph while inline marks and links keep their styling */
+.article-preview-summary > * {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}
 
 /* ---------- projects page ---------- */
 .project {
@@ -417,7 +437,9 @@ html::-webkit-scrollbar {
 .article-body :is(h1, h2, h3, h4, h5, h6):focus-within .heading-anchor {
   opacity: 1;
 }
-.article-body mark {
+/* one highlight style everywhere: article bodies, previews, about and
+   project descriptions all use the same mark treatment */
+mark {
   background: #f9e2af;
   color: #1e2030;
   padding: 0 2px;

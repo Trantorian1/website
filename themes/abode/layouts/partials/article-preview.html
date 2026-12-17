@@ -4,5 +4,5 @@
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
     {{ partial "categories.html" . }}
   </div>
-  <p class="article-preview-summary">{{ .Summary | plainify }}</p>
+  <div class="article-preview-summary">{{ .Summary }}</div>
 </article>
