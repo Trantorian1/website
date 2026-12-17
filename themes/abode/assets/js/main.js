@@ -2,6 +2,22 @@
   "use strict";
   var root = document.documentElement;
 
+  /* ----- keyboard focus modality -----
+     see the controls reset in main.css: the focus outline only applies
+     while the document is marked as keyboard-navigated */
+  var setKbdFocus = function (on) {
+    root.classList.toggle("kbd-focus", on);
+  };
+  window.addEventListener("keydown", function (ev) {
+    if (ev.key === "Tab") setKbdFocus(true);
+  });
+  window.addEventListener("pointerdown", function () {
+    setKbdFocus(false);
+  }, true);
+  window.addEventListener("mousedown", function () {
+    setKbdFocus(false);
+  }, true);
+
   /* ----- light / dark toggle (system theme by default) ----- */
   var themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {

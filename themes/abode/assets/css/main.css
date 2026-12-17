@@ -120,8 +120,8 @@ a {
 /* ---------- controls reset ----------
    form controls and buttons opt out of UA styling (appearance, font,
    colour, background, border, radius, padding, outline) so no component
-   can inherit stray browser chrome; focus is signalled site-wide by the
-   theme's own outline below instead of the browser's */
+   can inherit stray browser chrome; the theme's own outline below
+   replaces the browser's, and applies to keyboard focus only */
 input,
 textarea,
 select,
@@ -135,7 +135,10 @@ button {
   padding: 0;
   outline: none;
 }
-:focus-visible {
+/* :focus-visible also matches mouse focus on text inputs, so the outline
+   is drawn only while the user navigates by keyboard: main.js marks the
+   document after a Tab press and clears it on any pointer press */
+html.kbd-focus :focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
 }
