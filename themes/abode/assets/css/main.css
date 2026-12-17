@@ -90,11 +90,13 @@ body {
 a {
   color: inherit;
 }
-/* accent colors only inside article pages */
-.article-body a {
+/* accent colors only inside long-form prose (articles and about) */
+.article-body a,
+.about-text a {
   color: var(--link);
 }
-.article-body a:visited {
+.article-body a:visited,
+.about-text a:visited {
   color: var(--link-visited);
 }
 
