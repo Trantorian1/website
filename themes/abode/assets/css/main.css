@@ -228,12 +228,15 @@ a {
 }
 
 /* ---------- article list & previews ---------- */
-.article-list {
-  max-width: 600px;
-  margin: var(--space-section) auto 0;
+/* article previews and project cards share one list geometry: the full
+   content column with the projects frame's 32px/24px side padding */
+.article-list,
+.project-list {
+  margin-top: var(--space-section);
+  padding: 0 24px 0 32px;
   display: flex;
   flex-direction: column;
-  gap: 24px; /* same rhythm as the project list */
+  gap: 24px;
 }
 .article-preview-title {
   margin: 0;
@@ -286,13 +289,6 @@ a {
 }
 
 /* ---------- projects page ---------- */
-.project-list {
-  margin-top: var(--space-section);
-  padding: 0 24px 0 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
 .project {
   display: flex;
   flex-direction: column;
