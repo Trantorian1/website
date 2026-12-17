@@ -45,6 +45,8 @@
   --surface1: #bcc0cc;
   /* catppuccin latte base: the code block surface */
   --code-bg: #eff1f5;
+  /* catppuccin latte yellow: the inline highlight */
+  --mark-bg: #f9e2af;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
@@ -67,6 +69,8 @@
   --code-bg: #282828;
   /* gruvbox dark fg: the code block keeps its own palette */
   --code-fg: #ebdbb2;
+  /* gruvbox dark bright orange: the inline highlight */
+  --mark-bg: #fe8019;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -77,6 +81,7 @@
     --surface1: #494d64;
     --code-bg: #282828;
     --code-fg: #ebdbb2;
+    --mark-bg: #fe8019;
   }
 }
 
@@ -530,7 +535,7 @@ main.is-searching > :not(.search-results) {
 /* one highlight style everywhere: article bodies, previews, about and
    project descriptions all use the same mark treatment */
 mark {
-  background: #f9e2af;
+  background: var(--mark-bg);
   color: #1e2030;
   padding: 0 2px;
 }
