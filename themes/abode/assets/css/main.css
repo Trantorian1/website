@@ -43,6 +43,8 @@
   --link: #7287fd;
   --link-visited: #8839ef;
   --surface1: #bcc0cc;
+  /* catppuccin latte base: the code block surface */
+  --code-bg: #eff1f5;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
@@ -61,6 +63,8 @@
   --link: #b7bdf8;
   --link-visited: #c6a0f6;
   --surface1: #494d64;
+  /* catppuccin macchiato base: the code block surface */
+  --code-bg: #24273a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -69,6 +73,7 @@
     --link: #b7bdf8;
     --link-visited: #c6a0f6;
     --surface1: #494d64;
+    --code-bg: #24273a;
   }
 }
 
@@ -450,6 +455,9 @@ mark {
   margin: 24px 0;
   border: 1px solid var(--fg);
   text-align: left;
+  /* the whole component shares the chroma surface colour, so the frame
+     and header don't read as a second background around the code */
+  background: var(--code-bg);
 }
 .codeblock-header {
   display: flex;
