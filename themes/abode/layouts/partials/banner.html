@@ -3,7 +3,9 @@
 <nav class="banner">
   <div class="banner-nav">
     {{ partial "page-button.html" (dict "label" "Posts" "url" site.Home.RelPermalink "active" $postsActive) }}
-    {{ partial "page-button.html" (dict "label" "About" "url" (default "/about/" $about.RelPermalink) "active" (and $about (eq $.RelPermalink $about.RelPermalink))) }}
+    {{ with $about }}
+    {{ partial "page-button.html" (dict "label" "About" "url" .RelPermalink "active" (eq $.RelPermalink .RelPermalink)) }}
+    {{ end }}
   </div>
   <div class="banner-controls">
     <a class="banner-action" href="{{ "categories/" | relLangURL }}">categories</a>
