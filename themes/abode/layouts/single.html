@@ -1,5 +1,7 @@
 {{ define "main" }}
-<article class="article">
+{{/* data-pagefind-body is a site-wide allowlist: with it here, only the
+     pages rendered by this layout (articles and projects) are indexed */}}
+<article class="article" data-pagefind-body>
   {{ partial "article-title.html" . }}
   <div class="article-body">
     {{ .Content }}

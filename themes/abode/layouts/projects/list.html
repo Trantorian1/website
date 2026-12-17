@@ -2,7 +2,7 @@
 <section class="project-list">
   {{/* manual order via the idx frontmatter key, ascending */}}
   {{ range sort .Pages ".Params.idx" }}
-  {{ partial "project.html" . }}
+  {{ partial "project.html" (dict "page" .) }}
   {{ end }}
 </section>
 {{ end }}

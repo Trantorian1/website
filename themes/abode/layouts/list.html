@@ -5,7 +5,7 @@
 <section class="article-list">
   {{/* term pages lead with the projects, in their manual idx order, ... */}}
   {{ range $projects }}
-  {{ partial "project.html" . }}
+  {{ partial "project.html" (dict "page" .) }}
   {{ end }}
   {{/* ...the "* * *" motif marks the boundary when both groups are ... */}}
   {{ if and $projects $posts }}

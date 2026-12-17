@@ -1,0 +1,15 @@
+{{/* pre-rendered previews for every searchable page; main.js maps
+     pagefind result URLs onto these entries so search results reuse
+     the list components verbatim */}}
+<template id="search-corpus">
+  {{ $pages := union (where site.RegularPages "Section" "articles") (where site.RegularPages "Section" "projects") }}
+  {{ range $pages }}
+  <div data-search-url="{{ .RelPermalink }}">
+    {{ if eq .Section "projects" }}
+    {{ partial "project.html" (dict "page" . "link" true) }}
+    {{ else }}
+    {{ partial "article-preview.html" . }}
+    {{ end }}
+  </div>
+  {{ end }}
+</template>

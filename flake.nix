@@ -38,6 +38,7 @@
             packages = with pkgs; [
               hugo
               go
+              pagefind
 
               self'.formatter
               rumdl

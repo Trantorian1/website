@@ -169,6 +169,7 @@ html::-webkit-scrollbar {
 }
 /* every inline icon shares one base size */
 .icon-link svg,
+.search-icon svg,
 .theme-toggle svg,
 .codeblock-copy svg {
   width: var(--icon-size);
@@ -295,11 +296,58 @@ html::-webkit-scrollbar {
   }
 }
 
+/* ---------- search ---------- */
+/* the design's bar: a 41px row under the banner with a bottom border,
+   the placeholder at half opacity and the magnifier on the right */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px 8px 32px;
+  border-bottom: 1px solid var(--fg);
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+.search-input::placeholder {
+  color: var(--fg);
+  opacity: 0.5;
+}
+/* the native clear button would crowd the magnifier on the right */
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-icon {
+  display: inline-flex;
+  color: var(--fg);
+}
+/* while searching, the results replace the page's own content */
+main.is-searching > :not(.search-results) {
+  display: none;
+}
+.search-results[hidden] {
+  display: none; /* the list geometry's display would beat the attribute */
+}
+/* project results link to their page, like article results do */
+.search-results .project-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* ---------- article list & previews ---------- */
-/* article previews and project cards share one list geometry: the full
-   content column with the projects frame's 32px/24px side padding */
+/* article previews, project cards and search results share one list
+   geometry: the full content column with the projects frame's 32px/24px
+   side padding */
 .article-list,
-.project-list {
+.project-list,
+.search-results {
   margin-top: var(--space-section);
   padding: 0 24px 0 32px;
   display: flex;

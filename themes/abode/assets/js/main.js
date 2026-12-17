@@ -174,4 +174,96 @@
     window.addEventListener("resize", updateBanner);
     updateBanner();
   }
+
+  /* ----- local search (pagefind) -----
+     the index is generated at build time (pagefind --site public); its
+     runtime is imported lazily on first input so pages that are never
+     searched don't pay for it. results reuse the pre-rendered components
+     in #search-corpus: pagefind ranks the pages, the corpus supplies
+     their markup, and the results replace the page's own content while
+     the query lives. */
+  var searchInput = document.getElementById("search-input");
+  var searchResults = document.getElementById("search-results");
+  var searchCorpus = document.getElementById("search-corpus");
+  if (searchInput && searchResults && searchCorpus) {
+    var refreshScrollbar =
+      typeof updateScrollbar === "function" ? updateScrollbar : function () {};
+    var pagefindModule = null;
+    var searchTimer = null;
+    var corpusEntries = {};
+
+    searchCorpus.content
+      .querySelectorAll("[data-search-url]")
+      .forEach(function (entry) {
+        corpusEntries[entry.getAttribute("data-search-url")] = entry;
+      });
+
+    var clearSearch = function () {
+      var main = document.querySelector("main");
+      if (main) main.classList.remove("is-searching");
+      searchResults.textContent = "";
+      searchResults.hidden = true;
+      refreshScrollbar();
+    };
+
+    var runSearch = function (query) {
+      pagefindModule
+        .search(query)
+        .then(function (search) {
+          return Promise.all(
+            search.results.map(function (result) {
+              return result.data();
+            })
+          );
+        })
+        .then(function (data) {
+          var main = document.querySelector("main");
+          searchResults.textContent = "";
+          data.forEach(function (result) {
+            /* result urls carry the site origin; the corpus keys are paths */
+            var path = String(result.url).replace(/^https?:\/\/[^/]+/, "");
+            var entry = corpusEntries[path];
+            if (entry) {
+              searchResults.appendChild(entry.cloneNode(true));
+            }
+          });
+          if (main) main.classList.add("is-searching");
+          searchResults.hidden = false;
+          refreshScrollbar();
+        })
+        .catch(function (err) {
+          console.warn("search failed", err);
+        });
+    };
+
+    searchInput.addEventListener("input", function () {
+      var query = searchInput.value.trim();
+      clearTimeout(searchTimer);
+      if (!query) {
+        clearSearch();
+        return;
+      }
+      searchTimer = setTimeout(function () {
+        if (pagefindModule) {
+          runSearch(query);
+          return;
+        }
+        import("/pagefind/pagefind.js")
+          .then(function (mod) {
+            pagefindModule = mod;
+            runSearch(query);
+          })
+          .catch(function (err) {
+            console.warn("search unavailable", err);
+          });
+      }, 150);
+    });
+
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        searchInput.value = "";
+        clearSearch();
+      }
+    });
+  }
 })();

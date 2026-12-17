@@ -11,10 +11,12 @@
     {{ partial "header.html" . }}
     <main>
       {{ block "main" . }}{{ end }}
+      <section class="search-results" id="search-results" hidden></section>
     </main>
     {{ partial "footer.html" . }}
   </div>
   {{ partial "scrollbar.html" . }}
+  {{ partial "search-corpus.html" . }}
   {{ partial "scripts.html" . }}
 </body>
 </html>
