@@ -2,8 +2,8 @@
 <link rel="stylesheet" href="{{ $main.RelPermalink }}">
 {{ $latte := resources.Get "css/chroma-latte.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $latte.RelPermalink }}">
-{{ $macchiato := resources.Get "css/chroma-macchiato.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $macchiato.RelPermalink }}">
+{{ $gruvbox := resources.Get "css/chroma-gruvbox.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $gruvbox.RelPermalink }}">
 <script>
   (function () {
     var stored = null;

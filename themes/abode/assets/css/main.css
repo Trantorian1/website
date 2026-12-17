@@ -63,10 +63,10 @@
   --link: #b7bdf8;
   --link-visited: #c6a0f6;
   --surface1: #494d64;
-  /* catppuccin macchiato base: the code block surface */
-  --code-bg: #24273a;
-  /* catppuccin macchiato text: the code block keeps its own palette */
-  --code-fg: #cad3f5;
+  /* gruvbox dark bg0: the code block surface */
+  --code-bg: #282828;
+  /* gruvbox dark fg: the code block keeps its own palette */
+  --code-fg: #ebdbb2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -75,8 +75,8 @@
     --link: #b7bdf8;
     --link-visited: #c6a0f6;
     --surface1: #494d64;
-    --code-bg: #24273a;
-    --code-fg: #cad3f5;
+    --code-bg: #282828;
+    --code-fg: #ebdbb2;
   }
 }
 
