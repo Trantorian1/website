@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="project-list">
+  {{ range sort .Pages ".Date" "desc" }}
+  {{ partial "project.html" . }}
+  {{ end }}
+</section>
+{{ end }}

@@ -282,6 +282,53 @@ a {
   overflow: hidden;
 }
 
+/* ---------- projects page ---------- */
+.project-list {
+  margin-top: var(--space-section);
+  padding: 0 24px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.project-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.project-heading-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.project-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+.project-tagline {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+.project-description {
+  font-size: var(--text-body);
+  line-height: 1.25;
+  text-align: justify;
+}
+.project-description p {
+  margin: 0;
+}
+
 /* ---------- article page ---------- */
 .article-title {
   margin: var(--space-section) 0;
