@@ -3,7 +3,7 @@
 <ul class="term-list">
   {{ range .Data.Terms.ByCount }}
   <li>
-    <a href="{{ .Page.RelPermalink }}" target="_blank" rel="noopener noreferrer">{{ printf "{ %s }" (.Page.LinkTitle | lower) }}</a>
+    <a href="{{ .Page.RelPermalink }}">{{ printf "{ %s }" (.Page.LinkTitle | lower) }}</a>
     <span class="term-count">{{ .Count }}</span>
   </li>
   {{ end }}
