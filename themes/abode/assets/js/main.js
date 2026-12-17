@@ -15,11 +15,12 @@
   }
 
   /* ----- copy button feedback (swap icon + label for a moment) ----- */
-  var copiedTimer = null;
+  /* the timer lives on the block itself so that copying several blocks in
+     quick succession never cancels another block's cleanup */
   var flashCopied = function (block) {
     block.classList.add("is-copied");
-    clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(function () {
+    clearTimeout(block._copiedTimer);
+    block._copiedTimer = setTimeout(function () {
       block.classList.remove("is-copied");
     }, 1500);
   };
