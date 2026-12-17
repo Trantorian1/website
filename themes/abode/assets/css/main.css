@@ -57,23 +57,26 @@
   --text-heading: 2rem;
 }
 :root[data-theme="dark"] {
-  --fg: #cad3f5;
-  --bg: #1e2030;
+  --fg: #e8e6e3;
+  --bg: #181a1b;
   /* catppuccin macchiato lavender / mauve */
   --link: #b7bdf8;
   --link-visited: #c6a0f6;
   --surface1: #494d64;
   /* catppuccin macchiato base: the code block surface */
   --code-bg: #24273a;
+  /* catppuccin macchiato text: the code block keeps its own palette */
+  --code-fg: #cad3f5;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --fg: #cad3f5;
-    --bg: #1e2030;
+    --fg: #e8e6e3;
+    --bg: #181a1b;
     --link: #b7bdf8;
     --link-visited: #c6a0f6;
     --surface1: #494d64;
     --code-bg: #24273a;
+    --code-fg: #cad3f5;
   }
 }
 
@@ -527,7 +530,11 @@ mark {
 /* ---------- code blocks ---------- */
 .codeblock {
   margin: 24px 0;
-  border: 1px solid var(--fg);
+  /* the code block is a self-contained chroma surface: frame, header and
+     copy icon keep the palette's text colour even when it diverges from
+     the page's own fg */
+  border: 1px solid var(--code-fg, var(--fg));
+  color: var(--code-fg, var(--fg));
   text-align: left;
   /* the whole component shares the chroma surface colour, so the frame
      and header don't read as a second background around the code */
