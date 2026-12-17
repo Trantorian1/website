@@ -47,6 +47,12 @@
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* shared values */
+  --space-section: 48px;
+  --icon-size: 24px;
+  --text-body: 1.25rem;
+  --text-heading: 2rem;
 }
 :root[data-theme="dark"] {
   --fg: #cad3f5;
@@ -92,6 +98,41 @@ a {
   color: var(--link-visited);
 }
 
+/* ---------- shared patterns ---------- */
+/* unstyled controls: the banner link and the toggle/copy buttons share one
+   reset so they render as plain text and icons */
+.banner-action,
+.theme-toggle,
+.codeblock-copy {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--fg);
+}
+/* every inline icon shares one base size */
+.icon-link svg,
+.theme-toggle svg,
+.codeblock-copy svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+/* ui/meta text pairs the ui font with the body size */
+.banner-action,
+.article-meta,
+.term-list,
+.footer {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+/* long-form prose */
+.article-body,
+.about-text {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  text-align: justify;
+}
+
 /* ---------- page title ---------- */
 .page-title {
   margin-bottom: 16px;
@@ -105,10 +146,6 @@ a {
 .icon-link {
   display: inline-flex;
   color: var(--fg);
-}
-.icon-link svg {
-  width: 24px;
-  height: 24px;
 }
 .site-title {
   margin: 0;
@@ -143,7 +180,7 @@ a {
 }
 .page-button {
   font-family: var(--font-ui);
-  font-size: 2rem;
+  font-size: var(--text-heading);
   line-height: 1.2;
   color: var(--fg);
   text-decoration: none;
@@ -154,26 +191,10 @@ a {
   color: var(--bg);
 }
 .banner-action {
-  font-family: var(--font-ui);
-  font-size: 1.25rem;
-  color: var(--fg);
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
   text-decoration: none;
 }
 .theme-toggle {
   display: inline-flex;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--fg);
-}
-.theme-toggle svg {
-  width: 24px;
-  height: 24px;
 }
 :root[data-theme="light"] .icon-dark {
   display: none;
@@ -193,17 +214,17 @@ a {
 /* ---------- article list & previews ---------- */
 .article-list {
   max-width: 600px;
-  margin: 48px auto 0;
+  margin: var(--space-section) auto 0;
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: var(--space-section);
 }
 .article-preview-title {
   margin: 0;
   font-family: var(--font-body);
   font-style: italic;
   font-weight: 400;
-  font-size: 2rem;
+  font-size: var(--text-heading);
   line-height: 1.2;
 }
 .article-preview {
@@ -224,8 +245,6 @@ a {
   flex-wrap: wrap;
   gap: 12px;
   margin: 12px 0;
-  font-family: var(--font-ui);
-  font-size: 1.25rem;
 }
 .categories {
   display: flex;
@@ -239,7 +258,7 @@ a {
 }
 .article-preview-summary {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--text-body);
   line-height: 1.35;
   text-align: justify;
   display: -webkit-box;
@@ -250,7 +269,7 @@ a {
 
 /* ---------- article page ---------- */
 .article-title {
-  margin: 48px 0;
+  margin: var(--space-section) 0;
 }
 .article-title h1 {
   margin: 0 0 12px;
@@ -261,15 +280,10 @@ a {
 .article-title .article-meta {
   margin: 0;
 }
-.article-body {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  text-align: justify;
-}
 .article-body h2 {
   font-style: italic;
   font-weight: 400;
-  font-size: 2rem;
+  font-size: var(--text-heading);
 }
 /* the whole heading is a permalink; keep the heading text in fg color */
 .article-body a.heading-link,
@@ -316,15 +330,6 @@ a {
 
 .codeblock-copy {
   display: inline-flex;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--fg);
-}
-.codeblock-copy svg {
-  width: 24px;
-  height: 24px;
 }
 .codeblock-body {
   padding: 16px;
@@ -341,7 +346,7 @@ a {
 
 /* ---------- about page ---------- */
 .about {
-  margin-top: 48px;
+  margin-top: var(--space-section);
 }
 .about-image {
   float: left;
@@ -350,19 +355,14 @@ a {
   object-fit: cover;
   margin: 0 24px 24px 0;
 }
-.about-text {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  text-align: justify;
-}
 .about-text h2 {
   font-weight: 400;
-  font-size: 2rem;
+  font-size: var(--text-heading);
 }
 
 /* ---------- list & taxonomy pages ---------- */
 .list-title {
-  margin: 48px 0 0;
+  margin: var(--space-section) 0 0;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 2.5rem;
@@ -370,14 +370,12 @@ a {
 }
 .term-list {
   list-style: none;
-  margin: 48px auto;
+  margin: var(--space-section) auto;
   padding: 0;
   max-width: 600px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-family: var(--font-ui);
-  font-size: 1.25rem;
 }
 .term-list a {
   text-decoration: none;
@@ -389,9 +387,7 @@ a {
 
 /* ---------- footer ---------- */
 .footer {
-  padding: 48px 0 24px;
-  font-family: var(--font-ui);
-  font-size: 1.25rem;
+  padding: var(--space-section) 0 24px;
   text-align: center;
   word-spacing: 0.75em;
 }
