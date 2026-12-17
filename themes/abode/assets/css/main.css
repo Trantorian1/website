@@ -233,7 +233,7 @@ a {
   margin: var(--space-section) auto 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-section);
+  gap: 24px; /* same rhythm as the project list */
 }
 .article-preview-title {
   margin: 0;
@@ -260,7 +260,9 @@ a {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 12px 0;
+  /* mirrors the project component: 8px title→meta, then 36px meta→body
+     (the project's 12px heading padding + 24px block gap) */
+  margin: 8px 0 36px;
 }
 .categories {
   display: flex;
@@ -279,7 +281,7 @@ a {
   text-align: justify;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   overflow: hidden;
 }
 
