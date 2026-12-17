@@ -1,13 +1,13 @@
 {{ define "main" }}
 <h1 class="list-title">{{ .Title }}</h1>
 <section class="article-list">
-  {{ range sort .Pages ".Date" "desc" }}
-  {{/* posts keep the article preview; projects use their own component */}}
-  {{ if eq .Section "projects" }}
+  {{/* term pages list projects first, in their manual idx order, ... */}}
+  {{ range sort (where .Pages "Section" "projects") ".Params.idx" }}
   {{ partial "project.html" . }}
-  {{ else }}
-  {{ partial "article-preview.html" . }}
   {{ end }}
+  {{/* ...then posts, newest first, as article previews */}}
+  {{ range sort (where .Pages "Section" "!=" "projects") ".Date" "desc" }}
+  {{ partial "article-preview.html" . }}
   {{ end }}
 </section>
 {{ end }}
