@@ -5,14 +5,38 @@
   /* ----- light / dark toggle (system theme by default) ----- */
   var themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {
+    /* expose the state to assistive tech: pressed = dark mode on */
+    themeToggle.setAttribute(
+      "aria-pressed",
+      String(root.dataset.theme === "dark")
+    );
     themeToggle.addEventListener("click", function () {
       var next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
+      themeToggle.setAttribute("aria-pressed", String(next === "dark"));
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
     });
   }
+
+  /* ----- screen-reader announcement for copy success -----
+     the visual "Copied!" label is hidden from assistive tech via
+     visibility, so a dedicated live region announces the result */
+  var copyStatus = null;
+  var announceCopied = function () {
+    if (!copyStatus) {
+      copyStatus = document.createElement("div");
+      copyStatus.className = "visually-hidden";
+      copyStatus.setAttribute("role", "status");
+      document.body.appendChild(copyStatus);
+    }
+    /* clear first so that repeated copies are re-announced */
+    copyStatus.textContent = "";
+    setTimeout(function () {
+      copyStatus.textContent = "Code copied to clipboard";
+    }, 100);
+  };
 
   /* ----- copy button feedback (swap icon + label for a moment) ----- */
   /* the timer lives on the block itself so that copying several blocks in
@@ -61,6 +85,7 @@
       copyText(code.textContent).then(
         function () {
           flashCopied(block);
+          announceCopied();
         },
         function (err) {
           console.warn("copy failed", err);
