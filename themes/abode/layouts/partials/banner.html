@@ -1,9 +1,9 @@
 {{ $about := site.GetPage "/about" }}
 {{ $projects := site.GetPage "/projects" }}
-{{ $postsActive := or .IsHome (eq .Kind "term") }}
+{{/* term pages mix posts and projects, so no page button is active */}}
 <nav class="banner">
   <div class="banner-nav">
-    {{ partial "page-button.html" (dict "label" "Posts" "url" site.Home.RelPermalink "active" $postsActive) }}
+    {{ partial "page-button.html" (dict "label" "Posts" "url" site.Home.RelPermalink "active" .IsHome) }}
     {{ with $projects }}
     {{ partial "page-button.html" (dict "label" "Projects" "url" .RelPermalink "active" (eq $.RelPermalink .RelPermalink)) }}
     {{ end }}
