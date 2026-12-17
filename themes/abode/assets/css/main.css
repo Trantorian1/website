@@ -122,6 +122,7 @@ a {
 /* ui/meta text pairs the ui font with the body size */
 .banner-action,
 .article-meta,
+.categories,
 .term-list,
 .footer {
   font-family: var(--font-ui);
