@@ -8,6 +8,7 @@ theme = 'abode'
 
 [params]
   github = 'https://github.com/Trantorian1'
+  mail = 'hello@example.org'
 
 [markup.highlight]
   lineNos = true
