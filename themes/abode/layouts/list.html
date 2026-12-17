@@ -1,12 +1,18 @@
 {{ define "main" }}
 <h1 class="list-title">{{ .Title }}</h1>
+{{ $projects := sort (where .Pages "Section" "projects") ".Params.idx" }}
+{{ $posts := sort (where .Pages "Section" "!=" "projects") ".Date" "desc" }}
 <section class="article-list">
-  {{/* term pages list projects first, in their manual idx order, ... */}}
-  {{ range sort (where .Pages "Section" "projects") ".Params.idx" }}
+  {{/* term pages lead with the projects, in their manual idx order, ... */}}
+  {{ range $projects }}
   {{ partial "project.html" . }}
   {{ end }}
-  {{/* ...then posts, newest first, as article previews */}}
-  {{ range sort (where .Pages "Section" "!=" "projects") ".Date" "desc" }}
+  {{/* ...a small rule marks the boundary when both groups are present, ... */}}
+  {{ if and $projects $posts }}
+  <hr class="list-separator" />
+  {{ end }}
+  {{/* ...then the posts, newest first, as article previews */}}
+  {{ range $posts }}
   {{ partial "article-preview.html" . }}
   {{ end }}
 </section>
