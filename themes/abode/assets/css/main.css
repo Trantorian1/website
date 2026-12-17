@@ -190,16 +190,22 @@ html::-webkit-scrollbar {
 }
 
 /* ---------- shared patterns ---------- */
-/* unstyled controls: the banner link and the toggle/copy buttons share one
-   reset so they render as plain text and icons */
+/* unstyled controls: the banner link and the theme toggle share one reset
+   so they render as plain text and icons. the copy button opts out: it
+   must inherit the code block's own palette (--code-fg), not the page fg */
 .banner-action,
-.theme-toggle,
-.codeblock-copy {
+.theme-toggle {
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
   color: var(--fg);
+}
+.codeblock-copy {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 /* every inline icon shares one base size */
 .icon-link svg,
