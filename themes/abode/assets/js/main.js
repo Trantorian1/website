@@ -47,31 +47,24 @@
     });
   };
 
-  /* Chroma wraps each source line in a flex-display <span class="line"> that
-     carries a trailing newline, so innerText doubles every break. Rebuild the
-     text from the line spans instead, preserving genuine blank lines. */
-  var codeText = function (code) {
-    var lines = code.querySelectorAll(".line");
-    if (!lines.length) return code.textContent;
-    return Array.prototype.map
-      .call(lines, function (line) {
-        return line.textContent.replace(/\n$/, "");
-      })
-      .join("\n");
-  };
-
   document.querySelectorAll(".codeblock-copy").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var block = btn.closest(".codeblock");
       if (!block) return;
       /* with line numbers Chroma renders a second <pre> for the gutter;
-         only copy the code element carrying the language class */
-      var code =
-        block.querySelector("pre code[class*='language-']") || block.querySelector("pre");
+         only the code cell carries the language class. its textContent is
+         the source verbatim: line spans end in newline text nodes, with no
+         stray whitespace between them, so it can be copied as-is. */
+      var code = block.querySelector("pre code[class*='language-']");
       if (!code) return;
-      copyText(codeText(code)).then(function () {
-        flashCopied(block);
-      });
+      copyText(code.textContent).then(
+        function () {
+          flashCopied(block);
+        },
+        function (err) {
+          console.warn("copy failed", err);
+        }
+      );
     });
   });
 })();
