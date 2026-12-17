@@ -223,6 +223,12 @@ html::-webkit-scrollbar {
   padding: 24px;
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
+  /* stays anchored while the page scrolls so navigation is always one
+     glance away; the opaque background hides content passing behind */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
 }
 
 .banner-nav,
