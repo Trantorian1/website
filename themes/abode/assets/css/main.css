@@ -100,6 +100,31 @@ a {
   color: var(--link-visited);
 }
 
+/* ---------- scrollbar ----------
+   The design's scrollbar is a 20px column with 4px of padding around a 12px
+   wide fg-coloured thumb. Native scrollbars already appear only while the
+   page overflows the viewport, stay put while scrolling and scale their
+   thumb with the remaining content, so the whole component is just these
+   declarations; dragging and keyboard scrolling keep working for free. */
+html::-webkit-scrollbar {
+  width: 20px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background: var(--fg);
+  background-clip: padding-box; /* keep the 4px inset transparent */
+  border: 4px solid transparent;
+  border-radius: 0;
+}
+html {
+  scrollbar-color: var(--fg) transparent;
+}
+.codeblock-body {
+  scrollbar-color: auto; /* inner scroll containers keep native colours */
+}
+
 /* ---------- shared patterns ---------- */
 /* unstyled controls: the banner link and the toggle/copy buttons share one
    reset so they render as plain text and icons */
