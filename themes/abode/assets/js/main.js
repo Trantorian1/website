@@ -93,4 +93,68 @@
       );
     });
   });
+
+  /* ----- custom scrollbar indicator -----
+     the native scrollbar is hidden (see main.css) so the geometry never
+     depends on system defaults. this drives the fixed indicator from
+     layouts/partials/scrollbar.html: shown only while the page overflows
+     the viewport, thumb height proportional to the visible fraction and
+     position proportional to the scroll progress, draggable via pointer
+     events. the last computed geometry is stashed on the node (like the
+     copy timer above) so the drag handler doesn't re-measure per move. */
+  var scrollbar = document.getElementById("scrollbar");
+  var scrollbarThumb = document.getElementById("scrollbar-thumb");
+  if (scrollbar && scrollbarThumb) {
+    var SCROLLBAR_PAD = 4; /* mirrors the 4px padding in main.css */
+    var SCROLLBAR_MIN_THUMB = 24;
+    var geom = { overflow: 0, track: 0, thumb: 0 };
+
+    var updateScrollbar = function () {
+      var doc = document.documentElement;
+      var overflow = doc.scrollHeight - window.innerHeight;
+      if (overflow <= 0) {
+        scrollbar.classList.remove("is-visible");
+        return;
+      }
+      scrollbar.classList.add("is-visible");
+      var track = window.innerHeight - SCROLLBAR_PAD * 2;
+      var thumb = Math.max(
+        track * (window.innerHeight / doc.scrollHeight),
+        SCROLLBAR_MIN_THUMB
+      );
+      var travel = Math.max(track - thumb, 0);
+      geom = {
+        overflow: overflow,
+        track: track,
+        thumb: thumb,
+      };
+      scrollbarThumb.style.height = thumb + "px";
+      scrollbarThumb.style.top =
+        SCROLLBAR_PAD + (window.scrollY / overflow) * travel + "px";
+    };
+
+    var drag = null;
+    scrollbarThumb.addEventListener("pointerdown", function (ev) {
+      drag = { startY: ev.clientY, scrollTop: window.scrollY };
+      scrollbarThumb.setPointerCapture(ev.pointerId);
+    });
+    scrollbarThumb.addEventListener("pointermove", function (ev) {
+      if (!drag || geom.overflow <= 0) return;
+      var travel = geom.track - geom.thumb;
+      if (travel <= 0) return;
+      window.scrollTo(
+        0,
+        drag.scrollTop + ((ev.clientY - drag.startY) * geom.overflow) / travel
+      );
+    });
+    var endDrag = function () {
+      drag = null;
+    };
+    scrollbarThumb.addEventListener("pointerup", endDrag);
+    scrollbarThumb.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("scroll", updateScrollbar, { passive: true });
+    window.addEventListener("resize", updateScrollbar);
+    updateScrollbar();
+  }
 })();

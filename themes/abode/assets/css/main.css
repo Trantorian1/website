@@ -101,28 +101,40 @@ a {
 }
 
 /* ---------- scrollbar ----------
-   The design's scrollbar is a 20px column with 4px of padding around a 12px
-   wide fg-coloured thumb. Native scrollbars already appear only while the
-   page overflows the viewport, stay put while scrolling and scale their
-   thumb with the remaining content, so the whole component is just these
-   declarations; dragging and keyboard scrolling keep working for free. */
-html::-webkit-scrollbar {
-  width: 20px;
-}
-html::-webkit-scrollbar-track {
-  background: transparent;
-}
-html::-webkit-scrollbar-thumb {
-  background: var(--fg);
-  background-clip: padding-box; /* keep the 4px inset transparent */
-  border: 4px solid transparent;
-  border-radius: 0;
-}
+   The design's scrollbar: a fixed 20px column hugging the viewport's right
+   edge with 4px of padding around a 12px wide fg-coloured square thumb. The
+   native scrollbar is hidden so the geometry never depends on system
+   defaults; main.js shows the indicator only while the page overflows the
+   viewport and then keeps it fixed and visible, sizing the thumb from the
+   visible fraction and positioning it from the scroll progress. */
 html {
-  scrollbar-color: var(--fg) transparent;
+  scrollbar-width: none;
 }
-.codeblock-body {
-  scrollbar-color: auto; /* inner scroll containers keep native colours */
+html::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  display: none;
+}
+.scrollbar.is-visible {
+  display: block;
+}
+.scrollbar-thumb {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  background: var(--fg);
+  border-radius: 0;
+  cursor: grab;
+  touch-action: none; /* the thumb is draggable; don't scroll from it */
+}
+.scrollbar-thumb:active {
+  cursor: grabbing;
 }
 
 /* ---------- shared patterns ---------- */
