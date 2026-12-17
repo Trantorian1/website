@@ -1,1 +1,1 @@
-<h{{ .Level }} id="{{ .Anchor | safeURL }}"><a class="heading-link" href="#{{ .Anchor | safeURL }}" title="Permalink to this heading">{{ .Text | safeHTML }}<span class="heading-anchor">{{ partial "icon.html" (dict "name" "link") }}</span></a></h{{ .Level }}>
+<h{{ .Level }} id="{{ .Anchor | safeURL }}"><a class="heading-link" href="#{{ .Anchor | safeURL }}" title="Permalink to this heading">{{ .Text | safeHTML }}<span class="heading-anchor" aria-hidden="true">#</span></a></h{{ .Level }}>

@@ -281,14 +281,7 @@ a {
   margin-left: 4px;
   color: var(--surface1);
   font-style: normal;
-  display: inline-flex;
-  vertical-align: middle;
   opacity: 0; /* revealed on heading hover / focus */
-}
-.heading-anchor svg {
-  width: 0.9em;
-  height: 0.9em;
-  transform: rotate(-45deg);
 }
 .article-body :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
 .article-body :is(h1, h2, h3, h4, h5, h6):focus-within .heading-anchor {
