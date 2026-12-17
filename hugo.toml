@@ -1,5 +1,5 @@
 baseURL = 'https://example.org/'
-locale = 'en-us'
+languageCode = 'en-us'
 title = "Trantorian's Abode"
 theme = 'abode'
 
