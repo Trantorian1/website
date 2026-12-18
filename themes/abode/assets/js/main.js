@@ -110,6 +110,25 @@
     });
   });
 
+  /* ----- header pulse feedback -----
+     clicking a heading permalink (or the article title) updates the url
+     but marks nothing at the spot that was clicked; a short pulsing
+     highlight answers the click instead (see .is-pulsing in main.css).
+     delegated so the clones inside search results pulse too, and
+     restarted on repeated clicks on the same header */
+  document.addEventListener("click", function (ev) {
+    var link = ev.target.closest(
+      ".article-body .heading-link, .article-title a"
+    );
+    if (!link) return;
+    link.classList.remove("is-pulsing");
+    void link.offsetWidth; /* reflow so the animation restarts */
+    link.classList.add("is-pulsing");
+  });
+  document.addEventListener("animationend", function (ev) {
+    if (ev.target.classList) ev.target.classList.remove("is-pulsing");
+  });
+
   /* ----- custom scrollbar indicator -----
      the native scrollbar is hidden (see main.css) so the geometry never
      depends on system defaults. this drives the fixed indicator from
