@@ -54,7 +54,7 @@
     {{ else if $isCategory }}
     <div class="site-header">
       {{ partial "article-banner.html" (dict "back" $back) }}
-      {{ partial "search-bar.html" . }}
+      {{ partial "search-bar.html" (dict "framed" true) }}
     </div>
     {{ else }}
     {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
