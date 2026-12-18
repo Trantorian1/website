@@ -161,13 +161,22 @@
   });
 
   /* stepping back through the deep trail of header clicks: whichever
-     fragment the url settles on marks its header, so it stays clear
-     which one is selected. hashchange only fires on navigation, so a
-     first visit — even one carrying a fragment — stays unmarked */
-  window.addEventListener("hashchange", function () {
+     fragment the url settles on marks its header with the same flash.
+     same-document steps fire hashchange; a step that reloads the
+     document (history interleaved with other pages) is recognised by
+     the navigation timing type, while a first visit — navigate or
+     reload — stays unmarked */
+  var flashCurrentHeader = function () {
     var link = highlightTargetForHash();
     if (link) applyHighlight(link);
-  });
+  };
+  window.addEventListener("hashchange", flashCurrentHeader);
+  var navigationEntry = performance.getEntriesByType
+    ? performance.getEntriesByType("navigation")[0]
+    : null;
+  if (navigationEntry && navigationEntry.type === "back_forward") {
+    flashCurrentHeader();
+  }
 
   /* ----- custom scrollbar indicator -----
      the native scrollbar is hidden (see main.css) so the geometry never

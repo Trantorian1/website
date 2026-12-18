@@ -589,12 +589,20 @@ main.is-searching > :not(.search-results):not(.list-title) {
 }
 /* clicking a heading permalink (or the article title) updates the url but
    marks nothing at the spot; a solid highlight answers the click for
-   half a second before disappearing (main.js toggles the class). the
-   box shadow spills the highlight a few pixels past the glyphs so it
-   reads as a block around the text rather than a paint-over of it */
+   half a second before disappearing (main.js toggles the class). in
+   article context the highlighted link sits alone in its block, so
+   padding plus matching negative margin spills the highlight past the
+   glyphs without shifting flow and without growing into the leading
+   above and below — a symmetric box-shadow did cover neighbouring text
+   on wrapped headers. elsewhere (cloned search summaries) the link
+   shares its line with prose, so the background stays tight to the text */
 .is-highlighted {
   background-color: var(--highlight-bg);
-  box-shadow: 0 0 0 8px var(--highlight-bg);
+}
+.article-body .is-highlighted,
+.article-title .is-highlighted {
+  padding: 2px 8px;
+  margin: 0 -8px;
 }
 
 /* the trailing permalink marker: hidden by default because clamped
