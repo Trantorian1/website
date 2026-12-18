@@ -418,6 +418,12 @@ html::-webkit-scrollbar {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
 }
+/* compact screens skip the selection interaction entirely, so the
+   outline must not show even though the state tracks it internally */
+html.is-compact .search-results .is-selected,
+html.is-compact .term-list .is-selected {
+  outline: none;
+}
 
 /* while searching, the results replace the page's own content — the
    category title excepted: on term pages it stays above the results
