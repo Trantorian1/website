@@ -545,9 +545,12 @@ main.is-searching > :not(.search-results) {
   font-weight: 400;
   font-size: var(--text-heading);
 }
-/* the whole heading is a permalink; keep the heading text in fg color */
+/* the whole heading is a permalink; keep the heading text in fg color.
+   the article title is a permalink too — to the page's default url */
 .article-body a.heading-link,
-.article-body a.heading-link:visited {
+.article-title a.heading-link,
+.article-body a.heading-link:visited,
+.article-title a.heading-link:visited {
   color: inherit;
   text-decoration: none;
 }
@@ -558,6 +561,8 @@ main.is-searching > :not(.search-results) {
 .heading-anchor {
   margin-left: 4px;
   color: inherit;
+  /* the display font everywhere, for visual consistency */
+  font-family: var(--font-display);
   font-style: normal;
   opacity: 0;
 }
