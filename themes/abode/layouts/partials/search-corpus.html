@@ -7,7 +7,7 @@
   {{ range $pages }}
   <div data-search-url="{{ .RelPermalink }}" data-search-section="{{ .Section }}">
     {{ if eq .Section "projects" }}
-    {{ partial "project.html" (dict "page" . "link" true) }}
+    {{ partial "project.html" (dict "page" .) }}
     {{ else }}
     {{ partial "article-preview.html" . }}
     {{ end }}

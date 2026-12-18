@@ -1,12 +1,14 @@
-{{/* accepts a dict of {page, link}: link renders the title as a link to
-     the project page — search results need an internal destination for
-     projects, the projects page itself stays unlinked */}}
+{{/* accepts a dict of {page}: the title is a link to the project's
+     website, like the open-new-window icon, when the frontmatter
+     provides one; only the title and that icon are clickable */}}
 {{ $page := .page }}
 <article class="project">
   <div class="project-heading">
     <div class="project-heading-row">
       <h2 class="project-title">
-        {{ if .link }}<a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>{{ else }}{{ $page.Title }}{{ end }}
+        {{ with $page.Params.website }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $page.Title }}</a>
+        {{ else }}{{ $page.Title }}{{ end }}
       </h2>
       {{ partial "categories.html" $page }}
       {{ with $page.Params.website }}

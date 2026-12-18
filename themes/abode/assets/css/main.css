@@ -104,14 +104,16 @@ a {
   color: inherit;
 }
 /* accent colors only inside long-form prose (articles, about, previews
-   and project descriptions) so links read as links everywhere the design
-   shows prose; navigation chrome keeps the fg colour. the article
-   banner's back link is the exception: it reads as a prose link, so it
-   takes the accent colours like the rest */
+   and project descriptions) and on the preview/project titles, so links
+   read as links everywhere the design shows prose; navigation chrome
+   keeps the fg colour. the article banner's back link is the exception:
+   it reads as a prose link, so it takes the accent colours like the rest */
 .article-body a,
 .about-text a,
 .article-preview-summary a,
 .project-description a,
+.article-preview-title a,
+.project-title a,
 .article-banner-back {
   color: var(--link);
 }
@@ -119,6 +121,8 @@ a {
 .about-text a:visited,
 .article-preview-summary a:visited,
 .project-description a:visited,
+.article-preview-title a:visited,
+.project-title a:visited,
 .article-banner-back:visited {
   color: var(--link-visited);
 }
@@ -404,11 +408,7 @@ main.is-searching > :not(.search-results) {
 .search-results[hidden] {
   display: none; /* the list geometry's display would beat the attribute */
 }
-/* project results link to their page, like article results do */
-.search-results .project-title a {
-  color: inherit;
-  text-decoration: none;
-}
+
 
 /* ---------- article list & previews ---------- */
 /* article previews, project cards and search results share one list
@@ -431,18 +431,7 @@ main.is-searching > :not(.search-results) {
   font-size: var(--text-heading);
   line-height: 1.2;
 }
-.article-preview {
-  position: relative;
-}
-.article-preview-title a {
-  text-decoration: none;
-}
-/* make the whole preview clickable */
-.article-preview-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
+
 .article-meta {
   display: flex;
   align-items: center;
@@ -458,8 +447,6 @@ main.is-searching > :not(.search-results) {
   gap: 12px;
 }
 .category {
-  position: relative;
-  z-index: 1; /* stay clickable above the stretched preview link */
   text-decoration: none;
 }
 .article-preview-summary {
