@@ -410,8 +410,10 @@ html::-webkit-scrollbar {
   display: inline-flex;
   color: var(--fg);
 }
-/* while searching, the results replace the page's own content */
-main.is-searching > :not(.search-results) {
+/* while searching, the results replace the page's own content — the
+   category title excepted: on term pages it stays above the results
+   while only the previews and projects are swapped out */
+main.is-searching > :not(.search-results):not(.list-title) {
   display: none;
 }
 .search-results[hidden] {
