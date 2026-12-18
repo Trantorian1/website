@@ -411,8 +411,10 @@ html::-webkit-scrollbar {
   color: var(--fg);
 }
 /* the keyboard-selected result wears the theme's focus outline, so the
-   arrows and Enter have a visible anchor (see main.js) */
-.search-results .is-selected {
+   arrows and Enter have a visible anchor (see main.js); the categories
+   list selects its filtered rows instead of result entries */
+.search-results .is-selected,
+.term-list .is-selected {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
 }

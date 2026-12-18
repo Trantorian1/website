@@ -261,11 +261,34 @@
   var searchCorpus = document.getElementById("search-corpus");
   if (searchInput && searchMode === "names") {
     var termItems = document.querySelectorAll(".term-list > li");
+    var termSelected = -1;
+    var visibleTerms = function () {
+      return Array.prototype.filter.call(
+        termItems,
+        function (li) {
+          return !li.hidden;
+        }
+      );
+    };
+    var updateTermSelection = function (index) {
+      var visible = visibleTerms();
+      termItems.forEach(function (li) {
+        li.classList.remove("is-selected");
+      });
+      termSelected = index;
+      if (index >= 0 && visible[index]) {
+        visible[index].classList.add("is-selected");
+        visible[index].scrollIntoView({ block: "nearest" });
+      }
+    };
     var filterTerms = function (query) {
       var q = query.trim().toLowerCase();
       termItems.forEach(function (li) {
         li.hidden = q !== "" && li.textContent.toLowerCase().indexOf(q) === -1;
       });
+      /* while the names search is active the topmost visible row is
+         selected, mirroring the result selection on the other pages */
+      updateTermSelection(q === "" || !visibleTerms().length ? -1 : 0);
     };
     searchInput.addEventListener("input", function () {
       filterTerms(searchInput.value);
@@ -275,6 +298,23 @@
         searchInput.value = "";
         filterTerms("");
         searchInput.blur();
+        return;
+      }
+      /* the selection interaction is a large-screen affordance */
+      if (root.classList.contains("is-compact")) return;
+      var visible = visibleTerms();
+      if (!visible.length) return;
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        var next =
+          ev.key === "ArrowDown" ? termSelected + 1 : termSelected - 1;
+        if (next < 0) next = 0;
+        if (next > visible.length - 1) next = visible.length - 1;
+        if (next !== termSelected) updateTermSelection(next);
+      } else if (ev.key === "Enter") {
+        if (termSelected < 0 || !visible[termSelected]) return;
+        var link = visible[termSelected].querySelector("a");
+        if (link) window.location.assign(link.href);
       }
     });
   } else if (searchInput && searchResults && searchCorpus) {
