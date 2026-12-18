@@ -244,7 +244,14 @@
             /* result urls carry the site origin; the corpus keys are paths */
             var path = String(result.url).replace(/^https?:\/\/[^/]+/, "");
             var entry = corpusEntries[path];
-            if (entry) {
+            /* render-layer guard: the pagefind filter already scopes the
+               query, but out-of-scope entries are dropped here too so a
+               foreign result can never leak into the list */
+            if (
+              entry &&
+              (!searchScope ||
+                entry.getAttribute("data-search-section") === searchScope)
+            ) {
               searchResults.appendChild(entry.cloneNode(true));
             }
           });

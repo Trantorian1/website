@@ -1,10 +1,11 @@
 {{/* pre-rendered previews for every searchable page; main.js maps
      pagefind result URLs onto these entries so search results reuse
-     the list components verbatim */}}
+     the list components verbatim. the section attribute lets main.js
+     enforce the page's search scope at render time */}}
 <template id="search-corpus">
   {{ $pages := union (where site.RegularPages "Section" "articles") (where site.RegularPages "Section" "projects") }}
   {{ range $pages }}
-  <div data-search-url="{{ .RelPermalink }}">
+  <div data-search-url="{{ .RelPermalink }}" data-search-section="{{ .Section }}">
     {{ if eq .Section "projects" }}
     {{ partial "project.html" (dict "page" . "link" true) }}
     {{ else }}
