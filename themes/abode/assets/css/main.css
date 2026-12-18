@@ -312,16 +312,20 @@ html::-webkit-scrollbar {
 
 /* ---------- banner ---------- */
 .banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 35px;
   padding: 24px;
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
   /* stays anchored while the page scrolls so navigation is always one
      glance away: the sticky frame in .site-header does the pinning */
+}
+/* the banner's two groups share one wrapping row; the compact layout
+   restyles this row into the inverted bar (see the is-compact rules) */
+.banner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 35px;
 }
 /* once pinned, the top rule would sit flush against the screen edge;
    hide it (transparent, so the border box never shifts) leaving only
