@@ -915,7 +915,9 @@ html.is-compact .search-results {
   padding: 0 24px;
 }
 html.is-compact .article {
-  padding: 0 24px;
+  /* with no banner above it, the phone designs start the article 32px
+     below the screen edge */
+  padding: 32px 24px;
 }
 
 /* the project tagline and its categories flow as one text line */
