@@ -160,17 +160,23 @@
     if (location.hash === link.hash) applyHighlight(link);
   });
 
-  /* stepping back through the deep trail of header clicks: whichever
-     fragment the url settles on marks its header with the same flash.
-     same-document steps fire hashchange; a step that reloads the
-     document (history interleaved with other pages) is recognised by
-     the navigation timing type, while a first visit — navigate or
-     reload — stays unmarked */
+  /* whichever header the url points at flashes for half a second on
+     every kind of navigation, back and forth: popstate and hashchange
+     cover history steps within the document, pageshow with persisted
+     covers a document restored from the back/forward cache (which
+     never re-runs the script, so the other two cannot see it), and the
+     navigation timing type covers a step that reloads the document. a
+     first visit — navigate or reload — fires none of these and stays
+     unmarked */
   var flashCurrentHeader = function () {
     var link = highlightTargetForHash();
     if (link) applyHighlight(link);
   };
+  window.addEventListener("popstate", flashCurrentHeader);
   window.addEventListener("hashchange", flashCurrentHeader);
+  window.addEventListener("pageshow", function (ev) {
+    if (ev.persisted) flashCurrentHeader();
+  });
   var navigationEntry = performance.getEntriesByType
     ? performance.getEntriesByType("navigation")[0]
     : null;
