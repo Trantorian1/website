@@ -115,6 +115,26 @@
      but marks nothing at the spot that was clicked; a solid highlight
      answers the click for half a second (see .is-highlighted in main.css).
      delegated so the clones inside search results light up too */
+  /* solid highlight for half a second; applying it again restarts it */
+  var applyHighlight = function (el) {
+    el.classList.add("is-highlighted");
+    clearTimeout(el._highlightTimer);
+    el._highlightTimer = setTimeout(function () {
+      el.classList.remove("is-highlighted");
+    }, 500);
+  };
+  /* the link inside whatever heading the current fragment points at;
+     the heading element itself is the fallback for fragments whose
+     heading carries no wrapped link */
+  var highlightTargetForHash = function () {
+    if (!location.hash) return null;
+    var el = document.getElementById(
+      decodeURIComponent(location.hash.slice(1))
+    );
+    if (!el) return null;
+    return el.querySelector("a.heading-link") || el;
+  };
+
   document.addEventListener("click", function (ev) {
     if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
       return;
@@ -130,13 +150,23 @@
       ev.preventDefault();
       history.replaceState(null, "", link.href);
       window.scrollTo(0, 0);
+      applyHighlight(link);
+      return;
     }
-    /* solid highlight for half a second; a second click restarts it */
-    link.classList.add("is-highlighted");
-    clearTimeout(link._highlightTimer);
-    link._highlightTimer = setTimeout(function () {
-      link.classList.remove("is-highlighted");
-    }, 500);
+    /* heading links change the fragment, which fires hashchange below —
+       that does the highlighting so a click and a back navigation light
+       up the same way; a re-click on the already-current fragment
+       changes no hash and highlights directly */
+    if (location.hash === link.hash) applyHighlight(link);
+  });
+
+  /* stepping back through the deep trail of header clicks: whichever
+     fragment the url settles on marks its header, so it stays clear
+     which one is selected. hashchange only fires on navigation, so a
+     first visit — even one carrying a fragment — stays unmarked */
+  window.addEventListener("hashchange", function () {
+    var link = highlightTargetForHash();
+    if (link) applyHighlight(link);
   });
 
   /* ----- custom scrollbar indicator -----
