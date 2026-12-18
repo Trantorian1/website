@@ -744,6 +744,14 @@ html.is-compact .search-bar {
   padding: 12px;
 }
 
+/* the banner and its search bar run edge to edge: compact mode only
+   engages once the column is narrower than the 974px page box (that is
+   what makes the banner wrap), so escaping the page gutters reaches the
+   screen edges exactly */
+html.is-compact .site-header {
+  margin: 0 -24px;
+}
+
 /* no custom scrollbar on small screens */
 html.is-compact .scrollbar,
 html.is-compact .scrollbar.is-visible {
@@ -864,7 +872,8 @@ html.is-compact .about-image {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  margin: 0;
+  /* full-bleed, like the banner */
+  margin: 0 -24px;
 }
 html.is-compact .about-text {
   padding: 32px 24px 0;
