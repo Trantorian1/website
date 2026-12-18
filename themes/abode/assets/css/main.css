@@ -410,6 +410,13 @@ html::-webkit-scrollbar {
   display: inline-flex;
   color: var(--fg);
 }
+/* the keyboard-selected result wears the theme's focus outline, so the
+   arrows and Enter have a visible anchor (see main.js) */
+.search-results .is-selected {
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
+
 /* while searching, the results replace the page's own content — the
    category title excepted: on term pages it stays above the results
    while only the previews and projects are swapped out */

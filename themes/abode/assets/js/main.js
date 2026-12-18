@@ -298,11 +298,29 @@
         corpusEntries[entry.getAttribute("data-search-url")] = entry;
       });
 
+    /* ----- result selection (large screens only) -----
+       the topmost result starts out selected; the arrows walk the list
+       and Enter opens the selection: an article preview navigates to
+       its page, a project opens its website like the component's icon
+       does. compact screens skip the whole interaction */
+    var selectedIndex = -1;
+    var updateSelection = function (index) {
+      var entries = searchResults.children;
+      for (var i = 0; i < entries.length; i++) {
+        entries[i].classList.toggle("is-selected", i === index);
+      }
+      selectedIndex = index;
+      if (index >= 0 && entries[index]) {
+        entries[index].scrollIntoView({ block: "nearest" });
+      }
+    };
+
     var clearSearch = function () {
       var main = document.querySelector("main");
       if (main) main.classList.remove("is-searching");
       searchResults.textContent = "";
       searchResults.hidden = true;
+      selectedIndex = -1;
       refreshScrollbar();
     };
 
@@ -349,6 +367,8 @@
           });
           if (main) main.classList.add("is-searching");
           searchResults.hidden = false;
+          /* the topmost result is selected by default */
+          updateSelection(searchResults.children.length ? 0 : -1);
           refreshScrollbar();
         })
         .catch(function (err) {
@@ -384,6 +404,28 @@
         searchInput.value = "";
         clearSearch();
         searchInput.blur();
+        return;
+      }
+      /* the selection interaction is a large-screen affordance */
+      if (root.classList.contains("is-compact")) return;
+      var entries = searchResults.children;
+      if (!entries.length) return;
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        var next =
+          ev.key === "ArrowDown" ? selectedIndex + 1 : selectedIndex - 1;
+        if (next < 0) next = 0;
+        if (next > entries.length - 1) next = entries.length - 1;
+        if (next !== selectedIndex) updateSelection(next);
+      } else if (ev.key === "Enter") {
+        if (selectedIndex < 0) return;
+        var entry = entries[selectedIndex];
+        if (entry.getAttribute("data-search-section") === "projects") {
+          var link = entry.querySelector("a.project-external");
+          if (link) window.open(link.href, "_blank", "noopener");
+        } else {
+          window.location.assign(entry.getAttribute("data-search-url"));
+        }
       }
     });
   }
