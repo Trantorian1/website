@@ -48,7 +48,7 @@
   /* catppuccin latte yellow: the inline highlight */
   --mark-bg: #f9e2af;
   /* catppuccin latte surface1: the header click highlight */
-  --highlight-bg: #ccd0da;
+  --highlight-bg: #eff1f5;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
   --font-body: "Old Standard TT", serif;
@@ -74,7 +74,7 @@
   /* gruvbox dark bright orange: the inline highlight */
   --mark-bg: #fabd2f;
   /* a shade darker than the page background: the header click highlight */
-  --highlight-bg: #0c0d0d;
+  --highlight-bg: #282828;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -594,7 +594,7 @@ main.is-searching > :not(.search-results):not(.list-title) {
    reads as a block around the text rather than a paint-over of it */
 .is-highlighted {
   background-color: var(--highlight-bg);
-  box-shadow: 0 0 0 4px var(--highlight-bg);
+  box-shadow: 0 0 0 8px var(--highlight-bg);
 }
 
 /* the trailing permalink marker: hidden by default because clamped
