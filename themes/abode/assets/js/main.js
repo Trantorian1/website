@@ -117,10 +117,20 @@
      delegated so the clones inside search results pulse too, and
      restarted on repeated clicks on the same header */
   document.addEventListener("click", function (ev) {
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
+      return;
     var link = ev.target.closest(
       ".article-body .heading-link, .article-title a"
     );
     if (!link) return;
+    if (link.closest(".article-title")) {
+      /* the title links to the page's default url; left to the browser
+         that would reload the document and cut the pulse short, so the
+         url is set without reloading and the top of the page restored */
+      ev.preventDefault();
+      history.replaceState(null, "", link.href);
+      window.scrollTo(0, 0);
+    }
     link.classList.remove("is-pulsing");
     void link.offsetWidth; /* reflow so the animation restarts */
     link.classList.add("is-pulsing");

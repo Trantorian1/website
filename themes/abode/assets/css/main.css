@@ -583,24 +583,18 @@ main.is-searching > :not(.search-results):not(.list-title) {
   text-decoration: none;
 }
 /* clicking a heading permalink (or the article title) updates the url but
-   marks nothing at the spot; a short pulsing highlight answers the click,
-   in the theme's inline-highlight colour (main.js toggles the class) */
+   marks nothing at the spot; a single pulse in a slightly darkened
+   background colour answers the click (main.js toggles the class) */
 .is-pulsing {
-  animation: header-pulse 1.1s ease-out;
+  animation: header-pulse 0.7s ease-out;
 }
 @keyframes header-pulse {
   0%,
   100% {
     background-color: transparent;
   }
-  20% {
-    background-color: color-mix(in srgb, var(--mark-bg) 65%, transparent);
-  }
-  45% {
-    background-color: transparent;
-  }
-  70% {
-    background-color: color-mix(in srgb, var(--mark-bg) 65%, transparent);
+  50% {
+    background-color: color-mix(in srgb, var(--bg) 92%, black);
   }
 }
 @media (prefers-reduced-motion: reduce) {
