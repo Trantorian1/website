@@ -25,6 +25,10 @@
   <div class="page">
     {{ if eq .Section "articles" }}
     {{ partial "article-banner.html" . }}
+    {{/* the hidden banner probe: the compact-layout measurement reads the
+         banner's wrap, so pages that don't display a banner still carry
+         one at its natural width (see .banner-probe in main.css) */}}
+    <div class="banner-probe" inert>{{ partial "banner.html" . }}</div>
     {{ else }}
     {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
     {{ end }}

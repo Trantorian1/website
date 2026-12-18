@@ -99,6 +99,8 @@ body {
   max-width: 974px; /* 926px content column + 24px gutters */
   margin: 0 auto;
   padding: 0 24px;
+  /* anchors the hidden banner probe on pages without a visible banner */
+  position: relative;
 }
 a {
   color: inherit;
@@ -723,6 +725,17 @@ mark {
 .banner-menu,
 .banner-menu-toggle {
   display: none;
+}
+
+/* the hidden banner probe on pages that don't display the banner: laid
+   out at exactly the banner's natural width (the page column minus its
+   gutters) so the compact-layout wrap measurement works there too */
+.banner-probe {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* no custom scrollbar on small screens */
