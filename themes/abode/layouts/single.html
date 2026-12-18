@@ -1,7 +1,10 @@
 {{ define "main" }}
 {{/* data-pagefind-body is a site-wide allowlist: with it here, only the
-     pages rendered by this layout (articles and projects) are indexed */}}
-<article class="article" data-pagefind-body>
+     pages rendered by this layout (articles and projects) are indexed.
+     the section filter lets the context-aware search bars scope queries:
+     the posts page only matches articles, the projects page only projects
+     (see main.js and baseof.html) */}}
+<article class="article" data-pagefind-body data-pagefind-filter="section:{{ .Section }}">
   {{ partial "article-title.html" . }}
   <div class="article-body">
     {{ .Content }}

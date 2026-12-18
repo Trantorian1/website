@@ -201,6 +201,22 @@ html::-webkit-scrollbar {
   cursor: pointer;
   color: var(--fg);
 }
+/* ---------- article banner ----------
+   the article page's minimal chrome: a back link and the theme toggle,
+   pinned to the viewport top while the article scrolls, exactly like the
+   site header frame on the other pages. the back link is a plain anchor,
+   so it keeps the theme's default hyperlink styling */
+.article-banner {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* mirrors the design: 32px left / 24px right / 24px block padding */
+  padding: 24px 24px 24px 32px;
+}
 .codeblock-copy {
   background: none;
   border: none;
@@ -217,6 +233,7 @@ html::-webkit-scrollbar {
 }
 /* ui/meta text pairs the ui font with the body size */
 .banner-action,
+.article-banner-back,
 .article-meta,
 .categories,
 .term-list,
@@ -505,8 +522,10 @@ main.is-searching > :not(.search-results) {
 .article {
   padding: 0 24px 0 32px;
 }
+/* the sticky article banner sits flush above the title; the 24px gap to
+   the body mirrors the design */
 .article-title {
-  margin: var(--space-section) 0;
+  margin: 0 0 24px;
 }
 .article-title h1 {
   margin: 0 0 12px;

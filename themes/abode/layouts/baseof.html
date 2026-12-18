@@ -1,3 +1,18 @@
+{{/* chrome & search wiring shared by every page:
+     - article pages trade the site header for the minimal sticky
+       article-banner (no page title, banner or search bar)
+     - only the posts, projects and categories pages carry a search bar
+     - the search bar is context aware: baseof stamps the page's scope onto
+       the body (articles on the posts page, projects on the projects page,
+       empty on the categories pages) and main.js feeds it to pagefind as a
+       filter, so ranking stays within the scope */}}
+{{- $searchable := or .IsHome (eq .Section "projects") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $scope := "" -}}
+{{- if .IsHome -}}
+{{- $scope = "articles" -}}
+{{- else if eq .Section "projects" -}}
+{{- $scope = "projects" -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="{{ site.LanguageCode }}">
 <head>
@@ -6,17 +21,25 @@
   <title>{{ if and .IsPage (not .IsHome) }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
   {{ partial "head.html" . }}
 </head>
-<body>
+<body data-search-scope="{{ $scope }}">
   <div class="page">
-    {{ partial "header.html" . }}
+    {{ if eq .Section "articles" }}
+    {{ partial "article-banner.html" . }}
+    {{ else }}
+    {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
+    {{ end }}
     <main>
       {{ block "main" . }}{{ end }}
+      {{ if $searchable }}
       <section class="search-results" id="search-results" hidden></section>
+      {{ end }}
     </main>
     {{ partial "footer.html" . }}
   </div>
   {{ partial "scrollbar.html" . }}
+  {{ if $searchable }}
   {{ partial "search-corpus.html" . }}
+  {{ end }}
   {{ partial "scripts.html" . }}
 </body>
 </html>

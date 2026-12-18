@@ -197,7 +197,12 @@
      searched don't pay for it. results reuse the pre-rendered components
      in #search-corpus: pagefind ranks the pages, the corpus supplies
      their markup, and the results replace the page's own content while
-     the query lives. */
+     the query lives. the search is context aware: baseof.html stamps the
+     page's scope onto the body (articles on the posts page, projects on
+     the projects page, empty on the categories pages) and the scope is
+     handed to pagefind as a section filter, so ranking never spills
+     across content types. */
+  var searchScope = document.body.getAttribute("data-search-scope") || null;
   var searchInput = document.getElementById("search-input");
   var searchResults = document.getElementById("search-results");
   var searchCorpus = document.getElementById("search-corpus");
@@ -224,7 +229,7 @@
 
     var runSearch = function (query) {
       pagefindModule
-        .search(query)
+        .search(query, searchScope ? { filters: { section: searchScope } } : {})
         .then(function (search) {
           return Promise.all(
             search.results.map(function (result) {

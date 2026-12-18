@@ -1,0 +1,10 @@
+{{/* the article page's only chrome: a plain hyperlink back to the posts
+     list and the theme toggle. pinned to the viewport top while the
+     article scrolls (see .article-banner in main.css) */}}
+<nav class="article-banner">
+  <a class="article-banner-back" href="{{ site.Home.RelPermalink }}">back</a>
+  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light and dark mode">
+    <span class="icon-light">{{ partial "icon.html" (dict "name" "half-moon") }}</span>
+    <span class="icon-dark">{{ partial "icon.html" (dict "name" "sun-light") }}</span>
+  </button>
+</nav>
