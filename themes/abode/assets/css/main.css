@@ -709,3 +709,140 @@ mark {
 .codeblock.is-copied .icon-check {
   visibility: visible;
 }
+
+/* ---------- compact layout ----------
+   main.js toggles is-compact on <html> as soon as the wide banner's
+   entries no longer fit on a single line (see the layout-mode
+   measurement there): the boundary is content-driven, so every
+   small-screen rule hangs off that class instead of a media query.
+   without JS the banner simply wraps, as it always has */
+.banner-menu,
+.banner-menu-toggle {
+  display: none;
+}
+
+/* no custom scrollbar on small screens */
+html.is-compact .scrollbar,
+html.is-compact .scrollbar.is-visible {
+  display: none;
+}
+
+/* page title: the centred site name only */
+html.is-compact .page-title {
+  margin: 0;
+  padding: 18px 0;
+}
+html.is-compact .page-title-bar {
+  display: none;
+}
+html.is-compact .site-title {
+  font-size: 2.5rem;
+}
+
+/* banner: an inverted bar carrying the current page and the menu toggle */
+html.is-compact .banner {
+  padding: 0;
+  border: none;
+  background: var(--fg);
+}
+html.is-compact .banner-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 49px;
+}
+html.is-compact .banner-nav {
+  flex: 1;
+  justify-content: center;
+  gap: 0;
+}
+/* only the current page labels the collapsed bar ... */
+html.is-compact .banner-nav .page-button:not(.is-active) {
+  display: none;
+}
+/* ... and on the inverted bar it is plain bg-coloured text, not a chip */
+html.is-compact .banner-nav .page-button.is-active {
+  padding: 0;
+  background: none;
+  color: var(--bg);
+}
+html.is-compact .banner-controls {
+  display: none;
+}
+html.is-compact .banner-menu-toggle {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  color: var(--bg);
+}
+html.is-compact .banner-menu-toggle .icon-close {
+  display: none;
+}
+html.is-compact .banner.is-open .banner-menu-toggle .icon-close {
+  display: inline-flex;
+}
+html.is-compact .banner.is-open .banner-menu-toggle .icon-menu {
+  display: none;
+}
+
+/* expanded menu: stacked full-width rows below the bar, in flow so the
+   content below is pushed down rather than covered */
+html.is-compact .banner.is-open .banner-menu {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+html.is-compact .banner-menu .page-button,
+html.is-compact .banner-menu .banner-action {
+  display: block;
+  width: 100%;
+  padding: 5px 0;
+  text-align: center;
+  color: var(--fg);
+}
+html.is-compact .banner-menu .banner-action {
+  padding: 13px 0;
+}
+
+/* content columns: 24px gutters on both sides and a tighter top gap */
+html.is-compact .article-list,
+html.is-compact .project-list,
+html.is-compact .search-results {
+  margin-top: 32px;
+  padding: 0 24px;
+}
+html.is-compact .article {
+  padding: 0 24px;
+}
+
+/* the project tagline and its categories flow as one text line */
+html.is-compact .project-tagline-row {
+  display: block;
+}
+html.is-compact .project-tagline {
+  display: inline;
+}
+html.is-compact .project-tagline-row .categories {
+  display: inline-flex;
+  vertical-align: baseline;
+}
+
+/* about: the portrait goes full-bleed above the text */
+html.is-compact .about {
+  margin-top: 0;
+  padding: 0;
+}
+html.is-compact .about-image {
+  float: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0;
+}
+html.is-compact .about-text {
+  padding: 32px 24px 0;
+}

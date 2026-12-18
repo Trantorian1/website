@@ -191,6 +191,58 @@
     updateBanner();
   }
 
+  /* ----- compact layout & navigation menu -----
+     the small-screen layout is content-driven: as soon as the wide
+     banner's entries no longer fit on a single line, main.js marks the
+     document with is-compact (see the compact rules in main.css). the
+     measurement lifts the class first, since compact hides the very
+     entries the boundary depends on, and flags any flex item that sits
+     on a second row (top at or past another item's bottom) */
+  var bannerEl = document.getElementById("banner");
+  if (bannerEl) {
+    var menuToggle = document.getElementById("banner-menu-toggle");
+    menuToggle.addEventListener("click", function () {
+      var open = bannerEl.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    var updateLayoutMode = function () {
+      root.classList.remove("is-compact");
+      var rects = [];
+      bannerEl
+        .querySelectorAll(
+          ".banner-nav, .banner-nav > *, .banner-controls, .banner-controls > *"
+        )
+        .forEach(function (el) {
+          rects.push(el.getBoundingClientRect());
+        });
+      var wrapped = false;
+      for (var i = 0; i < rects.length && !wrapped; i++) {
+        for (var j = 0; j < rects.length; j++) {
+          if (j !== i && rects[j].top >= rects[i].bottom - 1) {
+            wrapped = true;
+            break;
+          }
+        }
+      }
+      root.classList.toggle("is-compact", wrapped);
+    };
+
+    var layoutScheduled = false;
+    var scheduleLayoutMode = function () {
+      if (layoutScheduled) return;
+      layoutScheduled = true;
+      requestAnimationFrame(function () {
+        layoutScheduled = false;
+        updateLayoutMode();
+      });
+    };
+    window.addEventListener("resize", scheduleLayoutMode);
+    /* fonts can settle after load and change the wrap boundary */
+    window.addEventListener("load", scheduleLayoutMode);
+    updateLayoutMode();
+  }
+
   /* ----- local search (pagefind) -----
      the index is generated at build time (pagefind --site public); its
      runtime is imported lazily on first input so pages that are never
