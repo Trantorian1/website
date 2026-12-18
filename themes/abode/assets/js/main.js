@@ -110,12 +110,11 @@
     });
   });
 
-  /* ----- header pulse feedback -----
+  /* ----- header click feedback -----
      clicking a heading permalink (or the article title) updates the url
-     but marks nothing at the spot that was clicked; a short pulsing
-     highlight answers the click instead (see .is-pulsing in main.css).
-     delegated so the clones inside search results pulse too, and
-     restarted on repeated clicks on the same header */
+     but marks nothing at the spot that was clicked; a solid highlight
+     answers the click for a second (see .is-highlighted in main.css).
+     delegated so the clones inside search results light up too */
   document.addEventListener("click", function (ev) {
     if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
       return;
@@ -125,18 +124,19 @@
     if (!link) return;
     if (link.closest(".article-title")) {
       /* the title links to the page's default url; left to the browser
-         that would reload the document and cut the pulse short, so the
-         url is set without reloading and the top of the page restored */
+         that would reload the document and wipe the highlight off, so
+         the url is set without reloading and the top of the page
+         restored */
       ev.preventDefault();
       history.replaceState(null, "", link.href);
       window.scrollTo(0, 0);
     }
-    link.classList.remove("is-pulsing");
-    void link.offsetWidth; /* reflow so the animation restarts */
-    link.classList.add("is-pulsing");
-  });
-  document.addEventListener("animationend", function (ev) {
-    if (ev.target.classList) ev.target.classList.remove("is-pulsing");
+    /* solid highlight for a second; a second click restarts the timer */
+    link.classList.add("is-highlighted");
+    clearTimeout(link._highlightTimer);
+    link._highlightTimer = setTimeout(function () {
+      link.classList.remove("is-highlighted");
+    }, 1000);
   });
 
   /* ----- custom scrollbar indicator -----
