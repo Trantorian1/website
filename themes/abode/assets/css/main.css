@@ -588,10 +588,13 @@ main.is-searching > :not(.search-results):not(.list-title) {
   text-decoration: none;
 }
 /* clicking a heading permalink (or the article title) updates the url but
-   marks nothing at the spot; a solid highlight answers the click for a
-   second before disappearing (main.js toggles the class) */
+   marks nothing at the spot; a solid highlight answers the click for
+   half a second before disappearing (main.js toggles the class). the
+   box shadow spills the highlight a few pixels past the glyphs so it
+   reads as a block around the text rather than a paint-over of it */
 .is-highlighted {
   background-color: var(--highlight-bg);
+  box-shadow: 0 0 0 4px var(--highlight-bg);
 }
 
 /* the trailing permalink marker: hidden by default because clamped

@@ -113,7 +113,7 @@
   /* ----- header click feedback -----
      clicking a heading permalink (or the article title) updates the url
      but marks nothing at the spot that was clicked; a solid highlight
-     answers the click for a second (see .is-highlighted in main.css).
+     answers the click for half a second (see .is-highlighted in main.css).
      delegated so the clones inside search results light up too */
   document.addEventListener("click", function (ev) {
     if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
@@ -131,12 +131,12 @@
       history.replaceState(null, "", link.href);
       window.scrollTo(0, 0);
     }
-    /* solid highlight for a second; a second click restarts the timer */
+    /* solid highlight for half a second; a second click restarts it */
     link.classList.add("is-highlighted");
     clearTimeout(link._highlightTimer);
     link._highlightTimer = setTimeout(function () {
       link.classList.remove("is-highlighted");
-    }, 1000);
+    }, 500);
   });
 
   /* ----- custom scrollbar indicator -----
