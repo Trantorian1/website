@@ -532,9 +532,13 @@ main.is-searching > :not(.search-results):not(.list-title) {
   font-family: var(--font-ui);
   font-size: var(--text-body);
 }
-/* the open-new-window icon matches the project name's link colour */
+/* the open-new-window icon matches the project name's link colour, and
+   shifts to the visited mauve like every other blue-styled link */
 .project-external {
   color: var(--link);
+}
+.project-external:visited {
+  color: var(--link-visited);
 }
 .project-description {
   font-size: var(--text-body);
