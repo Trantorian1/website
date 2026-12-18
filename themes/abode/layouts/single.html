@@ -5,6 +5,8 @@
      the posts page only matches articles, the projects page only projects
      (see main.js and baseof.html) */}}
 <article class="article" data-pagefind-body data-pagefind-filter="section:{{ .Section }}">
+  {{/* one filter value per category so term pages can scope their search */}}
+  {{ range .GetTerms "categories" }}<span data-pagefind-filter="category:{{ .Name }}"></span>{{ end }}
   {{ partial "article-title.html" . }}
   <div class="article-body">
     {{ .Content }}

@@ -1,17 +1,41 @@
 {{/* chrome & search wiring shared by every page:
      - article pages trade the site header for the minimal sticky
        article-banner (no page title, banner or search bar)
-     - only the posts, projects and categories pages carry a search bar
-     - the search bar is context aware: baseof stamps the page's scope onto
-       the body (articles on the posts page, projects on the projects page,
-       empty on the categories pages) and main.js feeds it to pagefind as a
-       filter, so ranking stays within the scope */}}
+     - category pages share that chrome and add the search bar beneath
+       the banner; the back link goes up one level (a term page to the
+       categories list, the list itself to the posts)
+     - only the posts, projects and category pages carry a search bar
+     - the search bar is context aware: baseof stamps the page's search
+       mode and pagefind filters onto the body (articles on the posts
+       page, projects on the projects page, the category term on term
+       pages) and main.js feeds them to pagefind as filters; the
+       categories list instead filters its category names client-side */}}
 {{- $searchable := or .IsHome (eq .Section "projects") (eq .Kind "taxonomy") (eq .Kind "term") -}}
-{{- $scope := "" -}}
+{{- $isArticle := eq .Section "articles" -}}
+{{- $isCategory := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $searchMode := "pagefind" -}}
+{{- if eq .Kind "taxonomy" -}}
+{{- $searchMode = "names" -}}
+{{- end -}}
+{{- $filters := "" -}}
 {{- if .IsHome -}}
-{{- $scope = "articles" -}}
+{{- $filters = `{"section":"articles"}` -}}
 {{- else if eq .Section "projects" -}}
-{{- $scope = "projects" -}}
+{{- $filters = `{"section":"projects"}` -}}
+{{- else if eq .Kind "term" -}}
+{{- $term := "" -}}
+{{- with .Data.Term -}}
+{{- $term = . -}}
+{{- else -}}
+{{- $term = lower .Title -}}
+{{- end -}}
+{{- $filters = printf `{"category":"%s"}` $term -}}
+{{- end -}}
+{{- $back := site.Home.RelPermalink -}}
+{{- if eq .Kind "term" -}}
+{{- with site.GetPage "/categories" -}}
+{{- $back = .RelPermalink -}}
+{{- end -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="{{ site.LanguageCode }}">
@@ -21,16 +45,25 @@
   <title>{{ if and .IsPage (not .IsHome) }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
   {{ partial "head.html" . }}
 </head>
-<body data-search-scope="{{ $scope }}">
+<body data-search-mode="{{ $searchMode }}" data-search-filters='{{ $filters }}'>
   <div class="page">
-    {{ if eq .Section "articles" }}
-    {{ partial "article-banner.html" . }}
+    {{ if $isArticle }}
+    <div class="site-header">
+      {{ partial "article-banner.html" (dict "back" $back) }}
+    </div>
+    {{ else if $isCategory }}
+    <div class="site-header">
+      {{ partial "article-banner.html" (dict "back" $back) }}
+      {{ partial "search-bar.html" . }}
+    </div>
+    {{ else }}
+    {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
+    {{ end }}
     {{/* the hidden banner probe: the compact-layout measurement reads the
          banner's wrap, so pages that don't display a banner still carry
          one at its natural width (see .banner-probe in main.css) */}}
+    {{ if or $isArticle $isCategory }}
     <div class="banner-probe" inert>{{ partial "banner.html" . }}</div>
-    {{ else }}
-    {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
     {{ end }}
     <main>
       {{ block "main" . }}{{ end }}

@@ -216,11 +216,10 @@ html::-webkit-scrollbar {
    pinned to the viewport top while the article scrolls, exactly like the
    site header frame on the other pages. the back link is a plain anchor,
    so it keeps the theme's default hyperlink styling */
+/* the sticky frame and opaque background come from the .site-header
+   wrapper that baseof puts around this bar on article and category
+   pages */
 .article-banner {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -648,20 +647,32 @@ mark {
 
 /* ---------- list & taxonomy pages ---------- */
 .list-title {
-  margin: var(--space-section) 0 0;
+  /* the category designs sit the title 24px below the search bar and
+     hand the same 24px to the list beneath it */
+  margin: 24px 0;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 2.5rem;
   text-align: center;
 }
+/* term pages: the title's margin provides the gap above, and the list
+   keeps the asymmetric 32/24 gutters at every size, per the designs */
+.term-page-list {
+  margin: 0;
+  padding: 0 24px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 .term-list {
   list-style: none;
-  margin: var(--space-section) auto;
+  margin: 0 auto;
   padding: 0;
   max-width: 600px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  gap: 24px;
 }
 .term-list a {
   text-decoration: none;
@@ -742,6 +753,12 @@ mark {
    one: 12px on both sides instead of 32/24 */
 html.is-compact .search-bar {
   padding: 12px;
+}
+
+/* the phone designs show no banner at all on article and category
+   pages: article content, or just the search bar on category pages */
+html.is-compact .article-banner {
+  display: none;
 }
 
 /* the banner and its search bar run edge to edge: compact mode only

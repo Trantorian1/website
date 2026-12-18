@@ -243,22 +243,49 @@
     updateLayoutMode();
   }
 
-  /* ----- local search (pagefind) -----
+  /* ----- local search -----
      the index is generated at build time (pagefind --site public); its
      runtime is imported lazily on first input so pages that are never
      searched don't pay for it. results reuse the pre-rendered components
      in #search-corpus: pagefind ranks the pages, the corpus supplies
      their markup, and the results replace the page's own content while
      the query lives. the search is context aware: baseof.html stamps the
-     page's scope onto the body (articles on the posts page, projects on
-     the projects page, empty on the categories pages) and the scope is
-     handed to pagefind as a section filter, so ranking never spills
-     across content types. */
-  var searchScope = document.body.getAttribute("data-search-scope") || null;
+     page's filters onto the body (articles on the posts page, projects
+     on the projects page, the category term on term pages) and hands
+     them to pagefind, so ranking never spills across the scope. the
+     categories list searches differently: its bar filters the category
+     names client-side, without touching the index */
+  var searchMode = document.body.getAttribute("data-search-mode") || "pagefind";
   var searchInput = document.getElementById("search-input");
   var searchResults = document.getElementById("search-results");
   var searchCorpus = document.getElementById("search-corpus");
-  if (searchInput && searchResults && searchCorpus) {
+  if (searchInput && searchMode === "names") {
+    var termItems = document.querySelectorAll(".term-list > li");
+    var filterTerms = function (query) {
+      var q = query.trim().toLowerCase();
+      termItems.forEach(function (li) {
+        li.hidden = q !== "" && li.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    };
+    searchInput.addEventListener("input", function () {
+      filterTerms(searchInput.value);
+    });
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        searchInput.value = "";
+        filterTerms("");
+        searchInput.blur();
+      }
+    });
+  } else if (searchInput && searchResults && searchCorpus) {
+    var searchFilters = null;
+    try {
+      searchFilters = JSON.parse(
+        document.body.getAttribute("data-search-filters") || "null"
+      );
+    } catch (e) {
+      searchFilters = null;
+    }
     var refreshScrollbar =
       typeof updateScrollbar === "function" ? updateScrollbar : function () {};
     var pagefindModule = null;
@@ -279,9 +306,29 @@
       refreshScrollbar();
     };
 
+    /* render-layer guard: the pagefind filters already scope the query,
+       but out-of-scope entries are dropped here too so a foreign result
+       can never leak into the list */
+    var entryMatches = function (entry) {
+      if (!searchFilters) return true;
+      if (
+        searchFilters.section &&
+        entry.getAttribute("data-search-section") !== searchFilters.section
+      ) {
+        return false;
+      }
+      if (searchFilters.category) {
+        var cats = (entry.getAttribute("data-search-categories") || "").split(
+          " "
+        );
+        if (cats.indexOf(searchFilters.category) === -1) return false;
+      }
+      return true;
+    };
+
     var runSearch = function (query) {
       pagefindModule
-        .search(query, searchScope ? { filters: { section: searchScope } } : {})
+        .search(query, searchFilters || {})
         .then(function (search) {
           return Promise.all(
             search.results.map(function (result) {
@@ -296,14 +343,7 @@
             /* result urls carry the site origin; the corpus keys are paths */
             var path = String(result.url).replace(/^https?:\/\/[^/]+/, "");
             var entry = corpusEntries[path];
-            /* render-layer guard: the pagefind filter already scopes the
-               query, but out-of-scope entries are dropped here too so a
-               foreign result can never leak into the list */
-            if (
-              entry &&
-              (!searchScope ||
-                entry.getAttribute("data-search-section") === searchScope)
-            ) {
+            if (entry && entryMatches(entry)) {
               searchResults.appendChild(entry.cloneNode(true));
             }
           });

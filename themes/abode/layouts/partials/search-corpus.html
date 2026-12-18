@@ -5,7 +5,15 @@
 <template id="search-corpus">
   {{ $pages := union (where site.RegularPages "Section" "articles") (where site.RegularPages "Section" "projects") }}
   {{ range $pages }}
-  <div data-search-url="{{ .RelPermalink }}" data-search-section="{{ .Section }}">
+  {{- $cats := slice -}}
+  {{- range .GetTerms "categories" -}}
+  {{- $cats = $cats | append .Name -}}
+  {{- end -}}
+  <div
+    data-search-url="{{ .RelPermalink }}"
+    data-search-section="{{ .Section }}"
+    data-search-categories="{{ delimit $cats " " }}"
+  >
     {{ if eq .Section "projects" }}
     {{ partial "project.html" (dict "page" .) }}
     {{ else }}

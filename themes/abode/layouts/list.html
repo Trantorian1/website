@@ -2,14 +2,10 @@
 <h1 class="list-title">{{ .Title }}</h1>
 {{ $projects := sort (where .Pages "Section" "projects") ".Params.idx" }}
 {{ $posts := sort (where .Pages "Section" "!=" "projects") ".Date" "desc" }}
-<section class="article-list">
+<section class="term-page-list">
   {{/* term pages lead with the projects, in their manual idx order, ... */}}
   {{ range $projects }}
   {{ partial "project.html" (dict "page" .) }}
-  {{ end }}
-  {{/* ...the "* * *" motif marks the boundary when both groups are ... */}}
-  {{ if and $projects $posts }}
-  {{ partial "separator.html" . }}
   {{ end }}
   {{/* ...then the posts, newest first, as article previews */}}
   {{ range $posts }}
