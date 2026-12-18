@@ -123,11 +123,15 @@
       el.classList.remove("is-highlighted");
     }, 500);
   };
-  /* the link inside whatever heading the current fragment points at;
-     the heading element itself is the fallback for fragments whose
-     heading carries no wrapped link */
-  var highlightTargetForHash = function () {
-    if (!location.hash) return null;
+  /* the link marking the current header: the one inside whatever heading
+     the current fragment points at (the heading element itself is the
+     fallback for fragments whose heading carries no wrapped link), or
+     the page's own title when the url carries no fragment — stepping
+     back onto a fragment-less entry lands on the title */
+  var currentHeaderLink = function () {
+    if (!location.hash) {
+      return document.querySelector(".article-title a");
+    }
     var el = document.getElementById(
       decodeURIComponent(location.hash.slice(1))
     );
@@ -169,7 +173,7 @@
      first visit — navigate or reload — fires none of these and stays
      unmarked */
   var flashCurrentHeader = function () {
-    var link = highlightTargetForHash();
+    var link = currentHeaderLink();
     if (link) applyHighlight(link);
   };
   window.addEventListener("popstate", flashCurrentHeader);
