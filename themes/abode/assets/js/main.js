@@ -306,10 +306,11 @@
       if (!visible.length) return;
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
+        /* the selection rolls over at both ends of the list */
         var next =
           ev.key === "ArrowDown" ? termSelected + 1 : termSelected - 1;
-        if (next < 0) next = 0;
-        if (next > visible.length - 1) next = visible.length - 1;
+        if (next < 0) next = visible.length - 1;
+        if (next > visible.length - 1) next = 0;
         if (next !== termSelected) updateTermSelection(next);
       } else if (ev.key === "Enter") {
         if (termSelected < 0 || !visible[termSelected]) return;
@@ -452,10 +453,11 @@
       if (!entries.length) return;
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
+        /* the selection rolls over at both ends of the list */
         var next =
           ev.key === "ArrowDown" ? selectedIndex + 1 : selectedIndex - 1;
-        if (next < 0) next = 0;
-        if (next > entries.length - 1) next = entries.length - 1;
+        if (next < 0) next = entries.length - 1;
+        if (next > entries.length - 1) next = 0;
         if (next !== selectedIndex) updateSelection(next);
       } else if (ev.key === "Enter") {
         if (selectedIndex < 0) return;
