@@ -1,0 +1,24 @@
+{{/* pre-rendered previews for every searchable page; main.js maps
+     pagefind result URLs onto these entries so search results reuse
+     the list components verbatim. the section attribute lets main.js
+     enforce the page's search scope at render time */}}
+<template id="search-corpus">
+  {{ $pages := union (where site.RegularPages "Section" "articles") (where site.RegularPages "Section" "projects") }}
+  {{ range $pages }}
+  {{- $cats := slice -}}
+  {{- range .GetTerms "categories" -}}
+  {{- $cats = $cats | append .Name -}}
+  {{- end -}}
+  <div
+    data-search-url="{{ .RelPermalink }}"
+    data-search-section="{{ .Section }}"
+    data-search-categories="{{ delimit $cats " " }}"
+  >
+    {{ if eq .Section "projects" }}
+    {{ partial "project.html" (dict "page" .) }}
+    {{ else }}
+    {{ partial "article-preview.html" . }}
+    {{ end }}
+  </div>
+  {{ end }}
+</template>

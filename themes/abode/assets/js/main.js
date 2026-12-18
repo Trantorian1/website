@@ -1,0 +1,432 @@
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* ----- keyboard focus modality -----
+     see the controls reset in main.css: the focus outline only applies
+     while the document is marked as keyboard-navigated */
+  var setKbdFocus = function (on) {
+    root.classList.toggle("kbd-focus", on);
+  };
+  window.addEventListener("keydown", function (ev) {
+    if (ev.key === "Tab") setKbdFocus(true);
+  });
+  window.addEventListener("pointerdown", function () {
+    setKbdFocus(false);
+  }, true);
+  window.addEventListener("mousedown", function () {
+    setKbdFocus(false);
+  }, true);
+
+  /* ----- light / dark toggle (system theme by default) ----- */
+  var themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    /* expose the state to assistive tech: pressed = dark mode on */
+    themeToggle.setAttribute(
+      "aria-pressed",
+      String(root.dataset.theme === "dark")
+    );
+    themeToggle.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      themeToggle.setAttribute("aria-pressed", String(next === "dark"));
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+    });
+  }
+
+  /* ----- screen-reader announcement for copy success -----
+     the visual "Copied!" label is hidden from assistive tech via
+     visibility, so a dedicated live region announces the result */
+  var copyStatus = null;
+  var announceCopied = function () {
+    if (!copyStatus) {
+      copyStatus = document.createElement("div");
+      copyStatus.className = "visually-hidden";
+      copyStatus.setAttribute("role", "status");
+      document.body.appendChild(copyStatus);
+    }
+    /* clear first so that repeated copies are re-announced */
+    copyStatus.textContent = "";
+    setTimeout(function () {
+      copyStatus.textContent = "Code copied to clipboard";
+    }, 100);
+  };
+
+  /* ----- copy button feedback (swap icon + label for a moment) ----- */
+  /* the timer lives on the block itself so that copying several blocks in
+     quick succession never cancels another block's cleanup */
+  var flashCopied = function (block) {
+    block.classList.add("is-copied");
+    clearTimeout(block._copiedTimer);
+    block._copiedTimer = setTimeout(function () {
+      block.classList.remove("is-copied");
+    }, 1500);
+  };
+
+  var copyText = function (text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    /* fallback for non-secure contexts */
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+      } catch (e) {
+        reject(e);
+      } finally {
+        document.body.removeChild(area);
+      }
+    });
+  };
+
+  document.querySelectorAll(".codeblock-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var block = btn.closest(".codeblock");
+      if (!block) return;
+      /* with line numbers Chroma renders a second <pre> for the gutter;
+         only the code cell carries the language class. its textContent is
+         the source verbatim: line spans end in newline text nodes, with no
+         stray whitespace between them, so it can be copied as-is. */
+      var code = block.querySelector("pre code[class*='language-']");
+      if (!code) return;
+      copyText(code.textContent).then(
+        function () {
+          flashCopied(block);
+          announceCopied();
+        },
+        function (err) {
+          console.warn("copy failed", err);
+        }
+      );
+    });
+  });
+
+  /* ----- custom scrollbar indicator -----
+     the native scrollbar is hidden (see main.css) so the geometry never
+     depends on system defaults. this drives the fixed indicator from
+     layouts/partials/scrollbar.html: shown only while the page overflows
+     the viewport, thumb height proportional to the visible fraction and
+     position proportional to the scroll progress, draggable via pointer
+     events. the last computed geometry is stashed on the node (like the
+     copy timer above) so the drag handler doesn't re-measure per move. */
+  var scrollbar = document.getElementById("scrollbar");
+  var scrollbarThumb = document.getElementById("scrollbar-thumb");
+  if (scrollbar && scrollbarThumb) {
+    var SCROLLBAR_PAD = 4; /* mirrors the 4px padding in main.css */
+    var SCROLLBAR_MIN_THUMB = 24;
+    var geom = { overflow: 0, track: 0, thumb: 0 };
+
+    var updateScrollbar = function () {
+      var doc = document.documentElement;
+      var overflow = doc.scrollHeight - window.innerHeight;
+      if (overflow <= 0) {
+        scrollbar.classList.remove("is-visible");
+        return;
+      }
+      scrollbar.classList.add("is-visible");
+      var track = window.innerHeight - SCROLLBAR_PAD * 2;
+      var thumb = Math.max(
+        track * (window.innerHeight / doc.scrollHeight),
+        SCROLLBAR_MIN_THUMB
+      );
+      var travel = Math.max(track - thumb, 0);
+      geom = {
+        overflow: overflow,
+        track: track,
+        thumb: thumb,
+      };
+      scrollbarThumb.style.height = thumb + "px";
+      scrollbarThumb.style.top =
+        SCROLLBAR_PAD + (window.scrollY / overflow) * travel + "px";
+    };
+
+    var drag = null;
+    scrollbarThumb.addEventListener("pointerdown", function (ev) {
+      drag = { startY: ev.clientY, scrollTop: window.scrollY };
+      scrollbarThumb.setPointerCapture(ev.pointerId);
+    });
+    scrollbarThumb.addEventListener("pointermove", function (ev) {
+      if (!drag || geom.overflow <= 0) return;
+      var travel = geom.track - geom.thumb;
+      if (travel <= 0) return;
+      window.scrollTo(
+        0,
+        drag.scrollTop + ((ev.clientY - drag.startY) * geom.overflow) / travel
+      );
+    });
+    var endDrag = function () {
+      drag = null;
+    };
+    scrollbarThumb.addEventListener("pointerup", endDrag);
+    scrollbarThumb.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("scroll", updateScrollbar, { passive: true });
+    window.addEventListener("resize", updateScrollbar);
+    updateScrollbar();
+  }
+
+  /* ----- banner pinned state -----
+     hides the sticky banner's top rule once it reaches the viewport top
+     (see .banner.is-pinned in main.css). rect.top <= 0 holds in both
+     states: while unstuck it is the distance to the flow position. */
+  var banner = document.querySelector(".banner");
+  if (banner) {
+    var updateBanner = function () {
+      banner.classList.toggle(
+        "is-pinned",
+        banner.getBoundingClientRect().top <= 0
+      );
+    };
+    window.addEventListener("scroll", updateBanner, { passive: true });
+    window.addEventListener("resize", updateBanner);
+    updateBanner();
+  }
+
+  /* ----- compact layout & navigation menu -----
+     the small-screen layout is content-driven: as soon as the wide
+     banner's entries no longer fit on a single line, main.js marks the
+     document with is-compact (see the compact rules in main.css). the
+     measurement lifts the class first, since compact hides the very
+     entries the boundary depends on, and flags any flex item that sits
+     on a second row (top at or past another item's bottom) */
+  var bannerEl = document.getElementById("banner");
+  if (bannerEl) {
+    var menuToggle = document.getElementById("banner-menu-toggle");
+    menuToggle.addEventListener("click", function () {
+      var open = bannerEl.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    var updateLayoutMode = function () {
+      root.classList.remove("is-compact");
+      var rects = [];
+      bannerEl
+        .querySelectorAll(
+          ".banner-nav, .banner-nav > *, .banner-controls, .banner-controls > *"
+        )
+        .forEach(function (el) {
+          rects.push(el.getBoundingClientRect());
+        });
+      var wrapped = false;
+      for (var i = 0; i < rects.length && !wrapped; i++) {
+        for (var j = 0; j < rects.length; j++) {
+          if (j !== i && rects[j].top >= rects[i].bottom - 1) {
+            wrapped = true;
+            break;
+          }
+        }
+      }
+      root.classList.toggle("is-compact", wrapped);
+    };
+
+    var layoutScheduled = false;
+    var scheduleLayoutMode = function () {
+      if (layoutScheduled) return;
+      layoutScheduled = true;
+      requestAnimationFrame(function () {
+        layoutScheduled = false;
+        updateLayoutMode();
+      });
+    };
+    window.addEventListener("resize", scheduleLayoutMode);
+    /* fonts can settle after load and change the wrap boundary */
+    window.addEventListener("load", scheduleLayoutMode);
+    updateLayoutMode();
+  }
+
+  /* ----- local search -----
+     the index is generated at build time (pagefind --site public); its
+     runtime is imported lazily on first input so pages that are never
+     searched don't pay for it. results reuse the pre-rendered components
+     in #search-corpus: pagefind ranks the pages, the corpus supplies
+     their markup, and the results replace the page's own content while
+     the query lives. the search is context aware: baseof.html stamps the
+     page's filters onto the body (articles on the posts page, projects
+     on the projects page, the category term on term pages) and hands
+     them to pagefind, so ranking never spills across the scope. the
+     categories list searches differently: its bar filters the category
+     names client-side, without touching the index */
+  var searchMode = document.body.getAttribute("data-search-mode") || "pagefind";
+  var searchInput = document.getElementById("search-input");
+  var searchResults = document.getElementById("search-results");
+  var searchCorpus = document.getElementById("search-corpus");
+  if (searchInput && searchMode === "names") {
+    var termItems = document.querySelectorAll(".term-list > li");
+    var filterTerms = function (query) {
+      var q = query.trim().toLowerCase();
+      termItems.forEach(function (li) {
+        li.hidden = q !== "" && li.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    };
+    searchInput.addEventListener("input", function () {
+      filterTerms(searchInput.value);
+    });
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        searchInput.value = "";
+        filterTerms("");
+        searchInput.blur();
+      }
+    });
+  } else if (searchInput && searchResults && searchCorpus) {
+    var searchFilters = null;
+    try {
+      searchFilters = JSON.parse(
+        document.body.getAttribute("data-search-filters") || "null"
+      );
+    } catch (e) {
+      searchFilters = null;
+    }
+    var refreshScrollbar =
+      typeof updateScrollbar === "function" ? updateScrollbar : function () {};
+    var pagefindModule = null;
+    var searchTimer = null;
+    var corpusEntries = {};
+
+    searchCorpus.content
+      .querySelectorAll("[data-search-url]")
+      .forEach(function (entry) {
+        corpusEntries[entry.getAttribute("data-search-url")] = entry;
+      });
+
+    /* ----- result selection (large screens only) -----
+       the topmost result starts out selected; the arrows walk the list
+       and Enter opens the selection: an article preview navigates to
+       its page, a project opens its website like the component's icon
+       does. compact screens skip the whole interaction */
+    var selectedIndex = -1;
+    var updateSelection = function (index) {
+      var entries = searchResults.children;
+      for (var i = 0; i < entries.length; i++) {
+        entries[i].classList.toggle("is-selected", i === index);
+      }
+      selectedIndex = index;
+      if (index >= 0 && entries[index]) {
+        entries[index].scrollIntoView({ block: "nearest" });
+      }
+    };
+
+    var clearSearch = function () {
+      var main = document.querySelector("main");
+      if (main) main.classList.remove("is-searching");
+      searchResults.textContent = "";
+      searchResults.hidden = true;
+      selectedIndex = -1;
+      refreshScrollbar();
+    };
+
+    /* render-layer guard: the pagefind filters already scope the query,
+       but out-of-scope entries are dropped here too so a foreign result
+       can never leak into the list */
+    var entryMatches = function (entry) {
+      if (!searchFilters) return true;
+      if (
+        searchFilters.section &&
+        entry.getAttribute("data-search-section") !== searchFilters.section
+      ) {
+        return false;
+      }
+      if (searchFilters.category) {
+        var cats = (entry.getAttribute("data-search-categories") || "").split(
+          " "
+        );
+        if (cats.indexOf(searchFilters.category) === -1) return false;
+      }
+      return true;
+    };
+
+    var runSearch = function (query) {
+      pagefindModule
+        .search(query, searchFilters || {})
+        .then(function (search) {
+          return Promise.all(
+            search.results.map(function (result) {
+              return result.data();
+            })
+          );
+        })
+        .then(function (data) {
+          var main = document.querySelector("main");
+          searchResults.textContent = "";
+          data.forEach(function (result) {
+            /* result urls carry the site origin; the corpus keys are paths */
+            var path = String(result.url).replace(/^https?:\/\/[^/]+/, "");
+            var entry = corpusEntries[path];
+            if (entry && entryMatches(entry)) {
+              searchResults.appendChild(entry.cloneNode(true));
+            }
+          });
+          if (main) main.classList.add("is-searching");
+          searchResults.hidden = false;
+          /* the topmost result is selected by default */
+          updateSelection(searchResults.children.length ? 0 : -1);
+          refreshScrollbar();
+        })
+        .catch(function (err) {
+          console.warn("search failed", err);
+        });
+    };
+
+    searchInput.addEventListener("input", function () {
+      var query = searchInput.value.trim();
+      clearTimeout(searchTimer);
+      if (!query) {
+        clearSearch();
+        return;
+      }
+      searchTimer = setTimeout(function () {
+        if (pagefindModule) {
+          runSearch(query);
+          return;
+        }
+        import("/pagefind/pagefind.js")
+          .then(function (mod) {
+            pagefindModule = mod;
+            runSearch(query);
+          })
+          .catch(function (err) {
+            console.warn("search unavailable", err);
+          });
+      }, 150);
+    });
+
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        searchInput.value = "";
+        clearSearch();
+        searchInput.blur();
+        return;
+      }
+      /* the selection interaction is a large-screen affordance */
+      if (root.classList.contains("is-compact")) return;
+      var entries = searchResults.children;
+      if (!entries.length) return;
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        var next =
+          ev.key === "ArrowDown" ? selectedIndex + 1 : selectedIndex - 1;
+        if (next < 0) next = 0;
+        if (next > entries.length - 1) next = entries.length - 1;
+        if (next !== selectedIndex) updateSelection(next);
+      } else if (ev.key === "Enter") {
+        if (selectedIndex < 0) return;
+        var entry = entries[selectedIndex];
+        if (entry.getAttribute("data-search-section") === "projects") {
+          var link = entry.querySelector("a.project-external");
+          if (link) window.open(link.href, "_blank", "noopener");
+        } else {
+          window.location.assign(entry.getAttribute("data-search-url"));
+        }
+      }
+    });
+  }
+})();

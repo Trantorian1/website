@@ -1,0 +1,9 @@
+{{ partial "page-title.html" .page }}
+{{/* banner and search bar share one sticky frame so they pin together;
+     only the pages baseof marks searchable carry the search bar */}}
+<div class="site-header">
+  {{ partial "banner.html" .page }}
+  {{ if .searchable }}
+  {{ partial "search-bar.html" .page }}
+  {{ end }}
+</div>

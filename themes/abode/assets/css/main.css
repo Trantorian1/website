@@ -1,0 +1,918 @@
+/* ---------- fonts (self-hosted, latin subset) ---------- */
+@font-face {
+  font-family: "Cantata One";
+  src: url("/fonts/cantata-one-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oranienbaum";
+  src: url("/fonts/oranienbaum-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Old Standard TT";
+  src: url("/fonts/old-standard-tt-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Old Standard TT";
+  src: url("/fonts/old-standard-tt-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Old Standard TT";
+  src: url("/fonts/old-standard-tt-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- theme variables ---------- */
+:root {
+  --fg: #000;
+  --bg: #fff;
+  /* catppuccin latte lavender / mauve */
+  --link: #7287fd;
+  --link-visited: #8839ef;
+  --surface1: #bcc0cc;
+  /* catppuccin latte base: the code block surface */
+  --code-bg: #eff1f5;
+  /* catppuccin latte yellow: the inline highlight */
+  --mark-bg: #f9e2af;
+  --font-display: "Cantata One", serif;
+  --font-ui: "Oranienbaum", serif;
+  --font-body: "Old Standard TT", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* shared values */
+  --space-section: 48px;
+  --icon-size: 24px;
+  --text-body: 1.25rem;
+  --text-heading: 2rem;
+}
+:root[data-theme="dark"] {
+  --fg: #e8e6e3;
+  --bg: #181a1b;
+  /* catppuccin macchiato lavender / mauve */
+  --link: #b7bdf8;
+  --link-visited: #c6a0f6;
+  --surface1: #494d64;
+  /* gruvbox dark bg0: the code block surface */
+  --code-bg: #282828;
+  /* gruvbox dark fg: the code block keeps its own palette */
+  --code-fg: #ebdbb2;
+  /* gruvbox dark bright orange: the inline highlight */
+  --mark-bg: #fabd2f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fg: #e8e6e3;
+    --bg: #181a1b;
+    --link: #b7bdf8;
+    --link-visited: #c6a0f6;
+    --surface1: #494d64;
+    --code-bg: #282828;
+    --code-fg: #ebdbb2;
+    --mark-bg: #fabd2f;
+  }
+}
+
+/* ---------- base ---------- */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+.page {
+  max-width: 974px; /* 926px content column + 24px gutters */
+  margin: 0 auto;
+  padding: 0 24px;
+  /* anchors the hidden banner probe on pages without a visible banner */
+  position: relative;
+}
+a {
+  color: inherit;
+}
+/* accent colors only inside long-form prose (articles, about, previews
+   and project descriptions) and on the preview/project titles, so links
+   read as links everywhere the design shows prose; navigation chrome
+   keeps the fg colour. the article banner's back link is the exception:
+   it reads as a prose link, so it takes the accent colours like the rest */
+.article-body a,
+.about-text a,
+.article-preview-summary a,
+.project-description a,
+.article-preview-title a,
+.project-title a,
+.article-banner-back {
+  color: var(--link);
+}
+.article-body a:visited,
+.about-text a:visited,
+.article-preview-summary a:visited,
+.project-description a:visited,
+.article-preview-title a:visited,
+.project-title a:visited,
+.article-banner-back:visited {
+  color: var(--link-visited);
+}
+/* heading permalinks are chrome, not prose */
+.article-preview-summary a.heading-link,
+.article-preview-summary a.heading-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- controls reset ----------
+   form controls and buttons opt out of UA styling (appearance, font,
+   colour, background, border, radius, padding, outline) so no component
+   can inherit stray browser chrome; the theme's own outline below
+   replaces the browser's, and applies to keyboard focus only */
+input,
+textarea,
+select,
+button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  outline: none;
+}
+/* :focus-visible also matches mouse focus on text inputs, so the outline
+   is drawn only while the user navigates by keyboard: main.js marks the
+   document after a Tab press and clears it on any pointer press */
+html.kbd-focus :focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* ---------- scrollbar ----------
+   The design's scrollbar: a fixed 20px column hugging the viewport's right
+   edge with 4px of padding around a 12px wide fg-coloured square thumb. The
+   native scrollbar is hidden so the geometry never depends on system
+   defaults; main.js shows the indicator only while the page overflows the
+   viewport and then keeps it fixed and visible, sizing the thumb from the
+   visible fraction and positioning it from the scroll progress. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  display: none;
+  z-index: 3; /* above the pinned banner on narrow viewports */
+}
+.scrollbar.is-visible {
+  display: block;
+}
+.scrollbar-thumb {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  background: var(--fg);
+  border-radius: 0;
+  cursor: grab;
+  touch-action: none; /* the thumb is draggable; don't scroll from it */
+}
+.scrollbar-thumb:active {
+  cursor: grabbing;
+}
+
+/* ---------- shared patterns ---------- */
+/* unstyled controls: the banner link and the theme toggle share one reset
+   so they render as plain text and icons. the copy button opts out: it
+   must inherit the code block's own palette (--code-fg), not the page fg */
+.banner-action,
+.theme-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--fg);
+}
+/* ---------- article banner ----------
+   the article page's minimal chrome: a back link and the theme toggle,
+   pinned to the viewport top while the article scrolls, exactly like the
+   site header frame on the other pages. the back link is a plain anchor,
+   so it keeps the theme's default hyperlink styling */
+/* the sticky frame and opaque background come from the .site-header
+   wrapper that baseof puts around this bar on article and category
+   pages */
+.article-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* mirrors the design: 32px left / 24px right / 24px block padding */
+  padding: 24px 24px 24px 32px;
+}
+.codeblock-copy {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+/* every inline icon shares one base size */
+.icon-link svg,
+.search-icon svg,
+.theme-toggle svg,
+.codeblock-copy svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+/* ui/meta text pairs the ui font with the body size */
+.banner-action,
+.article-banner-back,
+.article-meta,
+.categories,
+.term-list,
+.footer {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+/* long-form prose */
+.article-body,
+.about-text {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* ---------- visually hidden (still exposed to assistive tech) ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- page title ---------- */
+.page-title {
+  margin-bottom: 16px;
+}
+.page-title-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 24px;
+}
+
+.icon-link {
+  display: inline-flex;
+  color: var(--fg);
+}
+.site-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 4rem;
+  line-height: 1.15;
+  text-align: center;
+}
+.site-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- sticky site header ----------
+   the banner and the search bar share one sticky frame, so the search bar
+   stays pinned right below the banner whatever height the banner takes
+   when it wraps on narrow viewports. the opaque background hides content
+   passing behind; above the z-index 1 category chips, which must not paint
+   over it */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+
+/* ---------- banner ---------- */
+.banner {
+  padding: 24px;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  /* stays anchored while the page scrolls so navigation is always one
+     glance away: the sticky frame in .site-header does the pinning */
+}
+/* the banner's two groups share one wrapping row; the compact layout
+   restyles this row into the inverted bar (see the is-compact rules) */
+.banner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 35px;
+}
+/* once pinned, the top rule would sit flush against the screen edge;
+   hide it (transparent, so the border box never shifts) leaving only
+   the bottom line, per the design of a stuck banner */
+.banner.is-pinned {
+  border-top-color: transparent;
+}
+
+.banner-nav,
+.banner-controls {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+.page-button {
+  font-family: var(--font-ui);
+  font-size: var(--text-heading);
+  line-height: 1.2;
+  color: var(--fg);
+  text-decoration: none;
+  padding: 2px 8px;
+}
+.page-button.is-active {
+  background: var(--fg);
+  color: var(--bg);
+}
+.banner-action {
+  text-decoration: none;
+}
+.theme-toggle {
+  display: inline-flex;
+}
+:root[data-theme="light"] .icon-dark {
+  display: none;
+}
+:root[data-theme="dark"] .icon-light {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .icon-light {
+    display: none;
+  }
+  :root:not([data-theme]) .icon-dark {
+    display: inline-flex;
+  }
+}
+
+/* ---------- search ---------- */
+/* the design's bar: a 41px row under the banner with a bottom border,
+   the placeholder at half opacity and the magnifier on the right */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 12px 32px;
+  border-bottom: 1px solid var(--fg);
+}
+/* the category pages frame the bar between the banner and the content */
+.search-bar-framed {
+  border-top: 1px solid var(--fg);
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+.search-input::placeholder {
+  color: var(--fg);
+  opacity: 0.5;
+}
+/* the native clear button would crowd the magnifier on the right */
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-icon {
+  display: inline-flex;
+  color: var(--fg);
+}
+/* the keyboard-selected result wears the theme's focus outline, so the
+   arrows and Enter have a visible anchor (see main.js) */
+.search-results .is-selected {
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* while searching, the results replace the page's own content — the
+   category title excepted: on term pages it stays above the results
+   while only the previews and projects are swapped out */
+main.is-searching > :not(.search-results):not(.list-title) {
+  display: none;
+}
+.search-results[hidden] {
+  display: none; /* the list geometry's display would beat the attribute */
+}
+
+
+/* ---------- article list & previews ---------- */
+/* article previews, project cards and search results share one list
+   geometry: the full content column with the projects frame's 32px/24px
+   side padding */
+.article-list,
+.project-list,
+.search-results {
+  margin-top: var(--space-section);
+  padding: 0 24px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.article-preview-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  /* mirrors the project component: 8px title→meta, then 36px meta→body
+     (the project's 12px heading padding + 24px block gap) */
+  margin: 8px 0 36px;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.category {
+  text-decoration: none;
+}
+.article-preview-summary {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.35;
+  text-align: justify;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+/* the auto summary can contain block elements (paragraphs, headings);
+   flatten them into the clamped flow so the preview stays one justified
+   paragraph while inline marks and links keep their styling */
+.article-preview-summary > * {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}
+
+/* ---------- projects page ---------- */
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.project-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.project-heading-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.project-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+/* the tagline and the category chips share one row, per the design */
+.project-tagline-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.project-tagline {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+/* the open-new-window icon matches the project name's link colour */
+.project-external {
+  color: var(--link);
+}
+.project-description {
+  font-size: var(--text-body);
+  line-height: 1.25;
+  text-align: justify;
+}
+.project-description p {
+  margin: 0;
+}
+
+/* ---------- article page ---------- */
+/* same horizontal inset as the list containers on the other pages */
+.article {
+  padding: 0 24px 0 32px;
+}
+/* the sticky article banner sits flush above the title; the 24px gap to
+   the body mirrors the design */
+.article-title {
+  margin: 0 0 24px;
+}
+.article-title h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.5rem;
+}
+.article-title .article-meta {
+  margin: 0;
+}
+.article-body h2 {
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-heading);
+}
+/* the whole heading is a permalink; keep the heading text in fg color.
+   the article title is a permalink too — to the page's default url */
+.article-body a.heading-link,
+.article-title a.heading-link,
+.article-body a.heading-link:visited,
+.article-title a.heading-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+/* the trailing permalink marker: hidden by default because clamped
+   preview summaries can contain rendered headings, and revealed on the
+   article page (body headings and the title) where the design shows it
+   always visible, in the heading's own colour */
+.heading-anchor {
+  margin-left: 4px;
+  color: inherit;
+  /* the display font everywhere, for visual consistency */
+  font-family: var(--font-display);
+  font-style: normal;
+  opacity: 0;
+}
+.article-body .heading-anchor,
+.article-title .heading-anchor {
+  opacity: 1;
+}
+/* one highlight style everywhere: article bodies, previews, about and
+   project descriptions all use the same mark treatment */
+mark {
+  background: var(--mark-bg);
+  color: #1e2030;
+  padding: 0 2px;
+}
+
+/* ---------- code blocks ---------- */
+.codeblock {
+  margin: 24px 0;
+  /* the code block is a self-contained chroma surface: frame, header and
+     copy icon keep the palette's text colour even when it diverges from
+     the page's own fg */
+  border: 1px solid var(--code-fg, var(--fg));
+  color: var(--code-fg, var(--fg));
+  text-align: left;
+  /* the whole component shares the chroma surface colour, so the frame
+     and header don't read as a second background around the code */
+  background: var(--code-bg);
+}
+.codeblock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+.codeblock-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.codeblock-copy {
+  display: inline-flex;
+}
+.codeblock-body {
+  padding: 16px;
+  overflow-x: auto;
+}
+.codeblock-body pre {
+  margin: 0;
+}
+.codeblock-body .chroma {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- about page ---------- */
+.about {
+  margin-top: var(--space-section);
+  /* same horizontal inset as the lists and article pages; the floated
+     image then starts at the inset and the text wraps 590px wide, as in
+     the design */
+  padding: 0 24px 0 32px;
+}
+.about-image {
+  float: left;
+  width: 256px;
+  height: 256px;
+  object-fit: cover;
+  margin: 0 24px 18px 0;
+}
+.about-text h2 {
+  font-weight: 400;
+  font-size: var(--text-heading);
+}
+
+/* ---------- list & taxonomy pages ---------- */
+.list-title {
+  /* the category designs sit the title 24px below the search bar and
+     hand the same 24px to the list beneath it */
+  margin: 24px 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.5rem;
+  text-align: center;
+}
+/* term pages: the title's margin provides the gap above, and the list
+   keeps the asymmetric 32/24 gutters at every size, per the designs */
+.term-page-list {
+  margin: 0;
+  padding: 0 24px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.term-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.term-list a {
+  text-decoration: none;
+}
+.term-count {
+  margin-left: 8px;
+  opacity: 0.6;
+}
+
+/* ---------- separator ---------- */
+/* the "* * *" motif, shared by the page footer and the term-page group
+   boundary; centred by whichever context holds it (the footer's
+   text-align, or align-self inside a flex list) */
+.separator {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  word-spacing: 0.75em;
+  align-self: center;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: var(--space-section) 0 24px;
+  text-align: center;
+}
+
+/* ---------- copied feedback (inline, in the code block header) ----------
+   Both states are stacked in a 1x1 grid and toggled with visibility, so the
+   label/icon boxes always size to the larger of the two contents and never
+   jump when the state flips. */
+.codeblock-lang,
+.codeblock-copy {
+  display: inline-grid;
+}
+.codeblock-lang > span,
+.codeblock-copy > span {
+  grid-area: 1 / 1;
+}
+.codeblock-lang {
+  justify-items: end;
+}
+.codeblock .copied-label,
+.codeblock .icon-check {
+  visibility: hidden;
+}
+.codeblock.is-copied .lang-label,
+.codeblock.is-copied .icon-copy {
+  visibility: hidden;
+}
+.codeblock.is-copied .copied-label,
+.codeblock.is-copied .icon-check {
+  visibility: visible;
+}
+
+/* ---------- compact layout ----------
+   main.js toggles is-compact on <html> as soon as the wide banner's
+   entries no longer fit on a single line (see the layout-mode
+   measurement there): the boundary is content-driven, so every
+   small-screen rule hangs off that class instead of a media query.
+   without JS the banner simply wraps, as it always has */
+.banner-menu,
+.banner-menu-toggle {
+  display: none;
+}
+
+/* the hidden banner probe on pages that don't display the banner: laid
+   out at exactly the banner's natural width (the page column minus its
+   gutters) so the compact-layout wrap measurement works there too */
+.banner-probe {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the mobile search-bar variant hugs its edges tighter than the wide
+   one: 12px on both sides instead of 32/24 */
+html.is-compact .search-bar {
+  padding: 12px;
+}
+/* in compact mode the banner is gone and the bar starts at the screen
+   edge, where a top rule would float */
+html.is-compact .search-bar-framed {
+  border-top: none;
+}
+
+/* the phone designs show no banner at all on article and category
+   pages: article content, or just the search bar on category pages */
+html.is-compact .article-banner {
+  display: none;
+}
+
+/* the banner and its search bar run edge to edge: compact mode only
+   engages once the column is narrower than the 974px page box (that is
+   what makes the banner wrap), so escaping the page gutters reaches the
+   screen edges exactly */
+html.is-compact .site-header {
+  margin: 0 -24px;
+}
+
+/* no custom scrollbar on small screens */
+html.is-compact .scrollbar,
+html.is-compact .scrollbar.is-visible {
+  display: none;
+}
+
+/* page title: the centred site name only */
+html.is-compact .page-title {
+  margin: 0;
+  padding: 18px 0;
+}
+html.is-compact .page-title-bar {
+  display: none;
+}
+html.is-compact .site-title {
+  font-size: 2.5rem;
+}
+
+/* banner: an inverted bar carrying the current page and the menu toggle */
+html.is-compact .banner {
+  padding: 0;
+  border: none;
+  background: var(--fg);
+}
+html.is-compact .banner-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 49px;
+}
+html.is-compact .banner-nav {
+  flex: 1;
+  justify-content: center;
+  gap: 0;
+}
+/* only the current page labels the collapsed bar ... */
+html.is-compact .banner-nav .page-button:not(.is-active) {
+  display: none;
+}
+/* ... and on the inverted bar it is plain bg-coloured text, not a chip */
+html.is-compact .banner-nav .page-button.is-active {
+  padding: 0;
+  background: none;
+  color: var(--bg);
+}
+html.is-compact .banner-controls {
+  display: none;
+}
+html.is-compact .banner-menu-toggle {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  color: var(--bg);
+}
+html.is-compact .banner-menu-toggle .icon-close {
+  display: none;
+}
+html.is-compact .banner.is-open .banner-menu-toggle .icon-close {
+  display: inline-flex;
+}
+html.is-compact .banner.is-open .banner-menu-toggle .icon-menu {
+  display: none;
+}
+
+/* expanded menu: stacked full-width rows below the bar, in flow so the
+   content below is pushed down rather than covered */
+html.is-compact .banner.is-open .banner-menu {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+html.is-compact .banner-menu .page-button,
+html.is-compact .banner-menu .banner-action {
+  display: block;
+  width: 100%;
+  padding: 5px 0;
+  text-align: center;
+  color: var(--fg);
+}
+html.is-compact .banner-menu .banner-action {
+  padding: 13px 0;
+}
+
+/* content columns: 24px gutters on both sides and a tighter top gap */
+html.is-compact .article-list,
+html.is-compact .project-list,
+html.is-compact .search-results {
+  margin-top: 32px;
+  padding: 0 24px;
+}
+html.is-compact .article {
+  padding: 0 24px;
+}
+
+/* the project tagline and its categories flow as one text line */
+html.is-compact .project-tagline-row {
+  display: block;
+}
+html.is-compact .project-tagline {
+  display: inline;
+}
+html.is-compact .project-tagline-row .categories {
+  display: inline-flex;
+  vertical-align: baseline;
+}
+
+/* about: the portrait goes full-bleed above the text */
+html.is-compact .about {
+  margin-top: 0;
+  padding: 0;
+}
+html.is-compact .about-image {
+  float: none;
+  display: block;
+  /* the portrait is full-bleed like the banner: 100% of the column plus
+     the two gutters the negative margins give back, so it neither keeps
+     the gutter on the right nor falls back to the intrinsic 460px that
+     an auto width would resolve to for a replaced element */
+  width: calc(100% + 48px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0 -24px;
+}
+html.is-compact .about-text {
+  padding: 32px 24px 0;
+}

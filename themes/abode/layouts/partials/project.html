@@ -1,0 +1,30 @@
+{{/* accepts a dict of {page}: the title is a link to the project's
+     website, like the open-new-window icon, when the frontmatter
+     provides one; only the title and that icon are clickable. the
+     category chips sit right after the tagline, per the design */}}
+{{ $page := .page }}
+<article class="project">
+  <div class="project-heading">
+    <div class="project-heading-row">
+      <h2 class="project-title">
+        {{ with $page.Params.website }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $page.Title }}</a>
+        {{ else }}{{ $page.Title }}{{ end }}
+      </h2>
+      {{ with $page.Params.website }}
+      <a class="icon-link project-external" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="{{ printf "Open %s in a new window" $page.Title }}">
+        {{ partial "icon.html" (dict "name" "open-new-window") }}
+      </a>
+      {{ end }}
+    </div>
+    <div class="project-tagline-row">
+      {{ with $page.Params.description }}
+      <p class="project-tagline">{{ . }}</p>
+      {{ end }}
+      {{ partial "categories.html" $page }}
+    </div>
+  </div>
+  <div class="project-description">
+    {{ $page.Content }}
+  </div>
+</article>

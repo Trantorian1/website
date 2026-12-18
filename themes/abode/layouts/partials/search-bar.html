@@ -1,0 +1,20 @@
+{{/* framed: the category pages sit the bar between two rules, under the
+     banner; the other pages leave it with its bottom rule alone. the
+     flag only arrives as a dict — a page context errors on unknown
+     fields, so it is only read when the context is a map */}}
+{{- $framed := false -}}
+{{- if reflect.IsMap . -}}
+{{- $framed = .framed -}}
+{{- end -}}
+<div class="search-bar{{ if $framed }} search-bar-framed{{ end }}">
+  <label class="visually-hidden" for="search-input">Search</label>
+  <input
+    class="search-input"
+    id="search-input"
+    type="search"
+    placeholder="Search"
+    autocomplete="off"
+    spellcheck="false"
+  />
+  <span class="search-icon">{{ partial "icon.html" (dict "name" "search") }}</span>
+</div>
