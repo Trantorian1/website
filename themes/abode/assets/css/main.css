@@ -105,17 +105,21 @@ a {
 }
 /* accent colors only inside long-form prose (articles, about, previews
    and project descriptions) so links read as links everywhere the design
-   shows prose; navigation chrome keeps the fg colour */
+   shows prose; navigation chrome keeps the fg colour. the article
+   banner's back link is the exception: it reads as a prose link, so it
+   takes the accent colours like the rest */
 .article-body a,
 .about-text a,
 .article-preview-summary a,
-.project-description a {
+.project-description a,
+.article-banner-back {
   color: var(--link);
 }
 .article-body a:visited,
 .about-text a:visited,
 .article-preview-summary a:visited,
-.project-description a:visited {
+.project-description a:visited,
+.article-banner-back:visited {
   color: var(--link-visited);
 }
 /* heading permalinks are chrome, not prose */
