@@ -1,15 +1,25 @@
+{{/* article pages render the banner twice: never visibly, but hidden as
+     the compact-measurement probe, which passes a dict with probe: true
+     so the theme toggle inside it stays id-less and the document keeps
+     a single #theme-toggle */}}
+{{- $ctx := . -}}
+{{- $probe := false -}}
+{{- if reflect.IsMap . -}}
+{{- $ctx = .page -}}
+{{- $probe = .probe -}}
+{{- end -}}
 {{ $about := site.GetPage "/about" }}
 {{ $projects := site.GetPage "/projects" }}
 {{/* the navigation links, shared by the wide banner and the compact menu;
      term pages mix posts and projects, so no page button is active */}}
 {{ $links := slice
-  (dict "label" "Posts" "url" site.Home.RelPermalink "active" .IsHome)
+  (dict "label" "Posts" "url" site.Home.RelPermalink "active" $ctx.IsHome)
 }}
 {{ with $projects }}
-{{ $links = $links | append (dict "label" "Projects" "url" .RelPermalink "active" (eq $.RelPermalink .RelPermalink)) }}
+{{ $links = $links | append (dict "label" "Projects" "url" .RelPermalink "active" (eq $ctx.RelPermalink .RelPermalink)) }}
 {{ end }}
 {{ with $about }}
-{{ $links = $links | append (dict "label" "About" "url" .RelPermalink "active" (eq $.RelPermalink .RelPermalink)) }}
+{{ $links = $links | append (dict "label" "About" "url" .RelPermalink "active" (eq $ctx.RelPermalink .RelPermalink)) }}
 {{ end }}
 <nav class="banner" id="banner">
   <div class="banner-bar">
@@ -23,10 +33,7 @@
       {{ with site.Params.mail }}
       <a class="banner-action" href="mailto:{{ . }}">contact</a>
       {{ end }}
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light and dark mode">
-        <span class="icon-light">{{ partial "icon.html" (dict "name" "half-moon") }}</span>
-        <span class="icon-dark">{{ partial "icon.html" (dict "name" "sun-light") }}</span>
-      </button>
+      {{ partial "theme-toggle.html" (dict "probe" $probe) }}
     </div>
     {{/* the menu toggle only exists for the compact layout */}}
     <button class="banner-menu-toggle" type="button" id="banner-menu-toggle" aria-expanded="false" aria-controls="banner-menu" aria-label="Toggle navigation menu">

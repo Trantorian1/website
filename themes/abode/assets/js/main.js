@@ -321,6 +321,25 @@
     updateLayoutMode();
   }
 
+  /* ----- shared search helpers -----
+     Escape clears the bar and its state; the arrow walk rolls the
+     selection over at both ends of the list. both search modes use
+     them so their keydown handlers only carry their own differences */
+  var bindSearchEscape = function (input, clear) {
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Escape") return;
+      input.value = "";
+      clear();
+      input.blur();
+    });
+  };
+  var stepSelection = function (key, index, length) {
+    var next = key === "ArrowDown" ? index + 1 : index - 1;
+    if (next < 0) next = length - 1;
+    if (next > length - 1) next = 0;
+    return next;
+  };
+
   /* ----- local search -----
      the index is generated at build time (pagefind --site public); its
      runtime is imported lazily on first input so pages that are never
@@ -371,24 +390,17 @@
     searchInput.addEventListener("input", function () {
       filterTerms(searchInput.value);
     });
+    bindSearchEscape(searchInput, function () {
+      filterTerms("");
+    });
     searchInput.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        searchInput.value = "";
-        filterTerms("");
-        searchInput.blur();
-        return;
-      }
       /* the selection interaction is a large-screen affordance */
       if (root.classList.contains("is-compact")) return;
       var visible = visibleTerms();
       if (!visible.length) return;
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
-        /* the selection rolls over at both ends of the list */
-        var next =
-          ev.key === "ArrowDown" ? termSelected + 1 : termSelected - 1;
-        if (next < 0) next = visible.length - 1;
-        if (next > visible.length - 1) next = 0;
+        var next = stepSelection(ev.key, termSelected, visible.length);
         if (next !== termSelected) updateTermSelection(next);
       } else if (ev.key === "Enter") {
         if (termSelected < 0 || !visible[termSelected]) return;
@@ -518,24 +530,15 @@
       }, 150);
     });
 
+    bindSearchEscape(searchInput, clearSearch);
     searchInput.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        searchInput.value = "";
-        clearSearch();
-        searchInput.blur();
-        return;
-      }
       /* the selection interaction is a large-screen affordance */
       if (root.classList.contains("is-compact")) return;
       var entries = searchResults.children;
       if (!entries.length) return;
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
-        /* the selection rolls over at both ends of the list */
-        var next =
-          ev.key === "ArrowDown" ? selectedIndex + 1 : selectedIndex - 1;
-        if (next < 0) next = entries.length - 1;
-        if (next > entries.length - 1) next = 0;
+        var next = stepSelection(ev.key, selectedIndex, entries.length);
         if (next !== selectedIndex) updateSelection(next);
       } else if (ev.key === "Enter") {
         if (selectedIndex < 0) return;

@@ -42,12 +42,11 @@
   /* catppuccin latte lavender / mauve */
   --link: #7287fd;
   --link-visited: #8839ef;
-  --surface1: #bcc0cc;
   /* catppuccin latte base: the code block surface */
   --code-bg: #eff1f5;
   /* catppuccin latte yellow: the inline highlight */
   --mark-bg: #f9e2af;
-  /* catppuccin latte surface1: the header click highlight */
+  /* catppuccin latte base00: the header click highlight */
   --highlight-bg: #eff1f5;
   --font-display: "Cantata One", serif;
   --font-ui: "Oranienbaum", serif;
@@ -66,14 +65,13 @@
   /* catppuccin macchiato lavender / mauve */
   --link: #b7bdf8;
   --link-visited: #c6a0f6;
-  --surface1: #494d64;
   /* gruvbox dark bg0: the code block surface */
   --code-bg: #282828;
   /* gruvbox dark fg: the code block keeps its own palette */
   --code-fg: #ebdbb2;
   /* gruvbox dark bright orange: the inline highlight */
   --mark-bg: #fabd2f;
-  /* a shade darker than the page background: the header click highlight */
+  /* gruvbox dark bg0, the code-block surface: the header click highlight */
   --highlight-bg: #282828;
 }
 @media (prefers-color-scheme: dark) {
@@ -82,7 +80,6 @@
     --bg: #181a1b;
     --link: #b7bdf8;
     --link-visited: #c6a0f6;
-    --surface1: #494d64;
     --code-bg: #282828;
     --code-fg: #ebdbb2;
     --mark-bg: #fabd2f;
@@ -445,16 +442,32 @@ main.is-searching > :not(.search-results):not(.list-title) {
 /* article previews, project cards and search results share one list
    geometry: the full content column with the projects frame's 32px/24px
    side padding */
+/* the list containers, the term-page list and the article share one
+   horizontal inset; the four column lists share the column geometry,
+   and the three page lists share the top gap */
 .article-list,
 .project-list,
-.search-results {
-  margin-top: var(--space-section);
+.search-results,
+.term-page-list,
+.article {
   padding: 0 24px 0 32px;
+}
+.article-list,
+.project-list,
+.search-results,
+.term-page-list {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-.article-preview-title {
+.article-list,
+.project-list,
+.search-results {
+  margin-top: var(--space-section);
+}
+/* the preview and project titles are the same italic display heading */
+.article-preview-title,
+.project-title {
   margin: 0;
   font-family: var(--font-body);
   font-style: italic;
@@ -511,27 +524,16 @@ main.is-searching > :not(.search-results):not(.list-title) {
   gap: 8px;
   padding-bottom: 12px;
 }
-.project-heading-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.project-title {
-  margin: 0;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-weight: 400;
-  font-size: var(--text-heading);
-  line-height: 1.2;
-}
-/* the tagline and the category chips share one row, per the design */
+/* the heading row and the tagline row (which also carries the category
+   chips) share one flex row geometry, per the design */
+.project-heading-row,
 .project-tagline-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
+
 .project-tagline {
   margin: 0;
   font-family: var(--font-ui);
@@ -555,20 +557,21 @@ main.is-searching > :not(.search-results):not(.list-title) {
 }
 
 /* ---------- article page ---------- */
-/* same horizontal inset as the list containers on the other pages */
-.article {
-  padding: 0 24px 0 32px;
-}
 /* the sticky article banner sits flush above the title; the 24px gap to
    the body mirrors the design */
 .article-title {
   margin: 0 0 24px;
 }
-.article-title h1 {
-  margin: 0 0 12px;
+/* the page-scale display headings: the article title and the category
+   titles */
+.article-title h1,
+.list-title {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 2.5rem;
+}
+.article-title h1 {
+  margin: 0 0 12px;
 }
 .article-title .article-meta {
   margin: 0;
@@ -663,9 +666,6 @@ mark {
   gap: 12px;
 }
 
-.codeblock-copy {
-  display: inline-flex;
-}
 .codeblock-body {
   padding: 16px;
   overflow-x: auto;
@@ -704,19 +704,7 @@ mark {
   /* the category designs sit the title 24px below the search bar and
      hand the same 24px to the list beneath it */
   margin: 24px 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.5rem;
   text-align: center;
-}
-/* term pages: the title's margin provides the gap above, and the list
-   keeps the asymmetric 32/24 gutters at every size, per the designs */
-.term-page-list {
-  margin: 0;
-  padding: 0 24px 0 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
 }
 .term-list {
   list-style: none;
