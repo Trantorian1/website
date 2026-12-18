@@ -738,6 +738,12 @@ mark {
   pointer-events: none;
 }
 
+/* the mobile search-bar variant hugs its edges tighter than the wide
+   one: 12px on both sides instead of 32/24 */
+html.is-compact .search-bar {
+  padding: 12px;
+}
+
 /* no custom scrollbar on small screens */
 html.is-compact .scrollbar,
 html.is-compact .scrollbar.is-visible {
