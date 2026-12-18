@@ -494,10 +494,21 @@ main.is-searching > :not(.search-results) {
   font-size: var(--text-heading);
   line-height: 1.2;
 }
+/* the tagline and the category chips share one row, per the design */
+.project-tagline-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .project-tagline {
   margin: 0;
   font-family: var(--font-ui);
   font-size: var(--text-body);
+}
+/* the open-new-window icon matches the project name's link colour */
+.project-external {
+  color: var(--link);
 }
 .project-description {
   font-size: var(--text-body);
