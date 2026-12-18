@@ -868,13 +868,14 @@ html.is-compact .about {
 html.is-compact .about-image {
   float: none;
   display: block;
-  /* auto, not 100%: with a specified width the negative margins would
-     shift the box without widening it, leaving a gutter on the right */
-  width: auto;
+  /* the portrait is full-bleed like the banner: 100% of the column plus
+     the two gutters the negative margins give back, so it neither keeps
+     the gutter on the right nor falls back to the intrinsic 460px that
+     an auto width would resolve to for a replaced element */
+  width: calc(100% + 48px);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  /* full-bleed, like the banner */
   margin: 0 -24px;
 }
 html.is-compact .about-text {
