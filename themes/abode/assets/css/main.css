@@ -599,8 +599,14 @@ main.is-searching > :not(.search-results):not(.list-title) {
 .is-highlighted {
   background-color: var(--highlight-bg);
 }
+/* the negative stacking layer keeps the spill above the page background
+   but below every other text, so a wrapped header or the title can never
+   cover neighbouring glyphs; the link's own text still paints on top of
+   its own highlight */
 .article-body .is-highlighted,
 .article-title .is-highlighted {
+  position: relative;
+  z-index: -1;
   padding: 2px 8px;
   margin: 0 -8px;
 }
