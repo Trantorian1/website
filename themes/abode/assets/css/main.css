@@ -116,12 +116,12 @@ body {
   margin: 0 auto;
   /* the bottom reserves the whole footer overlay: the 90px bar
      (24px padding twice, the 8px gap and its two text lines) plus the
-     fade band above it, whose height is 20% of the viewport (vh
+     fade band above it, whose height is 25% of the viewport (vh
      fallback, then svh) — the same calc the band uses, so the column
      always ends clear of the band and the overlay rests over empty
      space at the document end */
-  padding: 0 24px calc(90px + 20vh);
-  padding-bottom: calc(90px + 20svh);
+  padding: 0 24px calc(90px + 25vh);
+  padding-bottom: calc(90px + 25svh);
   /* anchors the hidden banner probe on pages without a visible banner */
   position: relative;
   /* grows inside the body flexbox so the column fills the fold on
