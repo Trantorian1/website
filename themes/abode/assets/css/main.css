@@ -114,11 +114,14 @@ body {
   width: 100%;
   max-width: 974px; /* 926px content column + 24px gutters */
   margin: 0 auto;
-  /* the 140px bottom reserves the whole footer overlay: the 90px bar
+  /* the bottom reserves the whole footer overlay: the 90px bar
      (24px padding twice, the 8px gap and its two text lines) plus the
-     50px fade band above it, so content can always scroll clear of
-     both and the overlay rests over empty space at the document end */
-  padding: 0 24px 140px;
+     fade band above it, whose height is 20% of the viewport (vh
+     fallback, then svh) — the same calc the band uses, so the column
+     always ends clear of the band and the overlay rests over empty
+     space at the document end */
+  padding: 0 24px calc(90px + 20vh);
+  padding-bottom: calc(90px + 20svh);
   /* anchors the hidden banner probe on pages without a visible banner */
   position: relative;
   /* grows inside the body flexbox so the column fills the fold on
@@ -820,16 +823,19 @@ mark {
    instead of being hard-clipped by the opaque backdrop. the blur
    ramps in with the same gradient: the mask clips the backdrop
    filter, so content defocuses gradually as it sinks behind the bar
-   rather than popping behind a hard blur edge. 50px on every screen;
-   over empty background the strip is invisible, and only content
-   passing under it fades */
+   rather than popping behind a hard blur edge. its height is 20% of
+   the viewport (vh fallback, then the dynamic-chrome-stable svh);
+   the page column reserves the same amount (see .page), so the band
+   always rests over empty space. over empty background the strip is
+   invisible, and only content passing under it fades */
 .footer::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 50px;
+  height: 20vh;
+  height: 20svh;
   background: linear-gradient(to bottom, transparent, var(--bg));
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
