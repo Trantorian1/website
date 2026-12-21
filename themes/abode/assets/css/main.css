@@ -241,6 +241,10 @@ html::-webkit-scrollbar {
   justify-content: space-between;
   /* mirrors the design: 32px left / 24px right / 24px block padding */
   padding: 24px 24px 24px 32px;
+  /* the design's bottom rule under the bar: on category pages it is the
+     single line above the search bar (which lost its own top rule), on
+     article pages it closes the banner against the content */
+  border-bottom: 1px solid var(--fg);
 }
 .codeblock-copy {
   background: none;
@@ -398,10 +402,6 @@ html::-webkit-scrollbar {
   gap: 12px;
   padding: 12px 24px 12px 32px;
   border-bottom: 1px solid var(--fg);
-}
-/* the category pages frame the bar between the banner and the content */
-.search-bar-framed {
-  border-top: 1px solid var(--fg);
 }
 .search-input {
   flex: 1;
@@ -849,11 +849,6 @@ html.is-compact .footer {
    one: 12px on both sides instead of 32/24 */
 html.is-compact .search-bar {
   padding: 12px;
-}
-/* in compact mode the banner is gone and the bar starts at the screen
-   edge, where a top rule would float */
-html.is-compact .search-bar-framed {
-  border-top: none;
 }
 
 /* the phone designs show no banner at all on article and category
