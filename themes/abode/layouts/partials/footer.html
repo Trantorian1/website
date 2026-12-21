@@ -1,7 +1,8 @@
-{{/* the page's close: the manifesto link and the copyright line, centred
-     on one row in the page's own colours (see the footer section of
-     main.css). it lives outside the page column and is pinned to the fold
-     by the body flexbox; the phone variant hides the link */}}
+{{/* the page's close: the manifesto link stacked over the copyright line,
+     both centred in the page's own colours (see the footer section of
+     main.css). the design unifies the small and large screens into this
+     single variant. it lives outside the page column and is pinned to the
+     fold by the body flexbox */}}
 <footer class="footer">
   <a class="footer-link" href="https://brutalist-web.design/" target="_blank" rel="noopener noreferrer">brutalist web design</a>
   <span class="footer-copy">copyright ©︎ {{ now.Format "2006" }}</span>

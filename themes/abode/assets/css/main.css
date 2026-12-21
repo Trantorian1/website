@@ -781,16 +781,19 @@ mark {
 }
 
 /* ---------- footer ---------- */
-/* the minimal close: both lines centred on one row in the page's own
-   background, at the design's 14px and in the hl lavender, each underlined
-   like the site's other links (the decoration propagates from here to
-   both). only the bottom padding remains: the separator's block margin
-   opens the row above. the body flexbox still pins the row to the fold */
+/* the minimal close: the manifesto link stacked over the copyright line,
+   both centred in the page's own background, at the design's 14px and in
+   the hl lavender, each underlined like the site's other links (the
+   decoration propagates from here to both). the design unifies the small
+   and large screens into this single variant, so no compact override
+   remains. only the bottom padding remains: the separator's block margin
+   opens the stack above. the body flexbox still pins the row to the fold */
 .footer {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 8px;
   padding-bottom: 24px;
   color: var(--link);
   font-family: var(--font-body);
@@ -799,10 +802,6 @@ mark {
   text-decoration: underline;
   text-decoration-thickness: from-font;
   text-underline-position: from-font;
-}
-/* the phone design drops the manifesto link and keeps the copyright alone */
-html.is-compact .footer-link {
-  display: none;
 }
 
 /* ---------- copied feedback (inline, in the code block header) ----------
