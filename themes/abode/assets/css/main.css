@@ -591,6 +591,13 @@ main.is-searching > :not(.search-results):not(.list-title) {
 .article-title {
   margin: 0 0 24px;
 }
+/* the banner's bottom rule must not stick to the title: the design opens
+   the article column 24px below the rule. project pages share this layout
+   but carry no banner, so they keep the shared inset and sit against the
+   search bar's rule, like the term pages do */
+.is-article .article {
+  padding-top: 24px;
+}
 /* the page-scale display headings: the article title and the category
    titles */
 .article-title h1,
