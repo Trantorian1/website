@@ -195,12 +195,15 @@
      per frame keeps the reads from thrashing the writes — a layout read
      issued right after a style write forces a synchronous reflow, which
      is exactly what per-event scroll handlers doing both would trigger.
-     the frame order matters: the compact-layout class flips first, then
-     the scrollbar and the banner measure the settled geometry. */
+     the compact-layout measurement is deliberately NOT part of it: the
+     banner's wrap boundary depends on the viewport width, not on scroll
+     position, so it only recomputes on resize and load — toggling a
+     class that changes page layout on every scroll frame would mutate
+     the document mid-scroll for no reason (and is the kind of mutation
+     that makes real browsers jitter while scrolling) */
   var framePending = false;
   var runFrame = function () {
     framePending = false;
-    if (typeof updateLayoutMode === "function") updateLayoutMode();
     if (typeof updateScrollbar === "function") updateScrollbar();
     if (typeof updateBanner === "function") updateBanner();
   };
@@ -211,8 +214,22 @@
   };
   window.addEventListener("scroll", scheduleFrame, { passive: true });
   window.addEventListener("resize", scheduleFrame);
-  /* fonts can settle after load and change the banner wrap boundary */
-  window.addEventListener("load", scheduleFrame);
+
+  /* the compact-layout measurement: width-driven, so resize and load
+     only — see the scheduler above for why scroll is excluded */
+  var layoutPending = false;
+  var scheduleLayoutMode = function () {
+    if (layoutPending) return;
+    layoutPending = true;
+    requestAnimationFrame(function () {
+      layoutPending = false;
+      if (typeof updateLayoutMode === "function") updateLayoutMode();
+    });
+  };
+  window.addEventListener("resize", scheduleLayoutMode);
+  /* fonts can settle after load and change the wrap boundary */
+  window.addEventListener("load", scheduleLayoutMode);
+  scheduleLayoutMode();
   scheduleFrame();
 
   /* ----- custom scrollbar indicator -----
