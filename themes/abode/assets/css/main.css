@@ -809,6 +809,22 @@ mark {
   text-decoration-thickness: from-font;
   text-underline-position: from-font;
 }
+/* the fade band: a gradient strip glued above the bar so content
+   dissolves into the page background as it approaches the footer
+   instead of being hard-clipped by the opaque backdrop. its height
+   matches the separator's block margin, so at rest the separator sits
+   exactly above the strip and stays untouched; over empty background
+   the strip is invisible, and only content passing under it fades */
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--space-section);
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
 
 /* ---------- copied feedback (inline, in the code block header) ----------
    Both states are stacked in a 1x1 grid and toggled with visibility, so the
