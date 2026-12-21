@@ -86,11 +86,11 @@
         "opencode": "opencode"
       },
       "locked": {
-        "lastModified": 1797425979,
-        "narHash": "sha256-nHeXcH321bNI5vJxCtG3ivcvHAvJeS98nsz3EN+cRns=",
+        "lastModified": 1797864092,
+        "narHash": "sha256-kg6znm+7a0Aiv/VYRUgEy8pvsfBmdnu+tz6/lABJ2wM=",
         "owner": "OpencodeSandbox",
         "repo": "opencode-sandbox",
-        "rev": "a1c4aca1c6da28aede5a0482c3c88bf184164139",
+        "rev": "3079b8b171034b9f80585c107a2410c94a50a8eb",
         "type": "github"
       },
       "original": {

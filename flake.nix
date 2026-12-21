@@ -29,8 +29,16 @@
               git.shutdown.pushOnExit = false;
               git.withLocalChanges = true;
 
+              env.extend = with pkgs; [
+                self'.packages.devenv
+
+                # agent-specific
+                nodejs
+                chromium
+                google-lighthouse
+              ];
+
               forwardPorts = [8888];
-              env.extend = [self'.packages.devenv];
               opencode.config.mountHomeConfig = true;
             };
           };
