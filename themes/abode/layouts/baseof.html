@@ -71,8 +71,11 @@
       <section class="search-results" id="search-results" hidden></section>
       {{ end }}
     </main>
-    {{ partial "footer.html" . }}
+    {{/* the "* * *" motif closes the content column; the full-bleed
+         footer bar lives outside the page box (see .footer in main.css) */}}
+    {{ partial "separator.html" . }}
   </div>
+  {{ partial "footer.html" . }}
   {{ partial "scrollbar.html" . }}
   {{ if $searchable }}
   {{ partial "search-corpus.html" . }}

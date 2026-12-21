@@ -96,6 +96,14 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
+  /* column flexbox with a grown page column: the sticky-footer mechanism
+     that pins the full-bleed bar to the fold (see the footer section);
+     svh keeps that fold honest on mobile browsers with dynamic chrome,
+     vh is the fallback */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 .page {
   max-width: 974px; /* 926px content column + 24px gutters */
@@ -103,6 +111,9 @@ body {
   padding: 0 24px;
   /* anchors the hidden banner probe on pages without a visible banner */
   position: relative;
+  /* grows inside the body flexbox so short pages still push the footer
+     bar down to the fold (see the footer section) */
+  flex: 1;
 }
 a {
   color: inherit;
@@ -250,8 +261,7 @@ html::-webkit-scrollbar {
 .article-banner-back,
 .article-meta,
 .categories,
-.term-list,
-.footer {
+.term-list {
   font-family: var(--font-ui);
   font-size: var(--text-body);
 }
@@ -744,20 +754,45 @@ mark {
 }
 
 /* ---------- separator ---------- */
-/* the "* * *" motif, shared by the page footer and the term-page group
-   boundary; centred by whichever context holds it (the footer's
-   text-align, or align-self inside a flex list) */
+/* the "* * *" motif closing the page column and marking the term-page
+   group boundary: a centred block in the page flow, and inside the flex
+   term list the list's align-items centres it the same way */
 .separator {
   font-family: var(--font-ui);
   font-size: var(--text-body);
   word-spacing: 0.75em;
-  align-self: center;
+  display: block;
+  text-align: center;
+  /* the design's 48px block margin: content above, bar below */
+  margin: var(--space-section) 0;
 }
 
 /* ---------- footer ---------- */
+/* the full-bleed inverted bar: an fg surface carrying bg-coloured copy and
+   the category chip's hl lavender on the external link, so both read in
+   either mode. the wide variant mirrors the content column's 32/24 inset;
+   the compact variant hugs both edges at 24 */
 .footer {
-  padding: var(--space-section) 0 24px;
-  text-align: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  /* the two nowrap texts must never collide on narrow columns */
+  gap: 16px;
+  padding: 12px 24px 12px 32px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  white-space: nowrap;
+}
+.footer-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+html.is-compact .footer {
+  padding: 12px 24px;
 }
 
 /* ---------- copied feedback (inline, in the code block header) ----------
