@@ -97,7 +97,7 @@ body {
   color: var(--fg);
   font-family: var(--font-body);
   /* column flexbox with a grown page column: the sticky-footer mechanism
-     that pins the full-bleed bar to the fold (see the footer section);
+     that pins the footer row to the fold (see the footer section);
      svh keeps that fold honest on mobile browsers with dynamic chrome,
      vh is the fallback */
   display: flex;
@@ -112,7 +112,7 @@ body {
   /* anchors the hidden banner probe on pages without a visible banner */
   position: relative;
   /* grows inside the body flexbox so short pages still push the footer
-     bar down to the fold (see the footer section) */
+     down to the fold (see the footer section) */
   flex: 1;
 }
 a {
@@ -775,39 +775,28 @@ mark {
 }
 
 /* ---------- footer ---------- */
-/* the full-bleed inverted bar: an fg surface carrying bg-coloured copy and
-   the category chip's hl lavender on the external link, so both read in
-   either mode. on wide screens the content row sits on the page's content
-   column, centred in the bar; the compact variant hugs both edges at 24 */
+/* the minimal close: both lines centred on one row in the page's own
+   background, at the design's 14px and in the hl lavender, each underlined
+   like the site's other links (the decoration propagates from here to
+   both). only the bottom padding remains: the separator's block margin
+   opens the row above. the body flexbox still pins the row to the fold */
 .footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  /* the two nowrap texts must never collide on narrow columns */
-  gap: 16px;
-  /* the content keeps the page column's alignment instead of hugging the
-     screen edges: the 926px content column centred in the bar, carrying
-     the column's 32/24 text inset, so the footer reads as part of the
-     page. the max() floors keep the inset sane if the compact class is
-     missing on a narrow viewport */
-  padding-block: 12px;
-  padding-left: max(32px, calc((100% - 926px) / 2 + 32px));
-  padding-right: max(24px, calc((100% - 926px) / 2 + 24px));
-  background: var(--fg);
-  color: var(--bg);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  white-space: nowrap;
-}
-.footer-link {
+  justify-content: center;
+  gap: 18px;
+  padding-bottom: 24px;
   color: var(--link);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-thickness: from-font;
   text-underline-position: from-font;
 }
-html.is-compact .footer {
-  align-items: flex-end;
-  padding: 12px 24px;
+/* the phone design drops the manifesto link and keeps the copyright alone */
+html.is-compact .footer-link {
+  display: none;
 }
 
 /* ---------- copied feedback (inline, in the code block header) ----------
