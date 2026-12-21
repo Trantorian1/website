@@ -114,7 +114,9 @@
      clicking a heading permalink (or the article title) updates the url
      but marks nothing at the spot that was clicked; a solid highlight
      answers the click for half a second (see .is-highlighted in main.css).
-     delegated so the clones inside search results light up too */
+     delegated so the clones inside search results light up too. the title
+     selector is scoped to its h1 so the other links inside the header —
+     the category chips — are not captured and navigate natively */
   /* solid highlight for half a second; applying it again restarts it */
   var applyHighlight = function (el) {
     el.classList.add("is-highlighted");
@@ -143,7 +145,7 @@
     if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
       return;
     var link = ev.target.closest(
-      ".article-body .heading-link, .article-title a"
+      ".article-body .heading-link, .article-title h1 a"
     );
     if (!link) return;
     if (link.closest(".article-title")) {
