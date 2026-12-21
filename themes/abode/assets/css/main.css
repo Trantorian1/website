@@ -763,7 +763,6 @@ mark {
 }
 .term-count {
   margin-left: 8px;
-  opacity: 0.6;
 }
 
 /* ---------- separator ---------- */
@@ -889,7 +888,7 @@ html.is-compact .page-title-bar {
   display: none;
 }
 html.is-compact .site-title {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
 }
 
 /* banner: an inverted bar carrying the current page and the menu toggle */
