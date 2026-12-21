@@ -9,7 +9,11 @@
        mode and pagefind filters onto the body (articles on the posts
        page, projects on the projects page, the category term on term
        pages) and main.js feeds them to pagefind as filters; the
-       categories list instead filters its category names client-side */}}
+       categories list instead filters its category names client-side.
+       the filters are built with jsonify so a category containing a
+       quote or backslash can never break the JSON the script parses
+     - the search corpus is scoped the same way: only the pages the
+       page's own search can reach are pre-rendered into it */}}
 {{- $searchable := or .IsHome (eq .Section "projects") (eq .Kind "taxonomy") (eq .Kind "term") -}}
 {{- $isArticle := eq .Section "articles" -}}
 {{- $isCategory := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
@@ -18,10 +22,13 @@
 {{- $searchMode = "names" -}}
 {{- end -}}
 {{- $filters := "" -}}
+{{- $corpus := slice -}}
 {{- if .IsHome -}}
-{{- $filters = `{"section":"articles"}` -}}
+{{- $corpus = where site.RegularPages "Section" "articles" -}}
+{{- $filters = dict "section" "articles" | jsonify -}}
 {{- else if eq .Section "projects" -}}
-{{- $filters = `{"section":"projects"}` -}}
+{{- $corpus = where site.RegularPages "Section" "projects" -}}
+{{- $filters = dict "section" "projects" | jsonify -}}
 {{- else if eq .Kind "term" -}}
 {{- $term := "" -}}
 {{- with .Data.Term -}}
@@ -29,7 +36,8 @@
 {{- else -}}
 {{- $term = lower .Title -}}
 {{- end -}}
-{{- $filters = printf `{"category":"%s"}` $term -}}
+{{- $corpus = .Pages -}}
+{{- $filters = dict "category" $term | jsonify -}}
 {{- end -}}
 {{- $back := site.Home.RelPermalink -}}
 {{- if eq .Kind "term" -}}
@@ -38,11 +46,11 @@
 {{- end -}}
 {{- end -}}
 <!DOCTYPE html>
-<html lang="{{ site.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if and .IsPage (not .IsHome) }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
   {{ partial "head.html" . }}
 </head>
 <body data-search-mode="{{ $searchMode }}" data-search-filters='{{ $filters }}'>
@@ -67,7 +75,7 @@
     {{ end }}
     <main{{ if $isArticle }} class="is-article"{{ end }}>
       {{ block "main" . }}{{ end }}
-      {{ if $searchable }}
+      {{ if and $searchable (eq $searchMode "pagefind") }}
       <section class="search-results" id="search-results" hidden></section>
       {{ end }}
     </main>
@@ -77,8 +85,8 @@
   </div>
   {{ partial "footer.html" . }}
   {{ partial "scrollbar.html" . }}
-  {{ if $searchable }}
-  {{ partial "search-corpus.html" . }}
+  {{ if and $searchable (eq $searchMode "pagefind") }}
+  {{ partial "search-corpus.html" (dict "pages" $corpus) }}
   {{ end }}
   {{ partial "scripts.html" . }}
 </body>

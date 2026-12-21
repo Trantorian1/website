@@ -188,6 +188,33 @@
     flashCurrentHeader();
   }
 
+  /* ----- frame-scheduled layout updates -----
+     every scroll/resize-driven recomputation funnels through one
+     requestAnimationFrame callback (scheduleFrame): the handlers below
+     read layout and write styles, and batching them into a single pass
+     per frame keeps the reads from thrashing the writes — a layout read
+     issued right after a style write forces a synchronous reflow, which
+     is exactly what per-event scroll handlers doing both would trigger.
+     the frame order matters: the compact-layout class flips first, then
+     the scrollbar and the banner measure the settled geometry. */
+  var framePending = false;
+  var runFrame = function () {
+    framePending = false;
+    if (typeof updateLayoutMode === "function") updateLayoutMode();
+    if (typeof updateScrollbar === "function") updateScrollbar();
+    if (typeof updateBanner === "function") updateBanner();
+  };
+  var scheduleFrame = function () {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(runFrame);
+  };
+  window.addEventListener("scroll", scheduleFrame, { passive: true });
+  window.addEventListener("resize", scheduleFrame);
+  /* fonts can settle after load and change the banner wrap boundary */
+  window.addEventListener("load", scheduleFrame);
+  scheduleFrame();
+
   /* ----- custom scrollbar indicator -----
      the native scrollbar is hidden (see main.css) so the geometry never
      depends on system defaults. this drives the fixed indicator from
@@ -195,7 +222,8 @@
      the viewport, thumb height proportional to the visible fraction and
      position proportional to the scroll progress, draggable via pointer
      events. the last computed geometry is stashed on the node (like the
-     copy timer above) so the drag handler doesn't re-measure per move. */
+     copy timer above) so the drag handler doesn't re-measure per move.
+     the indicator recomputes through the frame scheduler above. */
   var scrollbar = document.getElementById("scrollbar");
   var scrollbarThumb = document.getElementById("scrollbar-thumb");
   if (scrollbar && scrollbarThumb) {
@@ -246,16 +274,13 @@
     };
     scrollbarThumb.addEventListener("pointerup", endDrag);
     scrollbarThumb.addEventListener("pointercancel", endDrag);
-
-    window.addEventListener("scroll", updateScrollbar, { passive: true });
-    window.addEventListener("resize", updateScrollbar);
-    updateScrollbar();
   }
 
   /* ----- banner pinned state -----
      hides the sticky banner's top rule once it reaches the viewport top
      (see .banner.is-pinned in main.css). rect.top <= 0 holds in both
-     states: while unstuck it is the distance to the flow position. */
+     states: while unstuck it is the distance to the flow position.
+     the pinned state recomputes through the frame scheduler above. */
   var banner = document.querySelector(".banner");
   if (banner) {
     var updateBanner = function () {
@@ -264,9 +289,6 @@
         banner.getBoundingClientRect().top <= 0
       );
     };
-    window.addEventListener("scroll", updateBanner, { passive: true });
-    window.addEventListener("resize", updateBanner);
-    updateBanner();
   }
 
   /* ----- compact layout & navigation menu -----
@@ -305,20 +327,6 @@
       }
       root.classList.toggle("is-compact", wrapped);
     };
-
-    var layoutScheduled = false;
-    var scheduleLayoutMode = function () {
-      if (layoutScheduled) return;
-      layoutScheduled = true;
-      requestAnimationFrame(function () {
-        layoutScheduled = false;
-        updateLayoutMode();
-      });
-    };
-    window.addEventListener("resize", scheduleLayoutMode);
-    /* fonts can settle after load and change the wrap boundary */
-    window.addEventListener("load", scheduleLayoutMode);
-    updateLayoutMode();
   }
 
   /* ----- shared search helpers -----
@@ -417,8 +425,6 @@
     } catch (e) {
       searchFilters = null;
     }
-    var refreshScrollbar =
-      typeof updateScrollbar === "function" ? updateScrollbar : function () {};
     var pagefindModule = null;
     var searchTimer = null;
     var corpusEntries = {};
@@ -452,7 +458,7 @@
       searchResults.textContent = "";
       searchResults.hidden = true;
       selectedIndex = -1;
-      refreshScrollbar();
+      scheduleFrame();
     };
 
     /* render-layer guard: the pagefind filters already scope the query,
@@ -500,7 +506,7 @@
           searchResults.hidden = false;
           /* the topmost result is selected by default */
           updateSelection(searchResults.children.length ? 0 : -1);
-          refreshScrollbar();
+          scheduleFrame();
         })
         .catch(function (err) {
           console.warn("search failed", err);

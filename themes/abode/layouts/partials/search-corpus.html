@@ -1,9 +1,11 @@
-{{/* pre-rendered previews for every searchable page; main.js maps
-     pagefind result URLs onto these entries so search results reuse
+{{/* pre-rendered previews for the pages the current page's search can
+     reach: baseof scopes the corpus to the page's own filters, so each
+     page only carries the entries its search bar can ever show. main.js
+     maps pagefind result URLs onto these entries so search results reuse
      the list components verbatim. the section attribute lets main.js
      enforce the page's search scope at render time */}}
+{{- $pages := .pages -}}
 <template id="search-corpus">
-  {{ $pages := union (where site.RegularPages "Section" "articles") (where site.RegularPages "Section" "projects") }}
   {{ range $pages }}
   {{- $cats := slice -}}
   {{- range .GetTerms "categories" -}}
