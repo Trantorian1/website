@@ -2,7 +2,9 @@
 <ul class="term-list">
   {{ range .Data.Terms.ByCount }}
   <li>
-    <a href="{{ .Page.RelPermalink }}">{{ printf "{ %s }" (.Page.LinkTitle | lower) }}</a>
+    {{/* the same chip component the article and project metas use, so
+         the list's names wear the identical treatment */}}
+    {{ partial "category.html" .Page }}
     <span class="term-count">{{ .Count }}</span>
   </li>
   {{ end }}
