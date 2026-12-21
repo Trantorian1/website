@@ -453,10 +453,10 @@ html.is-compact .term-list .is-selected {
   outline: none;
 }
 
-/* while searching, the results replace the page's own content — the
-   category title excepted: on term pages it stays above the results
-   while only the previews and projects are swapped out */
-main.is-searching > :not(.search-results):not(.list-title) {
+/* while searching, the results replace the page's own content; the
+   category title rides in the sticky header frame, so it stays above
+   the results without needing an exception here */
+main.is-searching > :not(.search-results) {
   display: none;
 }
 .search-results[hidden] {
@@ -750,9 +750,13 @@ mark {
 
 /* ---------- list & taxonomy pages ---------- */
 .list-title {
-  /* the category designs sit the title 24px below the search bar and
-     hand the same 24px to the list beneath it */
-  margin: 24px 0;
+  /* the category title rides inside the sticky header frame (see
+     baseof): 24px below the search bar's rule, and the same 24px handed
+     to the list beneath it — as padding rather than a bottom margin so
+     it cannot collapse through the header and leave content showing in
+     the gap while the frame is pinned */
+  margin: 24px 0 0;
+  padding-bottom: 24px;
   text-align: center;
 }
 .term-list {
