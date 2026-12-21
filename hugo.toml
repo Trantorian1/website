@@ -9,6 +9,7 @@ category = 'categories'
 [params]
 github = 'https://github.com/Trantorian1'
 mail = 'hello@example.org'
+license = 'https://www.gnu.org/licenses/gpl-3.0.html'
 
 [markup.highlight]
 lineNos = true

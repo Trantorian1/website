@@ -1,9 +1,14 @@
 {{/* the page's close: the manifesto link stacked over the copyright line,
      both centred in the page's own colours (see the footer section of
      main.css). the design unifies the small and large screens into this
-     single variant. it lives outside the page column and is pinned to the
-     fold by the body flexbox */}}
+     single variant. the copyright line links to the license named by the
+     site's `license` param (see hugo.toml) when one is configured, and
+     stays a plain line otherwise */}}
 <footer class="footer">
   <a class="footer-link" href="https://brutalist-web.design/" target="_blank" rel="noopener noreferrer">brutalist web design</a>
+  {{ with site.Params.license }}
+  <a class="footer-copy" href="{{ . }}" target="_blank" rel="noopener noreferrer">copyright ©︎ {{ now.Format "2006" }}</a>
+  {{ else }}
   <span class="footer-copy">copyright ©︎ {{ now.Format "2006" }}</span>
+  {{ end }}
 </footer>
