@@ -282,6 +282,10 @@ html::-webkit-scrollbar {
   font-weight: 400;
   font-size: 2.5rem;
   text-align: center;
+  /* pin to the middle track: on compact screens the side controls are
+     display:none, which drops them out of the grid flow and would leave
+     the title auto-placed in the first 1fr column — off-centre */
+  grid-column: 2;
 }
 .codeblock-copy {
   background: none;
