@@ -1,4 +1,5 @@
 {{ define "main" }}
+<h1 class="list-title">{{ .Title }}</h1>
 {{ $projects := sort (where .Pages "Section" "projects") ".Params.idx" }}
 {{ $posts := sort (where .Pages "Section" "!=" "projects") ".Date" "desc" }}
 <section class="term-page-list">

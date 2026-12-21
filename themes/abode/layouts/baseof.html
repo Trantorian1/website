@@ -63,10 +63,6 @@
     <div class="site-header">
       {{ partial "article-banner.html" (dict "back" $back) }}
       {{ partial "search-bar.html" . }}
-      {{/* the category title rides inside the sticky frame so it stays
-           anchored to the top of the screen while the list scrolls; the
-           layouts no longer render it themselves */}}
-      <h1 class="list-title">{{ .Title }}</h1>
     </div>
     {{ else }}
     {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
