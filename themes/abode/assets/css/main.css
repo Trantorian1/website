@@ -770,15 +770,22 @@ mark {
 /* ---------- footer ---------- */
 /* the full-bleed inverted bar: an fg surface carrying bg-coloured copy and
    the category chip's hl lavender on the external link, so both read in
-   either mode. the wide variant mirrors the content column's 32/24 inset;
-   the compact variant hugs both edges at 24 */
+   either mode. on wide screens the content row sits on the page's content
+   column, centred in the bar; the compact variant hugs both edges at 24 */
 .footer {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   /* the two nowrap texts must never collide on narrow columns */
   gap: 16px;
-  padding: 12px 24px 12px 32px;
+  /* the content keeps the page column's alignment instead of hugging the
+     screen edges: the 926px content column centred in the bar, carrying
+     the column's 32/24 text inset, so the footer reads as part of the
+     page. the max() floors keep the inset sane if the compact class is
+     missing on a narrow viewport */
+  padding-block: 12px;
+  padding-left: max(32px, calc((100% - 926px) / 2 + 32px));
+  padding-right: max(24px, calc((100% - 926px) / 2 + 24px));
   background: var(--fg);
   color: var(--bg);
   font-family: var(--font-body);
@@ -792,6 +799,7 @@ mark {
   text-underline-position: from-font;
 }
 html.is-compact .footer {
+  align-items: flex-end;
   padding: 12px 24px;
 }
 
