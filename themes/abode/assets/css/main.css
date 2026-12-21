@@ -252,8 +252,12 @@ html::-webkit-scrollbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* mirrors the design: 32px left / 24px right / 24px block padding */
-  padding: 24px 24px 24px 32px;
+  /* constant bar height, with or without the centred category title:
+     the design uses the same 99px bar on article and category pages,
+     so the height is fixed and the content centres inside it instead
+     of the padding defining it; border-box includes the bottom rule */
+  height: 99px;
+  padding: 0 24px 0 32px;
   /* the design's bottom rule under the bar: on category pages it is the
      single line above the search bar (which lost its own top rule), on
      article pages it closes the banner against the content */
@@ -928,7 +932,8 @@ html.is-compact .article-banner:not(.has-title) {
   display: none;
 }
 html.is-compact .article-banner.has-title {
-  padding: 18px 24px;
+  height: 82px;
+  padding: 0 24px;
 }
 html.is-compact .article-banner.has-title .article-banner-back,
 html.is-compact .article-banner.has-title .theme-toggle {
