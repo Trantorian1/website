@@ -114,10 +114,11 @@ body {
   width: 100%;
   max-width: 974px; /* 926px content column + 24px gutters */
   margin: 0 auto;
-  /* the 90px bottom reserves the fixed footer bar's height (24px
-     padding twice, the 8px gap and its two text lines): the column
-     ends above the bar so content can always scroll clear of it */
-  padding: 0 24px 90px;
+  /* the 140px bottom reserves the whole footer overlay: the 90px bar
+     (24px padding twice, the 8px gap and its two text lines) plus the
+     50px fade band above it, so content can always scroll clear of
+     both and the overlay rests over empty space at the document end */
+  padding: 0 24px 140px;
   /* anchors the hidden banner probe on pages without a visible banner */
   position: relative;
   /* grows inside the body flexbox so the column fills the fold on
@@ -788,9 +789,9 @@ mark {
    links (the decoration propagates from here to both). the design unifies
    the small and large screens into this single variant, so no compact
    override remains. the bar is pinned to the bottom of the screen as a
-   fixed overlay, so the page column reserves its height with a bottom
-   padding (see .page): content can always scroll clear of the bar
-   instead of ending up behind it. the opaque background — light-bg /
+   fixed overlay, so the page column reserves its height plus the fade
+   band's with a bottom padding (see .page): content can always scroll
+   clear of the bar and its gradient instead of ending up behind them. the opaque background — light-bg /
    dark-bg, i.e. the page's own --bg per scheme — hides anything passing
    beneath it, and the symmetric padding keeps the text clear of the
    bar's edges */
