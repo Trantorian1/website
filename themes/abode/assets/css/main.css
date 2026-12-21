@@ -96,10 +96,10 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  /* column flexbox with a grown page column: the sticky-footer mechanism
-     that pins the footer row to the fold (see the footer section);
-     svh keeps that fold honest on mobile browsers with dynamic chrome,
-     vh is the fallback */
+  /* column flexbox so the page column fills the fold on pages too
+     short to scroll; the footer bar is a fixed overlay and the column
+     reserves its height (see the footer section); svh keeps that fold
+     honest on mobile browsers with dynamic chrome, vh is the fallback */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -114,11 +114,14 @@ body {
   width: 100%;
   max-width: 974px; /* 926px content column + 24px gutters */
   margin: 0 auto;
-  padding: 0 24px;
+  /* the 90px bottom reserves the fixed footer bar's height (24px
+     padding twice, the 8px gap and its two text lines): the column
+     ends above the bar so content can always scroll clear of it */
+  padding: 0 24px 90px;
   /* anchors the hidden banner probe on pages without a visible banner */
   position: relative;
-  /* grows inside the body flexbox so short pages still push the footer
-     down to the fold (see the footer section) */
+  /* grows inside the body flexbox so the column fills the fold on
+     pages too short to scroll (the footer bar is fixed, see its section) */
   flex: 1;
 }
 a {
@@ -784,21 +787,23 @@ mark {
    both centred in the hl lavender, each underlined like the site's other
    links (the decoration propagates from here to both). the design unifies
    the small and large screens into this single variant, so no compact
-   override remains. the row is anchored to the fold rather than trailing
-   the content: sticky keeps it pinned to the bottom of the screen while
-   the page scrolls (and, with the body flexbox, on pages too short to
-   scroll), settling into flow at the document's end. the opaque
-   background — light-bg / dark-bg, i.e. the page's own --bg per scheme —
-   hides the content passing beneath it, and the symmetric padding keeps
-   the text clear of the bar's edges */
+   override remains. the bar is pinned to the bottom of the screen as a
+   fixed overlay, so the page column reserves its height with a bottom
+   padding (see .page): content can always scroll clear of the bar
+   instead of ending up behind it. the opaque background — light-bg /
+   dark-bg, i.e. the page's own --bg per scheme — hides anything passing
+   beneath it, and the symmetric padding keeps the text clear of the
+   bar's edges */
 .footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  position: sticky;
-  bottom: 0;
   padding: 24px 0;
   background: var(--bg);
   color: var(--link);
