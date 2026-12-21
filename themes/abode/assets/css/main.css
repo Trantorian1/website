@@ -111,7 +111,10 @@ a {
    and project descriptions) and on the preview/project titles, so links
    read as links everywhere the design shows prose; navigation chrome
    keeps the fg colour. the article banner's back link is the exception:
-   it reads as a prose link, so it takes the accent colours like the rest */
+   it reads as a prose link, so it takes the accent colours like the rest.
+   the category chip is the other exception: the figma light-hl/dark-hl
+   pair is this very lavender, so it wears the accent in both modes (see
+   the .category rule) */
 .article-body a,
 .about-text a,
 .article-preview-summary a,
@@ -491,7 +494,23 @@ main.is-searching > :not(.search-results):not(.list-title) {
   gap: 12px;
 }
 .category {
+  /* the chip is three flex items — brace, name, brace — with the design's
+     4px gap between them */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  /* the figma light-hl/dark-hl pair is this very lavender in both modes,
+     so the chip reuses the link token instead of a duplicate */
+  color: var(--link);
   text-decoration: none;
+  white-space: nowrap;
+}
+/* brutalist-web convention: the name carries the underline so the chip
+   reads as a clickable link; the braces stay plain */
+.category-name {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
 }
 .article-preview-summary {
   margin: 0;
