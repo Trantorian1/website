@@ -61,7 +61,12 @@
     </div>
     {{ else if $isCategory }}
     <div class="site-header">
-      {{ partial "article-banner.html" (dict "back" $back) }}
+      {{/* the category title rides in the banner row (centred between
+           the back link and the toggle) on every screen: on compact
+           screens the banner's side controls hide instead of the whole
+           bar, so the banner becomes the anchored title at the top of
+           the screen; the sticky frame keeps it pinned either way */}}
+      {{ partial "article-banner.html" (dict "back" $back "title" .Title) }}
       {{ partial "search-bar.html" . }}
     </div>
     {{ else }}

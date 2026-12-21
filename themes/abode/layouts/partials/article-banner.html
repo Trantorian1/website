@@ -2,7 +2,11 @@
      (to the posts list by default, or up one level on category pages) and
      the theme toggle. the sticky frame in baseof pins it while the page
      scrolls */}}
-<nav class="article-banner">
+<nav class="article-banner{{ with .title }} has-title{{ end }}">
   <a class="article-banner-back" href="{{ .back | default site.Home.RelPermalink }}">back</a>
+  {{/* category pages pass a title: the page's h1, centred in the banner
+       row between the back link and the toggle (see the has-title rules
+       in main.css); article pages pass no title and keep the bare bar */}}
+  {{ with .title }}<h1 class="banner-title">{{ . }}</h1>{{ end }}
   {{ partial "theme-toggle.html" . }}
 </nav>

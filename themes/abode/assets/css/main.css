@@ -259,6 +259,26 @@ html::-webkit-scrollbar {
      article pages it closes the banner against the content */
   border-bottom: 1px solid var(--fg);
 }
+/* category pages put the page title in the bar: a centred display
+   heading between the back link and the toggle. the three-zone grid
+   keeps the title truly centred regardless of the side items' widths */
+.article-banner.has-title {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.article-banner.has-title .article-banner-back {
+  justify-self: start;
+}
+.article-banner.has-title .theme-toggle {
+  justify-self: end;
+}
+.banner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.5rem;
+  text-align: center;
+}
 .codeblock-copy {
   background: none;
   border: none;
@@ -453,10 +473,10 @@ html.is-compact .term-list .is-selected {
   outline: none;
 }
 
-/* while searching, the results replace the page's own content — the
-   category title excepted: on term pages it stays above the results
-   while only the previews and projects are swapped out */
-main.is-searching > :not(.search-results):not(.list-title) {
+/* while searching, the results replace the page's own content; the
+   category title rides in the sticky banner, so it stays above the
+   results without needing an exception here */
+main.is-searching > :not(.search-results) {
   display: none;
 }
 .search-results[hidden] {
@@ -613,8 +633,9 @@ main.is-searching > :not(.search-results):not(.list-title) {
 }
 /* the page-scale display headings: the article title and the category
    titles */
-.article-title h1,
-.list-title {
+/* the page-scale display headings: the article title and the category
+   title (which rides in the banner as .banner-title) */
+.article-title h1 {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 2.5rem;
@@ -749,15 +770,14 @@ mark {
 }
 
 /* ---------- list & taxonomy pages ---------- */
-.list-title {
-  /* the category designs sit the title 24px below the search bar and
-     hand the same 24px to the list beneath it */
-  margin: 24px 0;
-  text-align: center;
+/* the category lists start 32px below the search bar's rule: the page
+   title lives in the banner now, not in the content flow */
+.term-page-list {
+  margin-top: 32px;
 }
 .term-list {
   list-style: none;
-  margin: 0 auto;
+  margin: 32px auto 0;
   padding: 0;
   max-width: 600px;
   display: flex;
@@ -900,9 +920,18 @@ html.is-compact .search-bar {
   padding: 12px;
 }
 
-/* the phone designs show no banner at all on article and category
-   pages: article content, or just the search bar on category pages */
-html.is-compact .article-banner {
+/* the phone designs show no banner at all on article pages: the article
+   content starts at the screen edge. category pages keep the bar but
+   hide its side controls, so the centred title becomes the anchored
+   title at the top of the screen above the search bar */
+html.is-compact .article-banner:not(.has-title) {
+  display: none;
+}
+html.is-compact .article-banner.has-title {
+  padding: 18px 24px;
+}
+html.is-compact .article-banner.has-title .article-banner-back,
+html.is-compact .article-banner.has-title .theme-toggle {
   display: none;
 }
 
