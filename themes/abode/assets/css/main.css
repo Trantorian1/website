@@ -106,6 +106,12 @@ body {
   min-height: 100svh;
 }
 .page {
+  /* the body's column flexbox would stretch this item, but auto margins
+     on the cross axis disable stretching (see CSS Flexbox 8.3), which
+     would shrink-fit the column to its content; the explicit width keeps
+     the 974px column on every page — narrow-content pages like the
+     categories list would otherwise collapse and pin the compact layout */
+  width: 100%;
   max-width: 974px; /* 926px content column + 24px gutters */
   margin: 0 auto;
   padding: 0 24px;
