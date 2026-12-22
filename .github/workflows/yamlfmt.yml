@@ -30,7 +30,7 @@ jobs:
             files:
               - '**/*.yml'
               - '**/*.yaml'
-              - 'yamlfmt.yml'
+              - '.yamlfmt.yml'
 
   yamlfmt:
     name: yamlfmt

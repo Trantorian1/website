@@ -54,6 +54,7 @@
               rumdl
               typos
               htmltest
+              taplo
             ];
           };
 

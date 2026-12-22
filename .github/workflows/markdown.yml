@@ -29,6 +29,8 @@ jobs:
           filters: |
             files:
               - '**/*.md'
+              - '.typos.toml'
+              - '.rumdl.toml'
 
   rumdl:
     name: rumdl
