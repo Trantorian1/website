@@ -4,12 +4,16 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/old-standard-tt-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/oranienbaum-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cantata-one-400.woff2" crossorigin>
-{{ $main := resources.Get "css/main.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $main.RelPermalink }}">
-{{ $latte := resources.Get "css/chroma-latte.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $latte.RelPermalink }}">
-{{ $gruvbox := resources.Get "css/chroma-gruvbox.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $gruvbox.RelPermalink }}">
+{{/* inline the stylesheets: together they are only a few kB minified, and
+     external ones would be render-blocking requests (lighthouse
+     render-blocking-insight). font url()s in main.css are root-relative,
+     so inlining does not change how they resolve */}}
+{{ $main := resources.Get "css/main.css" | minify }}
+<style>{{ $main.Content | safeCSS }}</style>
+{{ $latte := resources.Get "css/chroma-latte.css" | minify }}
+<style>{{ $latte.Content | safeCSS }}</style>
+{{ $gruvbox := resources.Get "css/chroma-gruvbox.css" | minify }}
+<style>{{ $gruvbox.Content | safeCSS }}</style>
 <script>
   (function () {
     var stored = null;

@@ -1,10 +1,12 @@
 name = 'abode'
+
+description = 'A brutalist personal-site theme: articles, projects, local search and light/dark modes'
 license = 'GPL-3.0'
 licenselink = 'https://www.gnu.org/licenses/gpl-3.0.html'
-description = 'A brutalist personal-site theme: articles, projects, local search and light/dark modes'
-tags = ['blog', 'minimal', 'brutalist', 'personal']
-features = ['search', 'dark-mode', 'syntax-highlighting']
+
+features = ['dark-mode', 'search', 'syntax-highlighting']
+tags = ['blog', 'brutalist', 'minimal', 'personal']
 
 [author]
-  name = 'Trantorian'
-  homepage = 'https://github.com/Trantorian1'
+homepage = 'https://github.com/Trantorian1'
+name = 'Trantorian'

@@ -1,7 +1,7 @@
 baseURL = 'https://example.org/'
 locale = 'en-US'
-title = "Trantorian’s Abode"
 theme = 'abode'
+title = "Trantorian’s Abode"
 
 [taxonomies]
 category = 'categories'
@@ -9,8 +9,8 @@ category = 'categories'
 [params]
 description = 'Notes on systems programming, Nix, and self-hosted software.'
 github = 'https://github.com/Trantorian1'
-mail = 'hello@example.org'
 license = 'https://www.gnu.org/licenses/gpl-3.0.html'
+mail = 'hello@example.org'
 
 [markup.highlight]
 lineNos = true
@@ -19,4 +19,3 @@ noClasses = false
 [markup.goldmark.renderer]
 # single-author site: trust the markdown sources
 unsafe = true
-

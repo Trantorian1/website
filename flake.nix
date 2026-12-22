@@ -34,8 +34,6 @@
 
                 # agent-specific
                 nodejs
-                chromium
-                google-lighthouse
               ];
 
               forwardPorts = [8888];
@@ -49,8 +47,15 @@
               go
               pagefind
 
+              # Formatters and checks
               self'.formatter
               rumdl
+              typos
+              htmltest
+              taplo
+
+              google-lighthouse
+              chromium
             ];
           };
 
@@ -73,15 +78,10 @@
                 ]);
             };
 
-            nativeBuildInputs = [
-              pkgs.hugo
-              pkgs.pagefind
-            ];
-
             buildPhase = ''
               runHook preBuild
-              hugo -D --destination "$out"
-              pagefind --site "$out"
+              ${lib.getExe pkgs.hugo} -D --destination "$out"
+              ${lib.getExe pkgs.pagefind} --site "$out"
               runHook postBuild
             '';
 
