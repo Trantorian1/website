@@ -188,10 +188,12 @@ button {
   padding: 0;
   outline: none;
 }
-/* :focus-visible also matches mouse focus on text inputs, so the outline
-   is drawn only while the user navigates by keyboard: main.js marks the
-   document after a Tab press and clears it on any pointer press */
-html.kbd-focus :focus-visible {
+/* the themed ring applies wherever the browser considers focus visible —
+   no JS gating, so keyboard users keep a visible ring even with scripts
+   disabled (the reset above removed the UA default). the trade-off: Chrome
+   matches :focus-visible on text inputs even for mouse clicks, so e.g. the
+   search input rings on click too */
+:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
 }
@@ -646,16 +648,12 @@ main.is-searching > :not(.search-results) {
   padding-top: 24px;
 }
 /* the page-scale display headings: the article title and the category
-   titles */
-/* the page-scale display headings: the article title and the category
    title (which rides in the banner as .banner-title) */
 .article-title h1 {
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 2.5rem;
-}
-.article-title h1 {
-  margin: 0 0 12px;
 }
 .article-title .article-meta {
   margin: 0;
@@ -857,7 +855,7 @@ mark {
    instead of being hard-clipped by the opaque backdrop. the blur
    ramps in with the same gradient: the mask clips the backdrop
    filter, so content defocuses gradually as it sinks behind the bar
-   rather than popping behind a hard blur edge. its height is 20% of
+   rather than popping behind a hard blur edge. its height is 25% of
    the viewport (vh fallback, then the dynamic-chrome-stable svh);
    the page column reserves the same amount (see .page), so the band
    always rests over empty space. over empty background the strip is

@@ -10,8 +10,10 @@
        page, projects on the projects page, the category term on term
        pages) and main.js feeds them to pagefind as filters; the
        categories list instead filters its category names client-side.
-       the filters are built with jsonify so a category containing a
-       quote or backslash can never break the JSON the script parses
+       the filters are built with jsonify and stamped into a double-quoted
+       attribute, so Hugo's attribute escaping keeps a category containing
+       a quote, apostrophe or backslash from breaking either the markup or
+       the JSON the script parses
      - the search corpus is scoped the same way: only the pages the
        page's own search can reach are pre-rendered into it */}}
 {{- $searchable := or .IsHome (eq .Section "projects") (eq .Kind "taxonomy") (eq .Kind "term") -}}
@@ -53,7 +55,7 @@
   <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
   {{ partial "head.html" . }}
 </head>
-<body data-search-mode="{{ $searchMode }}" data-search-filters='{{ $filters }}'>
+<body data-search-mode="{{ $searchMode }}" data-search-filters="{{ $filters }}">
   <div class="page">
     {{ if $isArticle }}
     <div class="site-header">

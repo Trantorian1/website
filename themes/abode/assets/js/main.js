@@ -2,22 +2,6 @@
   "use strict";
   var root = document.documentElement;
 
-  /* ----- keyboard focus modality -----
-     see the controls reset in main.css: the focus outline only applies
-     while the document is marked as keyboard-navigated */
-  var setKbdFocus = function (on) {
-    root.classList.toggle("kbd-focus", on);
-  };
-  window.addEventListener("keydown", function (ev) {
-    if (ev.key === "Tab") setKbdFocus(true);
-  });
-  window.addEventListener("pointerdown", function () {
-    setKbdFocus(false);
-  }, true);
-  window.addEventListener("mousedown", function () {
-    setKbdFocus(false);
-  }, true);
-
   /* ----- light / dark toggle (system theme by default) ----- */
   var themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {
@@ -197,7 +181,7 @@
      per frame keeps the reads from thrashing the writes — a layout read
      issued right after a style write forces a synchronous reflow, which
      is exactly what per-event scroll handlers doing both would trigger.
-     the compact-layout measurement is deliberately NOT part of it: the
+     the compact-layout refinement is deliberately NOT part of it: the
      banner's wrap boundary depends on the viewport width, not on scroll
      position, so it only recomputes on resize and load — toggling a
      class that changes page layout on every scroll frame would mutate
@@ -217,8 +201,10 @@
   window.addEventListener("scroll", scheduleFrame, { passive: true });
   window.addEventListener("resize", scheduleFrame);
 
-  /* the compact-layout measurement: width-driven, so resize and load
-     only — see the scheduler above for why scroll is excluded */
+  /* refining the compact-layout decision the inline measurement in
+     layouts/partials/layout-mode.html made before the first paint:
+     width-driven, so resize and load only — see the scheduler above for
+     why scroll is excluded */
   var layoutPending = false;
   var scheduleLayoutMode = function () {
     if (layoutPending) return;
