@@ -42,10 +42,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Install taplo
+        env:
+          ARTIFACT_URL: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz
+          SHA256: 8fe196b894ccf9072f98d4e1013a180306e17d244830b03986ee5e8eabeb6156
         run: |
-          curl -fsSL https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz | \
-          gzip -d > taplo && \
-          install -m 755 taplo /usr/local/bin/taplo
+          curl -sfLO "$ARTIFACT_URL"
+          echo "$SHA256  taplo-linux-x86_64.gz" | sha256sum -c -
+          gzip -d taplo-linux-x86_64.gz
+          install -m 755 taplo-linux-x86_64 /usr/local/bin/taplo
 
       - name: Check TOML formatting
         run: taplo fmt --check

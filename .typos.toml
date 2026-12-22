@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["!/content/", "/*"]
+extend-exclude = ["/*", "!/content/"]

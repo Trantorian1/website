@@ -72,3 +72,6 @@ jobs:
           gh release verify-asset -R crate-ci/typos v1.53.0 typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz
           tar -xf typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz
           install -m 755 typos /usr/local/bin/typos
+
+      - name: Check for typos
+        run: typos
