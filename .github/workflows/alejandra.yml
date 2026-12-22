@@ -1,0 +1,54 @@
+---
+name: alejandra
+
+on: pull_request
+
+# This workflow only reads the repository.
+permissions:
+  contents: read
+
+# Cancel superseded runs of this workflow on the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    outputs:
+      should-run: ${{ steps.changes.outputs.files }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Check file changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
+        id: changes
+        with:
+          filters: |
+            files:
+              - '**/*.nix'
+
+  alejandra:
+    name: alejandra
+    runs-on: ubuntu-latest
+
+    needs: changes
+    # if: needs.changes.outputs.should-run == 'true'
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install alejandra
+        env:
+          ARTIFACT_URL: https://github.com/kamadorueda/alejandra/releases/download/6.1.0/alejandra-x86_64-unknown-linux-musl
+          SHA256: f3ce6005e09133f9a75a126a6eea8b486e11dda687f8fc47cf42e7effcf7e079
+        run: |-
+          curl -sfLO "$ARTIFACT_URL"
+          echo "$SHA256  alejandra-x86_64-unknown-linux-musl" | sha256sum -c -
+          install -m 755 alejandra-x86_64-unknown-linux-musl /usr/local/bin/alejandra
+
+      - name: Check flake formating
+        run: alejandra --check .
+
