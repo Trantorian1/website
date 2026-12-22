@@ -106,6 +106,7 @@ jobs:
   lighthouse:
     name: lighthouse
     runs-on: ubuntu-latest
+    environment: build
 
     needs: [changes, hugo]
     if: needs.changes.outputs.should-run == 'true'
@@ -123,7 +124,6 @@ jobs:
           node-version: 22
 
       - name: Run lighthouse checks
+        run: npx @lhci/cli autorun
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |-
-          npx @lhci/cli autorun
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
