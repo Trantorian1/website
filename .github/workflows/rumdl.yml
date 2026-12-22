@@ -1,0 +1,53 @@
+---
+name: rumdl
+
+on: pull_request
+
+# This workflow only reads the repository.
+permissions:
+  contents: read
+
+# Cancel superseded runs of this workflow on the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    outputs:
+      should-run: ${{ steps.changes.outputs.files }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Check file changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
+        id: changes
+        with:
+          filters: |
+            files:
+              - '**/*.md'
+
+  rumdl:
+    name: rumdl
+    runs-on: ubuntu-latest
+
+    needs: changes
+    if: needs.changes.outputs.should-run == 'true'
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install rumdl
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |-
+          gh release download --repo rvben/rumdl --pattern '*-linux-gnu.tar.gz' v0.4.2
+          gh attestation verify -R rvben/rumdl rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz
+          tar -xf rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz
+          install -m 755 rumdl /usr/local/bin/rumdl
+
+      - name: Check markdown formatting
+        run: rumdl check .
