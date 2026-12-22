@@ -43,9 +43,10 @@
 :root {
   --fg: #000;
   --bg: #fff;
-  /* catppuccin latte blue / mauve: blue clears the 4.5:1 text-contrast
-     threshold on --bg (lavender #7287fd only reaches ~3.2:1) */
-  --link: #1e66f5;
+  /* lightened catppuccin lavender toward latte blue: the brightest hue on
+     that path that still clears the 4.5:1 text-contrast threshold on --bg
+     (lavender #7287fd only reaches ~3.2:1) */
+  --link: #306df7;
   --link-visited: #8839ef;
   /* catppuccin latte base: the code block surface */
   --code-bg: #eff1f5;
