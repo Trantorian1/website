@@ -1,0 +1,3 @@
+{{/* the design splits the chip into plain braces around an underlined
+     name, so the name needs its own element for the CSS to target */}}
+<a class="category" href="{{ .RelPermalink }}">{{ "{" }}<span class="category-name">{{ .LinkTitle | lower }}</span>{{ "}" }}</a>

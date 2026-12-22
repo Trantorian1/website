@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $projects := sort (where .Pages "Section" "projects") ".Params.idx" }}
+{{ $posts := sort (where .Pages "Section" "!=" "projects") ".Date" "desc" }}
+<section class="term-page-list">
+  {{/* term pages lead with the projects, in their manual idx order, ... */}}
+  {{ range $projects }}
+  {{ partial "project.html" (dict "page" .) }}
+  {{ end }}
+  {{/* ...then the posts, newest first, as article previews */}}
+  {{ range $posts }}
+  {{ partial "article-preview.html" . }}
+  {{ end }}
+</section>
+{{ end }}

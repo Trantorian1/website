@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $articles := where site.RegularPages "Section" "articles" }}
+<section class="article-list" id="article-list">
+  {{ range sort $articles ".Date" "desc" }}
+  {{ partial "article-preview.html" . }}
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,15 @@
+<header class="article-title">
+{{/* the title links to the page's default url, like the body headings
+     link to their anchors; the # sits inside the link so the whole
+     combined bounds are clickable */}}
+  <h1><a class="heading-link" href="{{ .RelPermalink }}">{{ .Title }}<span class="heading-anchor" aria-hidden="true">#</span></a></h1>
+{{/* projects carry no date in their frontmatter: rendering .Date
+     unconditionally would emit the zero time ("1 January 0001"), so the
+     timestamp and the whole meta row are conditional */}}
+{{ if or (not .Date.IsZero) (.GetTerms "categories") }}
+  <div class="article-meta">
+    {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
+    {{ partial "categories.html" . }}
+  </div>
+{{ end }}
+</header>

@@ -4,6 +4,12 @@
 nix-store-overlay.img
 .sandbox
 
+# Hugo
+
+public/
+resources/
+.hugo_build.lock
+
 # Secrets
 
 .env

@@ -1,0 +1,103 @@
+{{/* chrome & search wiring shared by every page:
+     - article pages trade the site header for the minimal sticky
+       article-banner (no page title, banner or search bar)
+     - category pages share that chrome and add the search bar beneath
+       the banner; the back link goes up one level (a term page to the
+       categories list, the list itself to the posts)
+     - only the posts, projects and category pages carry a search bar
+     - the search bar is context aware: baseof stamps the page's search
+       mode and pagefind filters onto the body (articles on the posts
+       page, projects on the projects page, the category term on term
+       pages) and main.js feeds them to pagefind as filters; the
+       categories list instead filters its category names client-side.
+       the filters are built with jsonify and stamped into a double-quoted
+       attribute, so Hugo's attribute escaping keeps a category containing
+       a quote, apostrophe or backslash from breaking either the markup or
+       the JSON the script parses
+     - the search corpus is scoped the same way: only the pages the
+       page's own search can reach are pre-rendered into it */}}
+{{- $searchable := or .IsHome (eq .Section "projects") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $isArticle := eq .Section "articles" -}}
+{{- $isCategory := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $searchMode := "pagefind" -}}
+{{- if eq .Kind "taxonomy" -}}
+{{- $searchMode = "names" -}}
+{{- end -}}
+{{- $filters := "" -}}
+{{- $corpus := slice -}}
+{{- if .IsHome -}}
+{{- $corpus = where site.RegularPages "Section" "articles" -}}
+{{- $filters = dict "section" "articles" | jsonify -}}
+{{- else if eq .Section "projects" -}}
+{{- $corpus = where site.RegularPages "Section" "projects" -}}
+{{- $filters = dict "section" "projects" | jsonify -}}
+{{- else if eq .Kind "term" -}}
+{{- $term := "" -}}
+{{- with .Data.Term -}}
+{{- $term = . -}}
+{{- else -}}
+{{- $term = lower .Title -}}
+{{- end -}}
+{{- $corpus = .Pages -}}
+{{- $filters = dict "category" $term | jsonify -}}
+{{- end -}}
+{{- $back := site.Home.RelPermalink -}}
+{{- if eq .Kind "term" -}}
+{{- with site.GetPage "/categories" -}}
+{{- $back = .RelPermalink -}}
+{{- end -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  {{ partial "head.html" . }}
+</head>
+<body data-search-mode="{{ $searchMode }}" data-search-filters="{{ $filters }}">
+  <div class="page">
+    {{ if $isArticle }}
+    <div class="site-header">
+      {{ partial "article-banner.html" (dict "back" $back) }}
+    </div>
+    {{ else if $isCategory }}
+    <div class="site-header">
+      {{/* the category title rides in the banner row (centred between
+           the back link and the toggle) on every screen: on compact
+           screens the banner's side controls hide instead of the whole
+           bar, so the banner becomes the anchored title at the top of
+           the screen; the sticky frame keeps it pinned either way */}}
+      {{ partial "article-banner.html" (dict "back" $back "title" .Title) }}
+      {{ partial "search-bar.html" . }}
+    </div>
+    {{ else }}
+    {{ partial "header.html" (dict "page" . "searchable" $searchable) }}
+    {{ end }}
+    {{/* the hidden banner probe: the compact-layout measurement reads the
+         banner's wrap, so pages that don't display a banner still carry
+         one at its natural width (see .banner-probe in main.css) */}}
+    {{ if or $isArticle $isCategory }}
+    <div class="banner-probe" inert>{{ partial "banner.html" (dict "page" . "probe" true) }}</div>
+    {{ end }}
+    {{/* the compact-layout decision must be made before the first paint;
+         the inline script measures the banner (or its probe) right here */}}
+    {{ partial "layout-mode.html" . }}
+    <main{{ if $isArticle }} class="is-article"{{ end }}>
+      {{ block "main" . }}{{ end }}
+      {{ if and $searchable (eq $searchMode "pagefind") }}
+      <section class="search-results" id="search-results" hidden></section>
+      {{ end }}
+    </main>
+    {{/* the "* * *" motif closes the content column; the footer row lives
+         outside the page box (see .footer in main.css) */}}
+    {{ partial "separator.html" . }}
+  </div>
+  {{ partial "footer.html" . }}
+  {{ partial "scrollbar.html" . }}
+  {{ if and $searchable (eq $searchMode "pagefind") }}
+  {{ partial "search-corpus.html" (dict "pages" $corpus) }}
+  {{ end }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

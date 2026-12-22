@@ -16,6 +16,7 @@
         self',
         opencode-sandbox',
         pkgs,
+        lib,
         libpkgs,
         ...
       }: {
@@ -28,25 +29,84 @@
               git.shutdown.pushOnExit = false;
               git.withLocalChanges = true;
 
+              env.extend = with pkgs; [
+                self'.packages.devenv
+
+                # agent-specific
+                nodejs
+                chromium
+                google-lighthouse
+              ];
+
               forwardPorts = [8888];
-              env.extend = [self'.packages.devenv];
               opencode.config.mountHomeConfig = true;
             };
           };
 
           devenv = libpkgs.mkEnv {
             packages = with pkgs; [
-              self'.formatter
-
-              rumdl
               hugo
+              go
+              pagefind
+
+              self'.formatter
+              rumdl
             ];
+          };
+
+          website = pkgs.stdenv.mkDerivation {
+            pname = "website";
+            version = "0.1.0";
+
+            # keep build outputs, caches and secrets out of the source copy
+            src = pkgs.lib.cleanSourceWith {
+              src = self;
+              filter = path: type: let
+                base = baseNameOf path;
+              in
+                !(builtins.elem base [
+                  "public"
+                  "resources"
+                  ".hugo_build.lock"
+                  ".rumdl_cache"
+                  ".env"
+                ]);
+            };
+
+            nativeBuildInputs = [
+              pkgs.hugo
+              pkgs.pagefind
+            ];
+
+            buildPhase = ''
+              runHook preBuild
+              hugo -D --destination "$out"
+              pagefind --site "$out"
+              runHook postBuild
+            '';
+
+            installPhase = "runHook preInstall; runHook postInstall";
+          };
+
+          server = pkgs.writeShellApplication {
+            name = "server";
+            text = ''
+              exec ${lib.getExe pkgs.python3} -m http.server --directory "${self'.packages.website}" "''${1:-8000}"
+            '';
           };
         };
 
         devShells = {
           default = pkgs.mkShell {
             packages = [self'.packages.devenv];
+          };
+        };
+
+        # nix run .#server serves the built site (port argument optional)
+        apps = {
+          server = {
+            type = "app";
+            program = "${self'.packages.server}/bin/server";
           };
         };
       };

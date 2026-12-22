@@ -1,0 +1,13 @@
+{{/* the light/dark toggle, shared by the site banner and the article
+     banner: both icons live in the markup and the theme rules pick
+     which one shows (see the icon-light/icon-dark rules in main.css).
+     the compact-measurement probe passes probe: true so its copy of the
+     toggle carries no id and the document keeps a single #theme-toggle */}}
+{{- $id := "theme-toggle" -}}
+{{- if and (reflect.IsMap .) .probe -}}
+{{- $id = "" -}}
+{{- end -}}
+<button class="theme-toggle" type="button"{{ with $id }} id="{{ . }}"{{ end }} aria-label="Toggle light and dark mode">
+  <span class="icon-light">{{ partial "icon.html" (dict "name" "half-moon") }}</span>
+  <span class="icon-dark">{{ partial "icon.html" (dict "name" "sun-light") }}</span>
+</button>
