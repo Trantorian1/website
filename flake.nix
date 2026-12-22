@@ -53,6 +53,7 @@
               self'.formatter
               rumdl
               typos
+              htmltest
             ];
           };
 
