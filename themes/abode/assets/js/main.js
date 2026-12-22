@@ -312,11 +312,15 @@
 
   /* ----- compact layout & navigation menu -----
      the small-screen layout is content-driven: as soon as the wide
-     banner's entries no longer fit on a single line, main.js marks the
-     document with is-compact (see the compact rules in main.css). the
-     measurement lifts the class first, since compact hides the very
-     entries the boundary depends on, and flags any flex item that sits
-     on a second row (top at or past another item's bottom) */
+     banner's entries no longer fit on a single line, the document is
+     marked with is-compact (see the compact rules in main.css). the
+     measurement itself lives in the inline script from
+     layouts/partials/layout-mode.html — it must run synchronously
+     during parsing, right after the banner markup, so the first paint
+     already carries the right layout class (a deferred script lets
+     slow devices paint the wide layout first and collapse into the
+     compact one seconds later); it is published as the global
+     updateLayoutMode this file only refines */
   var bannerEl = document.getElementById("banner");
   if (bannerEl) {
     var menuToggle = document.getElementById("banner-menu-toggle");
@@ -324,28 +328,6 @@
       var open = bannerEl.classList.toggle("is-open");
       menuToggle.setAttribute("aria-expanded", String(open));
     });
-
-    var updateLayoutMode = function () {
-      root.classList.remove("is-compact");
-      var rects = [];
-      bannerEl
-        .querySelectorAll(
-          ".banner-nav, .banner-nav > *, .banner-controls, .banner-controls > *"
-        )
-        .forEach(function (el) {
-          rects.push(el.getBoundingClientRect());
-        });
-      var wrapped = false;
-      for (var i = 0; i < rects.length && !wrapped; i++) {
-        for (var j = 0; j < rects.length; j++) {
-          if (j !== i && rects[j].top >= rects[i].bottom - 1) {
-            wrapped = true;
-            break;
-          }
-        }
-      }
-      root.classList.toggle("is-compact", wrapped);
-    };
   }
 
   /* ----- shared search helpers -----

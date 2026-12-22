@@ -1,0 +1,41 @@
+{{/* the compact-layout measurement runs synchronously here, right after
+     the banner (or its probe) markup: the first paint must already carry
+     the correct layout class. leaving the decision to the deferred
+     main.js lets slow devices paint the wide layout first and collapse
+     into the compact one seconds later — a large layout shift. the
+     function is published globally so main.js's resize/load refinements
+     reuse the exact same measurement; without JS the banner simply
+     wraps, as it always has */}}
+<script>
+(function () {
+  var bannerEl = document.getElementById("banner");
+  if (!bannerEl) return;
+  var root = document.documentElement;
+  window.updateLayoutMode = function () {
+    /* the measurement lifts the class first, since compact hides the
+       very entries the wrap boundary depends on, and flags any flex
+       item that sits on a second row (top at or past another item's
+       bottom) */
+    root.classList.remove("is-compact");
+    var rects = [];
+    bannerEl
+      .querySelectorAll(
+        ".banner-nav, .banner-nav > *, .banner-controls, .banner-controls > *"
+      )
+      .forEach(function (el) {
+        rects.push(el.getBoundingClientRect());
+      });
+    var wrapped = false;
+    for (var i = 0; i < rects.length && !wrapped; i++) {
+      for (var j = 0; j < rects.length; j++) {
+        if (j !== i && rects[j].top >= rects[i].bottom - 1) {
+          wrapped = true;
+          break;
+        }
+      }
+    }
+    root.classList.toggle("is-compact", wrapped);
+  };
+  window.updateLayoutMode();
+})();
+</script>

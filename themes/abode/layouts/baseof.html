@@ -78,6 +78,9 @@
     {{ if or $isArticle $isCategory }}
     <div class="banner-probe" inert>{{ partial "banner.html" (dict "page" . "probe" true) }}</div>
     {{ end }}
+    {{/* the compact-layout decision must be made before the first paint;
+         the inline script measures the banner (or its probe) right here */}}
+    {{ partial "layout-mode.html" . }}
     <main{{ if $isArticle }} class="is-article"{{ end }}>
       {{ block "main" . }}{{ end }}
       {{ if and $searchable (eq $searchMode "pagefind") }}
