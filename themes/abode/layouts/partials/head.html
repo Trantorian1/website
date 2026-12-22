@@ -1,3 +1,9 @@
+<meta name="description" content="{{ .Params.description | default site.Params.description }}">
+{{/* preload the faces above the fold so the optional fonts in main.css
+     make their rendering block window; URLs must match the CSS exactly */}}
+<link rel="preload" as="font" type="font/woff2" href="/fonts/old-standard-tt-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/oranienbaum-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/cantata-one-400.woff2" crossorigin>
 {{ $main := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $main.RelPermalink }}">
 {{ $latte := resources.Get "css/chroma-latte.css" | minify | fingerprint }}

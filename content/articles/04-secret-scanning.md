@@ -1,5 +1,6 @@
 ---
 title: "Scanning Repositories For Leaked Secrets"
+description: "Catching leaked secrets in repositories before they reach production."
 date: 2026-09-14T09:00:00Z
 categories: ["git", "security"]
 ---

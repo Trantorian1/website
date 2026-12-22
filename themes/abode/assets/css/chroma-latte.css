@@ -1,4 +1,6 @@
 /* Generated using: hugo gen chromastyles --style catppuccin-latte */
+/* Modified: string greens darkened from catppuccin's #40a02b to #2e7d32
+   so code text clears the 4.5:1 contrast threshold on #eff1f5 */
 
 /* Background */ [data-theme="light"] .bg  { color:#4c4f69;background-color:#eff1f5; }
 /* PreWrapper */ [data-theme="light"] .chroma  { color:#4c4f69;background-color:#eff1f5;-webkit-text-size-adjust:none; }
@@ -40,20 +42,20 @@
 /* NameFunction */ [data-theme="light"] .chroma .nf  { color:#1e66f5 }
 /* NameFunctionMagic */ [data-theme="light"] .chroma .fm  { color:#1e66f5 }
 /* LiteralDate */ [data-theme="light"] .chroma .ld  { color:#4c4f69 }
-/* LiteralString */ [data-theme="light"] .chroma .s  { color:#40a02b }
+/* LiteralString */ [data-theme="light"] .chroma .s  { color:#2e7d32 }
 /* LiteralStringAffix */ [data-theme="light"] .chroma .sa  { color:#d20f39 }
-/* LiteralStringBacktick */ [data-theme="light"] .chroma .sb  { color:#40a02b }
-/* LiteralStringChar */ [data-theme="light"] .chroma .sc  { color:#40a02b }
+/* LiteralStringBacktick */ [data-theme="light"] .chroma .sb  { color:#2e7d32 }
+/* LiteralStringChar */ [data-theme="light"] .chroma .sc  { color:#2e7d32 }
 /* LiteralStringDelimiter */ [data-theme="light"] .chroma .dl  { color:#1e66f5 }
 /* LiteralStringDoc */ [data-theme="light"] .chroma .sd  { color:#9ca0b0 }
-/* LiteralStringDouble */ [data-theme="light"] .chroma .s2  { color:#40a02b }
+/* LiteralStringDouble */ [data-theme="light"] .chroma .s2  { color:#2e7d32 }
 /* LiteralStringEscape */ [data-theme="light"] .chroma .se  { color:#1e66f5 }
 /* LiteralStringHeredoc */ [data-theme="light"] .chroma .sh  { color:#9ca0b0 }
-/* LiteralStringInterpol */ [data-theme="light"] .chroma .si  { color:#40a02b }
-/* LiteralStringOther */ [data-theme="light"] .chroma .sx  { color:#40a02b }
+/* LiteralStringInterpol */ [data-theme="light"] .chroma .si  { color:#2e7d32 }
+/* LiteralStringOther */ [data-theme="light"] .chroma .sx  { color:#2e7d32 }
 /* LiteralStringRegex */ [data-theme="light"] .chroma .sr  { color:#179299 }
-/* LiteralStringSingle */ [data-theme="light"] .chroma .s1  { color:#40a02b }
-/* LiteralStringSymbol */ [data-theme="light"] .chroma .ss  { color:#40a02b }
+/* LiteralStringSingle */ [data-theme="light"] .chroma .s1  { color:#2e7d32 }
+/* LiteralStringSymbol */ [data-theme="light"] .chroma .ss  { color:#2e7d32 }
 /* LiteralNumber */ [data-theme="light"] .chroma .m  { color:#fe640b }
 /* LiteralNumberBin */ [data-theme="light"] .chroma .mb  { color:#fe640b }
 /* LiteralNumberFloat */ [data-theme="light"] .chroma .mf  { color:#fe640b }
@@ -75,7 +77,7 @@
 /* GenericEmph */ [data-theme="light"] .chroma .ge  { font-style:italic }
 /* GenericError */ [data-theme="light"] .chroma .gr  { color:#d20f39 }
 /* GenericHeading */ [data-theme="light"] .chroma .gh  { color:#fe640b;font-weight:bold }
-/* GenericInserted */ [data-theme="light"] .chroma .gi  { color:#40a02b;background-color:#ccd0da }
+/* GenericInserted */ [data-theme="light"] .chroma .gi  { color:#2e7d32;background-color:#ccd0da }
 /* GenericOutput */ [data-theme="light"] .chroma .go  { color:#4c4f69 }
 /* GenericPrompt */ [data-theme="light"] .chroma .gp  { color:#4c4f69 }
 /* GenericStrong */ [data-theme="light"] .chroma .gs  { font-weight:bold }

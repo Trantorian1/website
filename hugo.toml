@@ -7,6 +7,7 @@ theme = 'abode'
 category = 'categories'
 
 [params]
+description = 'Notes on systems programming, Nix, and self-hosted software.'
 github = 'https://github.com/Trantorian1'
 mail = 'hello@example.org'
 license = 'https://www.gnu.org/licenses/gpl-3.0.html'

@@ -1,5 +1,6 @@
 ---
 title: "Static allocation in Rust"
+description: "What static allocation means in Rust, and when it pays off."
 date: "2026-12-17T15:38:54+01:00"
 categories: ["nix"]
 ---

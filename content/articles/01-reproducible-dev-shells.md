@@ -1,5 +1,6 @@
 ---
 title: "Reproducible Dev Shells with Nix Flakes"
+description: "Setting up reproducible development shells with Nix flakes."
 date: 2026-12-01T09:00:00Z
 categories: ["nix"]
 ---

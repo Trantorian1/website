@@ -1,46 +1,51 @@
 /* ---------- fonts (self-hosted, latin subset) ---------- */
+/* font-display: optional keeps the page from reflowing when a font lands
+   late: the browser blocks rendering only briefly, using the webfont if it
+   arrives in time and committing to the fallback otherwise (no CLS). The
+   preloads in head.html make the in-time case the norm. */
 @font-face {
   font-family: "Cantata One";
   src: url("/fonts/cantata-one-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Oranienbaum";
   src: url("/fonts/oranienbaum-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Old Standard TT";
   src: url("/fonts/old-standard-tt-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Old Standard TT";
   src: url("/fonts/old-standard-tt-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Old Standard TT";
   src: url("/fonts/old-standard-tt-italic-400.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* ---------- theme variables ---------- */
 :root {
   --fg: #000;
   --bg: #fff;
-  /* catppuccin latte lavender / mauve */
-  --link: #7287fd;
+  /* catppuccin latte blue / mauve: blue clears the 4.5:1 text-contrast
+     threshold on --bg (lavender #7287fd only reaches ~3.2:1) */
+  --link: #1e66f5;
   --link-visited: #8839ef;
   /* catppuccin latte base: the code block surface */
   --code-bg: #eff1f5;

@@ -1,5 +1,6 @@
 ---
 title: "Git Worktrees For Parallel Branches"
+description: "Using git worktrees to juggle multiple branches without stashing."
 date: 2026-10-03T09:00:00Z
 categories: ["git"]
 ---

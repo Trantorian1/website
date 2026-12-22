@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "A brief overview of the person behind Trantorian's Abode."
 date: 2026-01-01T00:00:00Z
 image: "images/about.png"
 ---

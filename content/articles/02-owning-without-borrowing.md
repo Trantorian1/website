@@ -1,5 +1,6 @@
 ---
 title: "Owning Without Borrowing in Rust"
+description: "Ownership patterns in Rust that sidestep borrowing altogether."
 date: 2026-11-12T09:00:00Z
 categories: ["rust"]
 ---
