@@ -39,7 +39,7 @@ jobs:
               - 'themes/**'
               - 'hugo.toml'
               - '.htmltest.yml'
-              - 'lighthouserc.js'
+              - '.lighthouserc.js'
   hugo:
     name: hugo
     runs-on: ubuntu-latest
@@ -123,4 +123,7 @@ jobs:
           node-version: 22
 
       - name: Run lighthouse checks
-        run: npx @lhci/cli autorun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |-
+          npx @lhci/cli autorun

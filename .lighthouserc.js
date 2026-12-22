@@ -1,14 +1,13 @@
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: "./public",   // lhci spins up its own server on this dir
+      // lhci spins up its own server on this dir
+      staticDistDir: "./public",
     },
     assert: {
       preset: "lighthouse:recommended",
-      /* lhci only exits non-zero on error-level failures, so promote every
-         warn-level assertion of the recommended preset (as of @lhci/cli
-         0.18.0) to error to fail the build on any warning. The parameters
-         mirror the preset so thresholds are unchanged. */
+
+      // Causes all assertions to warn assertions to fail instead
       assertions: {
         "bootup-time": ["error", {}],
         "cache-insight": ["error", { maxLength: 0 }],
