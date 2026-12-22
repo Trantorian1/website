@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
 
     needs: changes
-    # if: needs.changes.outputs.should-run == 'true'
+    if: needs.changes.outputs.should-run == 'true'
 
     env:
       HUGO_CACHEDIR: /tmp/hugo_cache

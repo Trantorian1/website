@@ -34,7 +34,6 @@
 
                 # agent-specific
                 nodejs
-                chromium
               ];
 
               forwardPorts = [8888];
@@ -54,7 +53,9 @@
               typos
               htmltest
               taplo
+
               google-lighthouse
+              chromium
             ];
           };
 
