@@ -49,8 +49,10 @@
               go
               pagefind
 
+              # Formatters and checks
               self'.formatter
               rumdl
+              typos
             ];
           };
 
@@ -73,15 +75,10 @@
                 ]);
             };
 
-            nativeBuildInputs = [
-              pkgs.hugo
-              pkgs.pagefind
-            ];
-
             buildPhase = ''
               runHook preBuild
-              hugo -D --destination "$out"
-              pagefind --site "$out"
+              ${lib.getExe pkgs.hugo} -D --destination "$out"
+              ${lib.getExe pkgs.pagefind} --site "$out"
               runHook postBuild
             '';
 
