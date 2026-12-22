@@ -35,7 +35,6 @@
                 # agent-specific
                 nodejs
                 chromium
-                google-lighthouse
               ];
 
               forwardPorts = [8888];
@@ -55,6 +54,7 @@
               typos
               htmltest
               taplo
+              google-lighthouse
             ];
           };
 
