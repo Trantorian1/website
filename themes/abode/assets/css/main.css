@@ -737,6 +737,14 @@ mark {
   font-size: 1em;
 }
 
+/* ---------- footnotes ---------- */
+/* outside article pages the footnote reference (the inline ^n) still
+   renders, but the endnotes block it points at is dropped: main carries
+   is-article only on article pages (see baseof.html) */
+main:not(.is-article) .footnotes {
+  display: none;
+}
+
 /* ---------- code blocks ---------- */
 .codeblock {
   margin: 24px 0;
