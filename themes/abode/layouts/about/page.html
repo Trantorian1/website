@@ -4,7 +4,7 @@
   <img class="about-image" src="{{ .RelPermalink }}" alt="{{ $.Title }}">
   {{ end }}{{ end }}
   <div class="about-text">
-    {{ partial "content.html" (dict "html" .Content) }}
+    {{ .Content }}
   </div>
 </article>
 {{ end }}
