@@ -38,6 +38,13 @@
   font-style: italic;
   font-display: optional;
 }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
 
 /* ---------- theme variables ---------- */
 :root {
@@ -718,6 +725,16 @@ mark {
   background: var(--mark-bg);
   color: #1e2030;
   padding: 0 2px;
+}
+
+/* ---------- inline code ---------- */
+/* inline <code> (markdown `backticks`) keeps the size of the surrounding
+   text and renders in JetBrains Mono so it reads as part of the body
+   rather than the browser's default monospace. :not(pre) excludes the
+   chroma block code, which carries its own surface palette. */
+:not(pre) > code {
+  font-family: "JetBrains Mono", var(--font-mono);
+  font-size: 1em;
 }
 
 /* ---------- code blocks ---------- */
