@@ -740,7 +740,7 @@ mark {
    block code, which carries its own surface palette. */
 :not(pre) > code {
   font-family: "JetBrains Mono", var(--font-mono);
-  font-size: 1em;
+  font-size: 1rem;
   background: var(--code-bg);
   padding: 0.15em 0.35em;
 }

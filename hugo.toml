@@ -9,8 +9,8 @@ category = 'categories'
 [params]
 description = 'Notes on systems programming, Nix, and self-hosted software.'
 github = 'https://github.com/Trantorian1'
-license = 'https://www.gnu.org/licenses/gpl-3.0.html'
-mail = 'hello@example.org'
+license = 'https://raw.githubusercontent.com/Trantorian1/website/refs/heads/main/LICENSE'
+mail = 'contact@trantorian.dev'
 
 [markup.highlight]
 lineNos = true

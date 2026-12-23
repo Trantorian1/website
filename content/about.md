@@ -7,8 +7,8 @@ image: "images/about.png"
 
 ## Hello, my name is *Trantorian*
 
-I am a backend developer who is scared of **javascript** and **HTML**.
-It seems to me the modern web has gone a bit insane, so this website will remain
+I am a backend developer who is scared of **javascript** and **HTML**. It seems
+to me that the modern web has gone a bit insane, so this website will remain
 firmly stuck in the 1990s until morale improves.
 
 I mostly write software in [Rust], though you will also find me using [nix]
@@ -18,10 +18,9 @@ Programs, unlike the world at large, are deterministic machines which have the
 potential to behave (and fail!) in a predictable manner, so let's keep it that
 way.
 
-I am self-taught, with a background in building distributed systems. I am
-currently familiarizing myself with more low-level development and performance
-engineering. You can learn more about my work by checking out the contents of
-the [Projects] tab.
+With a background in building distributed systems, I am currently familiarizing
+myself with more low-level development and performance engineering. You can
+learn more about my work by checking out the contents of the [Projects] tab.
 
 [Rust]: https://rust-lang.org
 [nix]: https://nixos.org/
