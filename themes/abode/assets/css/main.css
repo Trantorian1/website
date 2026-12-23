@@ -197,9 +197,13 @@ button {
 }
 /* the themed ring applies wherever the browser considers focus visible —
    no JS gating, so keyboard users keep a visible ring even with scripts
-   disabled (the reset above removed the UA default). the trade-off: Chrome
-   matches :focus-visible on text inputs even for mouse clicks, so e.g. the
-   search input rings on click too */
+   disabled (the reset above removed the UA default). text inputs are the
+   exception: the browser matches :focus-visible on them even for mouse
+   clicks, so the search input would ring on every click, and the caret
+   is their focus indicator anyway */
+input:focus-visible {
+  outline: none;
+}
 :focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
