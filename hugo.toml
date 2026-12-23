@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://deterministic.software'
 locale = 'en-US'
 theme = 'abode'
 title = "Trantorian’s Abode"

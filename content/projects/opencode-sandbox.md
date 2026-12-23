@@ -7,7 +7,7 @@ categories: ["nix", "ai"]
 ---
 
 A nix-based declarative sandbox you can use to run opencode locally without
-exposing the host. The sandbox can be extend with any runtime package using
+exposing the host. The sandbox can be extended with any runtime package using
 nix. Supports local inference via a personal [Unsloth] server so all data
 remains private.
 
