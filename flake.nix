@@ -80,7 +80,7 @@
 
             buildPhase = ''
               runHook preBuild
-              ${lib.getExe pkgs.hugo} -D --destination "$out"
+              ${lib.getExe pkgs.hugo} -D --cleanDestinationDir --destination "$out"
               ${lib.getExe pkgs.pagefind} --site "$out"
               runHook postBuild
             '';
