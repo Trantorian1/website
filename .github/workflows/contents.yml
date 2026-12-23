@@ -133,6 +133,9 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     permissions:
       pages: write
@@ -152,5 +155,7 @@ jobs:
           include-hidden-files: false
           path: ./public
 
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deployment
 
