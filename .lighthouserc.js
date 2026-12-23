@@ -3,6 +3,10 @@ module.exports = {
     collect: {
       // lhci spins up its own server on this dir
       staticDistDir: "./public",
+      // audit every discovered page: the default cap of five silently
+      // skips most of the site, and 0 removes the limit so new pages are
+      // covered without having to be listed explicitly
+      maxAutodiscoverUrls: 0,
     },
     assert: {
       preset: "lighthouse:recommended",

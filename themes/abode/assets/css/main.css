@@ -38,6 +38,13 @@
   font-style: italic;
   font-display: optional;
 }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
 
 /* ---------- theme variables ---------- */
 :root {
@@ -190,9 +197,13 @@ button {
 }
 /* the themed ring applies wherever the browser considers focus visible —
    no JS gating, so keyboard users keep a visible ring even with scripts
-   disabled (the reset above removed the UA default). the trade-off: Chrome
-   matches :focus-visible on text inputs even for mouse clicks, so e.g. the
-   search input rings on click too */
+   disabled (the reset above removed the UA default). text inputs are the
+   exception: the browser matches :focus-visible on them even for mouse
+   clicks, so the search input would ring on every click, and the caret
+   is their focus indicator anyway */
+input:focus-visible {
+  outline: none;
+}
 :focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
@@ -718,6 +729,20 @@ mark {
   background: var(--mark-bg);
   color: #1e2030;
   padding: 0 2px;
+}
+
+/* ---------- inline code ---------- */
+/* inline <code> (markdown `backticks`) keeps the size of the surrounding
+   text and renders in JetBrains Mono so it reads as part of the body
+   rather than the browser's default monospace, on a shaded surface the
+   docs.rs way: --code-bg doubles as the inline tint, so the light and
+   dark palettes each get their own shade. :not(pre) excludes the chroma
+   block code, which carries its own surface palette. */
+:not(pre) > code {
+  font-family: "JetBrains Mono", var(--font-mono);
+  font-size: 1rem;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
 }
 
 /* ---------- code blocks ---------- */

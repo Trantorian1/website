@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="about">
   {{ with .Params.image }}{{ with resources.Get . }}
-  <img class="about-image" src="{{ .RelPermalink }}" alt="{{ $.Title }}">
+  <img class="about-image" src="{{ .RelPermalink }}" alt="{{ $.Title }}" fetchpriority="high">
   {{ end }}{{ end }}
   <div class="about-text">
     {{ .Content }}
