@@ -4,7 +4,6 @@ title: "Opencode Sandbox"
 description: "A simple QEMU-based sandbox for running your opencode agents"
 website: "https://github.com/OpencodeSandbox/opencode-sandbox"
 categories: ["nix", "ai"]
-draft: true
 ---
 
 A nix-based declarative sandbox you can use to run opencode locally without
