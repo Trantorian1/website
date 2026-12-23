@@ -1,0 +1,15 @@
+{{/* renders pre-rendered page content. unless keepFootnotes is set
+     (article pages only), footnote references are unwrapped to their
+     plain superscript number: elsewhere the endnotes block is hidden
+     by the .footnotes rule in main.css, so a reference pointing into
+     it would be a dead click, and the plain marker is all those pages
+     show anyway. the endnotes block itself is left to the stylesheet —
+     stripping it here with a regex would be brittle, since a footnote
+     body may contain block elements (a highlighted code block, for
+     instance) with nested divs of their own. safeHTML because piping
+     through replaceRE drops the content's raw-html treatment */}}
+{{ $html := .html }}
+{{ if not .keepFootnotes }}
+  {{ $html = $html | replaceRE `<sup id="fnref:(\d+)"><a href="#fn:\d+"[^>]*>[^<]*</a></sup>` `<sup>$1</sup>` }}
+{{ end }}
+{{ $html | safeHTML }}

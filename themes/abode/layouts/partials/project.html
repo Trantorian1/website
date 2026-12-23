@@ -25,6 +25,6 @@
     </div>
   </div>
   <div class="project-description">
-    {{ $page.Content }}
+    {{ partial "content.html" (dict "html" $page.Content) }}
   </div>
 </article>

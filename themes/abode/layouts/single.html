@@ -9,7 +9,7 @@
   {{ range .GetTerms "categories" }}<span data-pagefind-filter="category:{{ .Name }}"></span>{{ end }}
   {{ partial "article-title.html" . }}
   <div class="article-body">
-    {{ .Content }}
+    {{ partial "content.html" (dict "html" .Content "keepFootnotes" (eq .Section "articles")) }}
   </div>
 </article>
 {{ end }}

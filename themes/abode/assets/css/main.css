@@ -744,7 +744,9 @@ mark {
 /* ---------- footnotes ---------- */
 /* outside article pages the footnote reference (the inline ^n) still
    renders, but the endnotes block it points at is dropped: main carries
-   is-article only on article pages (see baseof.html) */
+   is-article only on article pages (see baseof.html); the content
+   partial unwraps the reference to a plain marker on the other pages,
+   so nothing links into the hidden block */
 main:not(.is-article) .footnotes {
   display: none;
 }
