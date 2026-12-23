@@ -25,4 +25,4 @@ the [Projects] tab.
 
 [Rust]: https://rust-lang.org
 [nix]: https://nixos.org/
-[Projects]: /projects
+[Projects]: /projects/
