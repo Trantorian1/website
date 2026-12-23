@@ -1,9 +1,19 @@
 <meta name="description" content="{{ .Params.description | default site.Params.description }}">
 {{/* preload the faces above the fold so the optional fonts in main.css
-     make their rendering block window; URLs must match the CSS exactly */}}
+     make their rendering block window; URLs must match the CSS exactly.
+     every face the theme declares is preloaded: the body face's italic
+     and bold cuts ride along with the card titles (italic by design) and
+     body text, and the mono face with inline code. a preloaded resource
+     never counts as a critical request — which keeps lighthouse's
+     network-dependency-tree insight, failed by any chain of two or more
+     requests, off the font fetches the inlined CSS would otherwise
+     discover late */}}
 <link rel="preload" as="font" type="font/woff2" href="/fonts/old-standard-tt-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/old-standard-tt-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/old-standard-tt-italic-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/oranienbaum-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cantata-one-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-400.woff2" crossorigin>
 {{/* inline the stylesheets: together they are only a few kB minified, and
      external ones would be render-blocking requests (lighthouse
      render-blocking-insight). font url()s in main.css are root-relative,
